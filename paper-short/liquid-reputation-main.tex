@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage{xr-hyper}
+\input{preamble}
+\input{sections-app/xref}
+
+\hypersetup{
+  pdftitle={\papertitle: \papersubtitle},
+  pdfauthor={Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov},
+  pdfsubject={cs.MA; cs.GT; cs.SI; cs.LG},
+  pdfkeywords={benchmark, reputation, delegation, personalized PageRank, sybil attacks, multi-agent systems, spectral bandits}
+}
+
+\title{\papertitle:\\[2pt] \papersubtitle}
+\author{Max Choly$^{1}$\thanks{Corresponding author: \href{mailto:choly@replabs.si}{\texttt{choly@replabs.si}}.} \and Denis Dubynin$^{1}$ \and Michal Valko$^{2}$ \and Carina Sadova$^{1}$ \and Vasily Sumanov$^{3}$\\[4pt]
+  \normalsize $^{1}$\affilREP\qquad $^{2}$\affilValko\qquad $^{3}$\affilSumanov}
+\date{\paperdate}
+
+\begin{document}
+\maketitle
+\input{sections-main/abstract}
+
+\input{sections-main/intro}
+\input{sections-main/model}
+\input{sections-main/benchmark}
+\input{sections-main/results}
+\input{sections-main/theory}
+\input{sections-main/econ}
+\input{sections-main/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections-app/a_benchmark}
+\input{sections-app/b_interface}
+\input{sections-app/c_data}
+\input{sections-app/d_results}
+\input{sections-app/f_model}
+
+\end{document}

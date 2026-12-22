@@ -1,0 +1,19 @@
+% sections-main/findings_table.tex: the five findings, moved from the introduction to Appendix A (2026-12-05).
+\begin{table}[tp]
+\centering\small
+\caption{Five findings. Simulation seeded by real data, hand-written attackers, detection probability $0.1$,
+revocation delay of two rounds unless stated, a ring of ten; held-out: seeds 100 to 119.}
+\label{tab:findings}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+finding & headline & where \\
+\midrule
+R1: admit only costly facts & break-even $0.33c$ to $3.11c$, ratio $9.3$ $[7.6, 11.5]$ ($9.83$ held-out); reverses on the synthetic graph & \S\xref{sec:m-b2} \\
+R2: bind to a person, mark funders & at a delay of two rounds a re-entering ring loses $168$ $[125, 219]$ per round once a person costs $10c$; with free persons under immediate revocation the loss is not established on held-out seeds & \S\xref{sec:m-b2} \\
+R3: explore, arrivals included & a better newcomer found in 20 of 20 seeds, and in 20 of 20 held-out & \S\xref{sec:m-b3} \\
+the first attack pays & under standing above $0.84c$ ($0.623c$ held-out) while persons are free & \S\xref{sec:m-b2} \\
+the rules conflict & R2 $\times$ R3 on the ring's share: $+9.5$ $[+6.2, +12.9]$ points ($+13.7$ held-out); with probation $+0.1$ (held-out $+0.1$) & \S\xref{sec:m-joint} \\
+\bottomrule
+\end{tabularx}
+\end{table}

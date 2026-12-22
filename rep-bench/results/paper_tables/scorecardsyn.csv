@@ -1,0 +1,10 @@
+,B1,,,B3,
+mechanism,"AUC, logged",AUC gain,"AUC, uniform exposure",shortlisted,newcomer regret share
+"standing, conserved transport",0.507,"-0.001 [-0.003, 0.002]",0.502,0,0.098
+"standing, two-hop cut",0.510,"-0.001 [-0.003, 0.001]",0.502,1,0.099
+"standing, geometric inheritance",0.507,"-0.002 [-0.004, 0.000]",0.501,0,0.098
+raw PageRank,0.509,baseline,0.503,0,0.099
+"TrustRank, fixed trusted set",0.499,"+0.003 [0.002, 0.004]",0.502,0,0.097
+"EigenTrust, fixed trusted set",0.496,"+0.001 [0.000, 0.002]",0.502,0,0.097
+"review score, c_w = 1",0.627,"+0.018 [0.016, 0.021]",0.525,9,0.082
+rank by stake,0.465,"0.000 [-0.001, 0.000]",0.499,0,0.094

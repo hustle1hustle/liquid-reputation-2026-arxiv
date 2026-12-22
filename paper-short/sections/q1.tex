@@ -1,0 +1,175 @@
+% q1.tex: Section 5, B2 cost of manipulation.
+
+\section{B2: robustness against attackers. The cost of acquiring standing}\label{sec:q1}
+
+\paragraph{Cost of attack.} For a goal $\mathsf{g}$, such as a place in the top 1\% for one
+intent, we define the cost of attack as the least cost over the strategies a threat model allows,
+\[
+  C_{\mathrm{att}} \;=\; \inf\{\operatorname{Cost}(\mathsf{s}) : \mathsf{s} \text{ allowed},\ \mathsf{s} \text{ achieves } \mathsf{g}\},
+\]
+relative to a graph, an evaluator's view, the threat model and the goal. It is a property of that
+setting and not of an agent or of its score. Attack routes are fabrication (new identities and
+claims), acquisition (buying facts or standing), takeover of an honest account and sale by an
+insider; a minimum taken over some routes only overstates the true cost. The benchmark covers
+fabrication and acquisition, including rings, spawned sub-agents and re-entry, and treats the sale
+or reuse of facts as a recovered share of the spend (\S\ref{sec:q4profit}). Takeover and insider
+sale are not simulated, so every cost below is an upper bound on $C_{\mathrm{att}}$.
+
+An attacker acquires standing, exploits it and exits. This section measures the first
+step, what a coalition pays to lift a target: in the real forest, where the platform's own classes
+and one observed batch pattern give direct evidence, and in simulation, where the mechanism can
+be varied. Acquisition cost is not the answer to B2. An attack is deterred only when its expected
+profit is negative, and \S\ref{sec:q4} computes that profit from the costs measured here.
+
+\subsection{Real data}\label{sec:q1real}
+
+\paragraph{A batch pattern.} Thirteen inviters account for 9{,}712 of the 30{,}808 invites
+(31.5\%), all in 2026-W38 and W39, under a small number of roots. Over
+the thirteen together fewer than five of the 9{,}706 observed invitees paid (below 0.05\%). We
+describe these inviters only as a group: a statement about one inviter is a statement about one
+account, and nothing here says that any account is fraudulent. A permutation test of invitee labels within invite week rejects the hypothesis that the group's
+invitees are drawn like the others (200 permutations, none as extreme); we do not report the
+count of inviters behind it.
+
+Outside the batches, same-week reproduction among recruits was $R \approx 0.88$ in W36 and at
+most $0.19$ in each week from W38 to W42, so large subtrees formed after W37 are unlikely.
+
+\paragraph{Detection from composition.} For each of the 431 inviters with at least ten
+invitees, one binomial lower-tail test compares the number of paying invitees, and another the
+number of X/FC-attested invitees, with the forest-wide invitee rates (36.0\% and 67.6\%), each
+at Bonferroni level $0.01/431$. Both tests flag the same thirteen inviters, which a separate rule
+(at least ten invitees, X/FC share below 0.5, paid share below 0.1) also selects; among the 418
+other inviters each test flags a few more, a count below five that we do not report. The base rates include
+the batch accounts, and no ground-truth label separates farms from bulk imports by partners, so
+these are agreement rates, and precision and recall would need labels the data lack. To pass the payment test the batches would need 3{,}012 of their
+9{,}712 accounts (31.0\%) to pay a minimum fee, and to pass the attestation test 6{,}075 (62.6\%)
+to hold X/FC attestation.
+
+\subsection{Simulation seeded by real data}\label{sec:q1sim}
+
+The coalition of \S\ref{sec:harness} buys seed mass at the stated prices; we report the minimum
+spend that puts its target in the top 1\% of honest eligible principals for one intent, and in
+the top 20, the shortlist (Table~\ref{tab:q1sim}, Figure~\ref{fig:q1sim}). These are costs on the
+graph at round 0. Ten rounds later, after incumbents have accrued interaction history, the least
+spend to the shortlist for the ring of \S\ref{sec:q4profit} is $266$ $[100, 454]$ price units, while the top 1\% still costs $15.0$
+$[12.5, 17.5]$ (\S\ref{sec:q4profit}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Minimum spend over the enumerated purchases (fact
+bundles for the target and the sybils, each sybil's mass adding the same amount to the target's
+score, honest scores held at their values without the purchase; price units, $c_{\mathrm{low}} =
+c_{\mathrm{social}} = 10$) for a coalition of $n_{\mathrm{s}} = 10$ sybils to put its target in the top 1\% and
+the top 20, with spawned sub-agents ($F = 10$, $h = 3$, so 1{,}110 sub-agents) and without,
+$w = 0.5$; mean and 95\% interval over 20 seeds. Mass multiplier: transported mass in the coalition per unit of seed mass bought.}
+\label{tab:q1sim}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+$g$ & rule & mass multiplier & top 1\% & top 20 & top 1\%, no spawning \\
+\midrule
+$g = 0$ & geometric inheritance & 156 & 10.0 [10.0, 10.0] & 10.0 [10.0, 10.0] & 48.5 [42.0, 55.5] \\
+ & fanout-normalized & 1.88 & 22.0 [19.5, 25.0] & 36.0 [24.0, 50.0] & 34.5 [30.0, 39.5] \\
+ & \quad with a two-hop cut & 1.75 & 22.5 [20.0, 25.5] & 39.5 [25.5, 57.0] & 34.5 [30.0, 39.5] \\
+\addlinespace
+$g = 10$ & geometric inheritance & 156 & 10.0 [10.0, 10.0] & 10.0 [10.0, 10.0] & 38.5 [34.5, 42.5] \\
+ & fanout-normalized & 1.88 & 14.5 [12.0, 17.0] & 31.0 [19.5, 44.5] & 26.0 [22.5, 29.5] \\
+ & \quad with a two-hop cut & 1.75 & 15.5 [13.0, 18.0] & 33.5 [21.5, 47.5] & 26.0 [22.5, 29.5] \\
+\addlinespace
+$g = 100$ & geometric inheritance & 156 & 1.0 [0.0, 2.5] & 4.0 [2.0, 6.0] & 1.0 [0.0, 2.5] \\
+ & fanout-normalized & 1.88 & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+ & \quad with a two-hop cut & 1.75 & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/q1_sim.pdf}
+\caption{B2 in simulation. (a) Simulation seeded by real data: score of a target holding one
+lower-bucket payment attestation with sub-agents wired to it, relative to the same topology with
+no mass transported, against the number of sub-agents ($F = 10$, $w = 0.5$). (b) Simulation seeded
+by real data: minimum spend to the top 1\% against the number of attack edges, 10 sybils. (c)
+Synthetic: minimum cost to the top 1\% under fanout-normalized delegation for a single spend signal and
+for the joint multi-platform score at two prices per platform level. Intervals are 95\% over 20
+seeds.}
+\label{fig:q1sim}
+\end{figure}
+
+\paragraph{Cost as a function of the seed price.} The fixed point is linear in $q$, so the least
+purchase is a knapsack over seed mass and its cost is set by the price of the cheapest
+seed-bearing attested fact. The data give no lower bound for the lower payment bucket, so that
+price is assumed; we write $c$ for it ($c_{\mathrm{low}} = c_{\mathrm{social}} = c$) and report
+costs in price units. Under fanout-normalized delegation with 10 sybils and 10 attack edges, the target
+reaches the top 1\% for $1.45c$: $1.45$ $[1.20, 1.70]$, $14.5$ $[12.0, 17.0]$ and $72.5$ $[60.0,
+85.0]$ at $c = 1$, $10$ and $50$ (Table~\ref{tab:q1sens}). With no attack edges it costs $2.2c$.
+When the two prices differ, the cheaper source of mass sets the cost: at $c_{\mathrm{low}} = 1$
+it is $1.45$ at any $c_{\mathrm{social}}$, and at $c_{\mathrm{low}} = 50$, $c_{\mathrm{social}} =
+10$ it is $60.5$ (Table~\ref{tab:sweep}). The mass bought is amplified by the cycle between
+target and sybils, since a two-cycle returns a share up to $1/(1-\alpha^2) = 3.60$ of what enters
+it. With no purchase and 10 attack edges the target sits at rank $7{,}887$ on average over seeds among
+the people who claim the B2 target intent at round 0. Under raw PageRank free
+identities suffice: with 3 of them 45\% of targets reach the top 1\%, and with 10 all of them do.
+An attacker with social attestations alone, the path the platform's middle classes allow, needs
+$62.5$ $[54.5, 71.5]$ under fanout-normalized delegation at $c_{\mathrm{social}} = 10$ with 10 sybils, and
+$66.0$ $[56.5, 76.5]$ under the two-hop cut; one sybil does not suffice.
+
+\paragraph{Price in dollars.} The fee buckets bound the price of a fact from above only. The
+lower payment bucket covers fees in $(0, 100)$ USD, so $c < 100$ USD and has no positive lower
+bound in the data; social attestations need no fee at all, and 9{,}440 accounts hold one with no
+fees paid. Only the upper bucket has a dollar floor, 100 USD, held by 4.1\% of users (lower bucket
+29.3\%, no fees 66.5\%). With $c$ anywhere in $(0, 100)$ the top 1\% therefore costs less than
+$145$ USD with 10 free attack edges and less than $220$ USD without, so at current prices standing in the top 1\% can be acquired for less than 145 USD.
+Pricing upper-bucket facts at their 100 USD floor caps the cost for every $c$: from
+$c = 100$ on, the top 1\% costs $100$ USD with 10 free attack edges, one such fact at the target,
+and $120$ $[105, 140]$ USD without, so the top 1\% stays within 1{,}000 USD unless upper-bucket facts cost
+more than their floor. If only facts of the lower bucket and social facts can be bought, the cost
+stays linear in $c$, and it exceeds a budget $B$ once $c > B/1.45$ with 10 free attack edges
+($c > 69$, $690$ and $6{,}900$ USD for $B = 100$, $1{,}000$ and $10{,}000$ USD) and once
+$c > B/2.2$ without ($c > 45$, $455$ and $4{,}545$ USD).
+
+\paragraph{Attack edges at a price.} With 100 free attack edges the borrowed honest mass alone carries the target at cost $0$; once an attack edge costs about a tenth of a fact the attacker buys few or none and the cost rises to the no-edge value $2.2c$ (Table~\ref{tab:q1sens}, Appendix~\ref{app:moved}).
+
+\paragraph{Spawning.} Geometric inheritance, which passes undivided mass to every descendant, is
+one of several baselines for the transport rule; the referral-reward mechanisms of
+\S\ref{sec:related} are others. With the $1{,}110$ sub-agents of Table~\ref{tab:q1sim} ($F = 10$,
+$h = 3$) wired to the target, geometric inheritance multiplies the target's score $133$ times over the
+same topology with no mass transported; fanout-normalized delegation multiplies it $1.74$ times and the
+two-hop cut $1.64$ times, the values of a single sub-agent per generation
+(Figure~\ref{fig:q1sim}a). These score multipliers differ from the mass multipliers of
+Table~\ref{tab:q1sim}, which count transported mass before the walk. Under fanout-normalized delegation spawning still lowers the cost to the top
+1\% from $26.0$ to $14.5$, because one bought fact still confers $0.875$ units of seed mass on a
+tree of depth three below it, which the harness links directly to the target (\S\ref{sec:harness}).
+Figure~\ref{fig:credit} in Appendix~\ref{app:figures} gives the closed form. In the dynamic runs, a coalition inserted at round
+10 ($n_{\mathrm{s}} = 10$, $g = 10$, detection $p = 0.1$, delay $\tau = 3$) takes 9.7\% of the attacked
+intent's interactions under geometric inheritance and 1.0\% under fanout-normalized delegation, 1{,}168
+against 80 interactions before revocation, and the mean true success of the chosen providers in
+that intent falls to $0.615$ and $0.700$ respectively.
+
+\paragraph{Baselines.} Appendix~\ref{app:moved} compares the transport rule with trusted-seed rankers (TrustRank, EigenTrust; Table~\ref{tab:q1base}) and with sybil-resistant referral rewards (Table~\ref{tab:q1ref}). A fixed trusted set closes the purchase channel at the price of a curated set that newcomers reach only through the graph; with seeds admitted by rule the attacker buys in. The referral rules of \citet{emek2011} and \citet{babaioff2012} hold the gain from spawning to the same $1.74\times$ to $2\times$ as fanout-normalized delegation, so its per-fact bound matches what those rules achieve. The seed can still be bought at the prices above, and whether buying it pays is the subject of \S\ref{sec:q4}.
+
+
+
+
+
+\paragraph{Cost of context.} One argument for carrying context across platforms is that a history spread over many contexts is
+expensive to fake because it is interconnected: if faking each of $d$ economically distinct
+contexts costs at least $c_{\min}$ and a share $\beta$ of the pairs of contexts must be kept
+mutually consistent at a cost of at least $\kappa_{\min}$ per pair, then faking all $d$ costs at
+least $c_{\min}\, d + \kappa_{\min}\, \beta\, d(d-1)/2$, which is quadratic in $d$. The bound
+is immediate, a sum of the $d$ context costs and of the costs of the $\beta\, d(d-1)/2$ constrained
+pairs; all of its content is in its three assumptions, that every context has a positive price,
+that a fixed share of pairs is constrained, and that each constraint has a positive price. The
+synthetic graph shows what those assumptions carry. There a joint score over eleven platforms, with levels priced at 10 USD and no
+consistency constraint between platforms, costs $77$ $[55, 99]$ USD to bring to the top 1\%,
+against $24{,}946$ $[19{,}022, 31{,}060]$ USD for a single spend signal
+(Appendix~\ref{app:q1joint}): breadth alone is cheaper to fake than depth. Breadth raises the cost
+of attack only when each context is priced like money, the contexts constrain one another, and
+identities are bound to a principal, which is rule R1 read across contexts.
+
+\paragraph{Open problem OP1 (price of the cut).} In the claim hypergraph every attack edge is a
+claim co-issued with an honest agent, and Lemma~\ref{lem:cut} bounds the coalition's standing by its
+seed mass plus the rank-weighted cut into it. Determine the minimum cost of lifting a target into
+the top 1\% when each co-issued claim has its own price, as a function of the honest score
+distribution. \emph{Falsifier:} gain per unit spend that is not monotone in the rank-weighted cut,
+across graphs of matched size and degree sequence, would show the cut to be the wrong quantity.

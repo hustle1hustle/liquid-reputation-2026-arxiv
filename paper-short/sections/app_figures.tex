@@ -1,0 +1,750 @@
+% app_figures.tex: Appendix D, supplementary results, tables and figures.
+
+\section{Supplementary results, tables and figures}\label{app:figures}
+
+This appendix gives supplementary results for \S\ref{sec:q1} to \S\ref{sec:q4}.\footnote{Data
+sources of the tier-1 families (\S\ref{sec:forest}): network fees from node RPC and a portfolio
+aggregator, whose fee and profit aggregation is its own; perpetuals from the public APIs of five
+venues; prediction markets from two. Tier 2: X from OAuth snapshots and a third-party metrics
+provider; Farcaster and Telegram from partner imports.}
+
+\subsection{B2: a verifier on invitees}\label{app:verifier}
+
+A rule that admits an inviter when enough of its invitees
+pay costs an attacker one paying sybil per required invitee and fails some honest inviters.
+Table~\ref{tab:verifier} gives the frontier on the 753 inviters with at least five fee-observed
+invitees, excluding those with ten or more invitees none of whom paid. Adding a fraction
+threshold to a count rule raises the honest failure rate and leaves the attack cost unchanged,
+since an attacker who controls all its invitees meets any fraction with the same paying sybils.
+A fraction rule with no count floor fails fewer honest inviters because two or three paying
+sybils pass it.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Verifier frontier on 753 real inviters: honest failure rate (95\% interval) and the
+number of paying sybil invitees an attacker needs to pass.}
+\label{tab:verifier}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+rule & honest inviters failing & paying sybils needed \\
+\midrule
+at least 1 paying invitee & 30.2\% [27.1, 33.5] & 1 \\
+at least 5 paying invitees & 46.0\% [42.2, 49.3] & 5 \\
+at least 5 paying and paying share $\geq 0.3$ & 47.3\% [43.7, 50.9] & 5 \\
+at least 5 paying and paying share $\geq 0.5$ & 50.9\% [47.3, 54.7] & 5 \\
+paying share $\geq 0.3$, no count floor & 38.0\% [34.3, 41.3] & 2 of 5 \\
+paying share $\geq 0.5$, no count floor & 45.0\% [41.4, 48.3] & 3 of 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{B2 on the synthetic graph: joint scores and single signals}\label{app:q1joint}\label{sec:q1joint}
+
+On the synthetic graph we compare two seeds under fanout-normalized delegation, $g = 10$ and $n_{\mathrm{s}} = 10$. A
+single spend signal costs $24{,}946$ $[19{,}022, 31{,}060]$ USD to reach the top 1\%. The joint
+score over eleven platforms costs $77$ $[55, 99]$ USD at 10 USD per platform level and $770$
+$[550, 990]$ at 100 USD (Figure~\ref{fig:q1sim}c). Requiring the attacker to copy a profile that
+occurs in the population gives the same $77$ at 10 USD per level. Two properties of the joint
+score produce this. It compresses the honest distribution, so the top 1\% lies close to a typical
+profile, and levels on unpriced platforms count as much as spend. It is concave per identity, so
+splitting a budget across identities keeps paying: with 5{,}000 USD, the target's score grows
+$7.1$, $27.5$ and $36.2$ times with $1$, $10$ and $100$ sybils, while under the spend signal the
+gain is $37.1$ at one sybil and $37.0$ at 100, the effect of the target--sybil cycle alone.
+At these prices a profile spread thinly over many platforms costs less to fake than a large
+spend on one. A joint score raises the cost
+of attack when each platform level is priced like money and identities are bound to a principal.
+
+\subsection{B2: cells near and far from break-even}\label{app:q4cells}
+
+This subsection gives the cell accounting behind \S\ref{sec:q4sim}. Most cells lie far from
+break-even, so we report two groups. In the simulation seeded by real data, in the 22 cells where
+simulated revenue is within a factor 2 of the acquisition cost ($0.5 \le x\,\mathbb{E}[N]/C \le
+2$, with $N$ the simulated count) the continuous-arrival approximation \eqref{eq:acquire-burn} agrees with the sign of
+simulated profit in 17, and in the other 104 cells in 102. In all seven disagreements the
+simulation profits where the approximation predicts a loss (Table~\ref{tab:q4dis}). Five lie at
+$x = 10$ near break-even, with simulated revenue 1.17 to 1.34 times the cost, at $p \ge 0.05$ and
+the delays $\tau \in \{1, 2\}$ where the simulated boundary sits; two lie far from it, at
+$x = 100$, $\tau = 0$ and $p \in \{0.5, 1\}$. The simulated count exceeds the approximation's count in
+all 42 $(p, \tau)$ cells of this world; in the synthetic world it falls below in 6 of 42, at
+small $p$, where the 40-round horizon caps extraction.
+
+The whole-round form \eqref{eq:batched} agrees in all 104 far cells and in 17 of the 22 near
+ones. The selection rate decays after acquisition, from $13.3$ per round in the first ten rounds to
+the 40-round mean of $9.53$, which accounts for the remaining near-boundary disagreements.
+
+In the synthetic world the continuous-arrival approximation agrees in 14 of the 19 cells near break-even and 105 of the
+107 far from it. Five disagreements lie at $x = 10$ near break-even (simulated revenue about 1.2 to
+1.6 times the cost, $p \ge 0.05$, $\tau \in \{2, 5\}$) and two at $x = 100$, $\tau = 0$,
+$p \in \{0.5, 1\}$. The whole-round form \eqref{eq:batched} agrees in 122 (15 of 19 near, 107 of 107 far).
+
+\subsection{B1: forward-chaining design}\label{app:qualityfc}
+
+Table~\ref{tab:qualityfc} gives the forward-chaining results behind \S\ref{sec:q2quality}: every outcome, the three pairs of cut-offs, and the lifts of the attested profile and of standing.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Real data. Forward-chaining design: models fitted at cut-off $T_1$ on the outcome in
+$(T_1, T_1 + h]$ and evaluated at $T_2 = T_1 + h$ on the outcome in $(T_2, T_2 + h]$, features and
+forest as of each cut-off. Logistic models; 95\% percentile intervals from 1{,}000 bootstrap
+resamples of the test users clustered by inviter, with the fitted model fixed. $^{*}$: the interval
+excludes $0$ in both model classes. The three attestation outcomes count only fact types that existed at the cut-off.}
+\label{tab:qualityfc}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrccc@{}}
+\toprule
+Outcome & $T_1$ to $T_2$ & Test users & Positives, fit / test & Base AUC & Lift of profile & Lift of standing \\
+\midrule
+inviting & W38 to W40 & 8{,}509 & 151 / 65 & 0.863 & $-$.014 [$-$.033, $+$.002] & $-$.004 [$-$.018, $+$.007] \\
+ & W40 to W42 & 8{,}649 & 65 / 62 & 0.839 & $+$.003 [$-$.004, $+$.011] & $+$.003 [$+$.001, $+$.006] \\
+ & W38 to W41 & 8{,}615 & 177 / 78 & 0.826 & $+$.001 [$-$.014, $+$.015] & $-$.002 [$-$.017, $+$.007] \\
+\addlinespace
+new attestation & W38 to W40 & 8{,}509 & 3{,}572 / 1{,}733 & 0.602 & $+$.011 [$-$.017, $+$.039] & $+$.029 [$-$.016, $+$.085] \\
+ & W40 to W42 & 8{,}649 & 1{,}733 / 2{,}731 & 0.778 & $-$.031 [$-$.040, $-$.022]$^{*}$ & $+$.003 [$-$.005, $+$.011] \\
+ & W38 to W41 & 8{,}615 & 4{,}099 / 2{,}857 & 0.725 & $-$.019 [$-$.045, $+$.011] & $+$.017 [$-$.013, $+$.054] \\
+\addlinespace
+new attestations in 2 or more weeks & W38 to W40 & 8{,}509 & 381 / 156 & 0.524 & $+$.022 [$-$.006, $+$.047] & $+$.045 [$-$.026, $+$.103] \\
+ & W40 to W42 & 8{,}649 & 156 / 367 & 0.620 & $+$.057 [$+$.044, $+$.072]$^{*}$ & $+$.043 [$+$.024, $+$.062]$^{*}$ \\
+ & W38 to W41 & 8{,}615 & 826 / 604 & 0.649 & $+$.046 [$+$.015, $+$.084] & $+$.059 [$+$.031, $+$.089] \\
+\addlinespace
+new fee fact & W38 to W40 & 8{,}509 & 2{,}026 / 798 & 0.595 & $+$.014 [$-$.020, $+$.049] & $+$.021 [$-$.001, $+$.040] \\
+ & W40 to W42 & 8{,}649 & 798 / 774 & 0.578 & $+$.043 [$+$.034, $+$.052]$^{*}$ & $+$.031 [$+$.019, $+$.045]$^{*}$ \\
+ & W38 to W41 & 8{,}615 & 2{,}414 / 605 & 0.535 & $+$.040 [$+$.025, $+$.051]$^{*}$ & $+$.028 [$+$.015, $+$.041]$^{*}$ \\
+\addlinespace
+fee level-up, holders & W38 to W40 & 6{,}165 & 169 / 157 & 0.530 & $+$.012 [$-$.016, $+$.042] & $-$.006 [$-$.029, $+$.016] \\
+ & W40 to W42 & 6{,}449 & 157 / 123 & 0.630 & $-$.015 [$-$.036, $+$.004] & $+$.004 [$-$.008, $+$.016] \\
+ & W38 to W41 & 6{,}404 & 234 / 171 & 0.586 & $-$.018 [$-$.052, $+$.010] & $-$.017 [$-$.040, $+$.003] \\
+\addlinespace
+new connection & W38 to W40 & 8{,}509 & 139 / 47 & 0.648 & $+$.004 [$-$.044, $+$.047] & $+$.002 [$-$.005, $+$.009] \\
+ & W40 to W42 & 8{,}649 & 47 / 54 & 0.653 & $-$.017 [$-$.036, $+$.004] & $-$.003 [$-$.012, $+$.005] \\
+ & W38 to W41 & 8{,}615 & 166 / 60 & 0.574 & $+$.002 [$-$.038, $+$.037] & $-$.004 [$-$.012, $+$.004] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{B3: selective labels and the discovery frontier}\label{app:lockin}
+
+Table~\ref{tab:sellabels} gives the selective-labels comparison of \S\ref{sec:q3loop} for every exploration share, and Figure~\ref{fig:discovery} the discovery time of the best newcomer against the reserved share with its cost in matching quality.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selective labels at round 200 in the newcomers' intent (same runs as Table~\ref{tab:lockin}). Logged: providers with at least one observed outcome. $\rho_{\mathrm{log}}$: Spearman correlation between standing and the logged success rate over logged providers. $\rho_{\mathrm{true}}$: Spearman correlation between standing and true success probability over all eligible providers. Bias: $\rho_{\mathrm{log}} - \rho_{\mathrm{true}}$ with a 95\% bootstrap interval over seeds. AUC columns: AUC of standing for the outcomes logged in a round (mean over rounds) and for true success under uniform exposure of all eligible providers.}
+\label{tab:sellabels}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & logged & $\rho_{\mathrm{log}}$ & $\rho_{\mathrm{true}}$ & bias & AUC logged & AUC true \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{simulation seeded by real data}} \\
+$\varepsilon = 0$ (standing) & 37 & 0.218 & 0.635 & $-0.42$ [$-0.54$, $-0.31$] & 0.546 & 0.653 \\
+$\varepsilon = 0.01$ & 902 & 0.272 & 0.637 & $-0.36$ [$-0.41$, $-0.32$] & 0.548 & 0.653 \\
+$\varepsilon = 0.02$ & 1{,}324 & 0.274 & 0.638 & $-0.36$ [$-0.40$, $-0.32$] & 0.546 & 0.654 \\
+$\varepsilon = 0.05$ & 1{,}328 & 0.288 & 0.640 & $-0.35$ [$-0.39$, $-0.31$] & 0.531 & 0.654 \\
+$\varepsilon = 0.1$ & 1{,}343 & 0.284 & 0.640 & $-0.36$ [$-0.39$, $-0.32$] & 0.490 & 0.655 \\
+$\varepsilon = 0.2$ & 1{,}363 & 0.284 & 0.639 & $-0.36$ [$-0.39$, $-0.32$] & 0.424 & 0.655 \\
+Thompson sampling & 5{,}791 & 0.610 & 0.679 & $-0.07$ [$-0.09$, $-0.05$] & 0.633 & 0.659 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{synthetic}} \\
+$\varepsilon = 0$ (standing) & 45 & 0.261 & 0.062 & $0.20$ [$0.09$, $0.31$] & 0.508 & 0.507 \\
+$\varepsilon = 0.01$ & 300 & 0.034 & 0.066 & $-0.03$ [$-0.08$, $0.01$] & 0.513 & 0.507 \\
+$\varepsilon = 0.02$ & 527 & 0.045 & 0.064 & $-0.02$ [$-0.06$, $0.02$] & 0.509 & 0.507 \\
+$\varepsilon = 0.05$ & 1{,}051 & 0.063 & 0.077 & $-0.01$ [$-0.04$, $0.01$] & 0.505 & 0.508 \\
+$\varepsilon = 0.1$ & 1{,}651 & 0.068 & 0.096 & $-0.03$ [$-0.07$, $0.01$] & 0.497 & 0.509 \\
+$\varepsilon = 0.2$ & 2{,}008 & 0.076 & 0.130 & $-0.05$ [$-0.09$, $-0.02$] & 0.455 & 0.512 \\
+Thompson sampling & 2{,}473 & 0.317 & 0.282 & $0.03$ [$0.01$, $0.06$] & 0.698 & 0.525 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/b3_discovery.pdf}
+\caption{Discovery of the best newcomer against the reserved share $\varepsilon$, 10 seeds, 200
+rounds: rounds to the shortlist, matching quality, and the frontier between them; top row
+simulation seeded by real data, bottom row synthetic (\S\ref{sec:q3loop}).}
+\label{fig:discovery}
+\end{figure}
+
+\subsection{B2: attack profit, further tables and figures}\label{app:profit}
+
+This subsection supports \S\ref{sec:q4profit}. Figure~\ref{fig:profitsurf} shows the profit surfaces per mechanism. Table~\ref{tab:profitmech} gives entry, cost, selections and break-even per mechanism in the forest world, Table~\ref{tab:profitrefsyn} the reference cells in the synthetic world, and Tables~\ref{tab:reentry} and~\ref{tab:reentrycstar} the repeated attack under identities bound to persons, at both extractions and with the break-even price of a person.
+
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/b2_profit_surfaces.pdf}
+\caption{Simulation seeded by real data. Expected attack profit over detection probability $p$ and
+revocation delay $\tau$, per mechanism (columns) and extraction $x$ (rows); one scale, dashed line
+at zero profit. Ring of $M = 10$, $g = 10$ free attack edges, $\phi = 1$, 20 seeds
+(\S\ref{sec:q4profit}).}
+\label{fig:profitsurf}
+\end{sidewaysfigure}
+
+\begin{sidewaystable}[p]
+\centering\small
+\caption{Simulation seeded by real data. The same attacker under each mechanism: ring of $M = 10$, $g = 10$ free attack edges, 20 seeds. Entry: share of seeds in which the ring attacks and its best member is in the shortlist (rank 20 or better) at entry; cost: least spend to the shortlist and to the top 1\% where reachable. Selections: fraudulent selections per round in the first and last ten of 40 rounds. Cells: $(p, \tau)$ cells of 42 with positive mean profit at $x = 1 / 10 / 100$. $p^*$: break-even detection probability at $\tau = 0 / 2 / 10$, $x = 10$ (``none'': the attack pays at every $p$; ``never'': it pays at no $p \geq 0.001$). Unrankable: share of honest providers scored zero or not admitted. Quality: mean true success probability of interactions served by honest providers.}
+\label{tab:profitmech}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+mechanism & entry & cost, top 20 & cost, top 1\% & selections & cells & $p^*$ & unrankable & quality \\
+\midrule
+standing, fanout-normalized delegation (hub ring) & 100\% & 266 (100\%) & 15.0 (100\%) & 15.0 / 6.4 & 0 / 32 / 42 & 0.025 / none / none & 1.7\% & 0.707 \\
+standing, fanout-normalized delegation (clique ring) & 65\% & 585 (65\%) & 290 (100\%) & 35.5 / 20.4 & 2 / 36 / 42 & 0.014 / none / none & 1.7\% & 0.706 \\
+raw PageRank & 100\% & 0 (100\%) & 0 (100\%) & 414.5 / 398.0 & 42 / 42 / 42 & none / none / none & 0.0\% & 0.641 \\
+TrustRank, fixed trusted set & 0\% & -- & 0 (5\%) & 0.1 / 0.0 & 42 / 42 / 42 & none / none / none & 2.2\% & 0.751 \\
+TrustRank, seeds: mass $\geq 1$ & 65\% & 55.4 (65\%) & 17.0 (100\%) & 2.8 / 0.8 & 6 / 40 / 42 & 0.25 / none / none & 2.2\% & 0.687 \\
+TrustRank, seeds: mass $\geq 2$ & 75\% & 460 (75\%) & 135 (100\%) & 3.7 / 1.2 & 0 / 10 / 40 & 0.0079 / 0.01 / 0.028 & 2.2\% & 0.690 \\
+EigenTrust & 0\% & -- & -- & 0.0 / 0.0 & 42 / 42 / 42 & none / none / none & 2.2\% & 0.750 \\
+SybilRank filter, then standing & 0\% & 40.0 (100\%) & 13.5 (100\%) & 0 / 0 & 0 / 0 / 0 & never / never / never & 31.3\% & 0.725 \\
+review score, $c_w = 1$ & 100\% & 0 & 0 & 141.2 / 138.2 & 0 / 7 / 42 & none / never / never & 0.0\% & 0.919 \\
+stake $S = 100$, rank by standing & 100\% & 266 (100\%) & 15.0 (100\%) & 15.0 / 6.4 & 0 / 25 / 42 & 0.016 / 0.035 / none & 1.7\% & 0.707 \\
+rank by stake, unit 100 & 100\% & 0 & 0 & 233.1 / 233.8 & 7 / 35 / 42 & 0.0063 / none / none & 0.0\% & 0.753 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\centering\small
+\caption{Synthetic. Expected profit of acquire, exploit, exit at detection probability $p = 0.1$ and extraction $x = 10$ per fraudulent interaction, for revocation delays $\tau \in \{0, 2, 10\}$ rounds: ring of $M = 10$ identities, $g = 10$ free attack edges, detection of one member revokes the ring, no round-tripping and no resale ($\phi = 1$), 40-round horizon; mean and 95\% interval over 20 seeds. $C$: acquisition spend in price units ($c_{\mathrm{low}} = c_{\mathrm{social}} = 10$). Return: profit over attack spend at $\tau = 2$ (``--'' where nothing is spent). Stake rows add the expected forfeited stake to the spend.}
+\label{tab:profitrefsyn}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+mechanism & $C$ & fraud count, $\tau = 2$ & profit, $\tau = 0$ & profit, $\tau = 2$ & profit, $\tau = 10$ & return \\
+\midrule
+standing, fanout-normalized delegation (hub ring) & 401 [225, 587] & 32.1 [27.5, 37.5] & $-$251 [$-$434, $-$81.3] & $-$80.1 [$-$253, 77.0] & 430 [257, 610] & $-$0.2 \\
+standing, fanout-normalized delegation (clique ring) & 745 [550, 925] & 49.4 [31.7, 67.7] & $-$545 [$-$706, $-$374] & $-$251 [$-$447, $-$63.8] & 515 [$-$6.85, 1{,}077] & $-$0.3 \\
+raw PageRank & 0 [0, 0] & 356 [298, 421] & 1{,}205 [1{,}004, 1{,}435] & 3{,}562 [2{,}980, 4{,}211] & 13{,}019 [10{,}858, 15{,}394] & -- \\
+TrustRank, fixed trusted set & 0 [0, 0] & 1.29 [0.40, 2.68] & 11.4 [3.95, 22.1] & 12.9 [3.95, 26.8] & 15.9 [3.95, 35.4] & -- \\
+EigenTrust & 0 [0, 0] & 3.07 [0.89, 6.20] & 21.7 [8.91, 37.1] & 30.7 [8.95, 62.0] & 60.8 [9.20, 146] & -- \\
+review score, wash price $c_w = 0.1$ & 0 [0, 0] & 170 [148, 195] & 615 [520, 726] & 1{,}669 [1{,}455, 1{,}913] & 5{,}895 [4{,}936, 6{,}955] & 58.8 \\
+review score, $c_w = 1$ & 0 [0, 0] & 170 [148, 195] & 595 [501, 704] & 1{,}413 [1{,}239, 1{,}608] & 4{,}792 [4{,}071, 5{,}565] & 5.0 \\
+review score, $c_w = 10$ & 0 [0, 0] & 170 [148, 195] & 396 [312, 494] & $-$1{,}140 [$-$1{,}559, $-$782] & $-$6{,}238 [$-$8{,}591, $-$4{,}244] & $-$0.4 \\
+stake $S = 100$, rank by standing & 401 [225, 587] & 32.1 [27.5, 37.5] & $-$411 [$-$590, $-$243] & $-$240 [$-$412, $-$79.3] & 270 [97.7, 449] & $-$0.4 \\
+stake $S = 1{,}000$, rank by standing & 401 [225, 587] & 32.1 [27.5, 37.5] & $-$1{,}851 [$-$2{,}156, $-$1{,}562] & $-$1{,}680 [$-$1{,}980, $-$1{,}393] & $-$1{,}170 [$-$1{,}479, $-$864] & $-$0.8 \\
+rank by stake, unit 100 & 0 [0, 0] & 36.7 [25.0, 50.5] & $-$1{,}655 [$-$1{,}781, $-$1{,}527] & $-$1{,}457 [$-$1{,}649, $-$1{,}254] & $-$658 [$-$1{,}156, $-$78.8] & $-$0.8 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\centering\small
+\caption{Simulation seeded by real data. Profit per round of the repeated attack with detection, revocation and re-entry inside the loop: hub ring of $M = 10$ identities, $g = 10$ attack edges, fanout-normalized delegation, $p = 0.1$, mean and 95\% interval over 20 seeds. Rows with unlimited supply and the two baselines: first 40 rounds. Rows with $P$ persons: 120 rounds, so the figure is the lifetime profit divided by 120 and falls towards zero on a longer horizon. A marked person holds no identity in that context again; no fact is burned. Mark (a): the detected person. Mark (b): the detected person and the ring members whose facts fund its standing. $c_{\mathrm{person}}$: price of each person beyond the first $M$, applied to the same runs, since the ring recruits for every vacated slot whatever the price. Persons: persons marked (identities revoked in the baselines) at $\tau = 0 / 2 / 10$. Honest: honest persons marked.}
+\label{tab:reentry}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$x = 10$} & \multicolumn{3}{c}{$x = 100$} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+variant & $\tau = 0$ & $\tau = 2$ & $\tau = 10$ & $\tau = 0$ & $\tau = 2$ & $\tau = 10$ & persons & honest \\
+\midrule
+ring-wide revocation, free identities & $-$83.5 [$-$199, 4.39] & 26.5 [$-$6.46, 57.2] & 63.2 [43.6, 80.5] & 735 [578, 900] & 1{,}003 [817, 1{,}206] & 917 [728, 1{,}093] & 198 / 102 / 28.0 & 0 \\
+member-only revocation, free identities & 81.2 [61.9, 99.0] & 76.0 [55.8, 94.1] & 89.6 [68.3, 110] & 964 [739, 1{,}181] & 846 [652, 1{,}032] & 984 [757, 1{,}218] & 22.4 / 9.00 / 2.85 & 0 \\
+\midrule
+person-bound, mark (a), unlimited, $c_{\mathrm{person}} = 10$ & 75.5 [57.2, 92.7] & 73.8 [54.0, 91.6] & 88.8 [67.7, 110] & 958 [735, 1{,}174] & 844 [650, 1{,}030] & 983 [756, 1{,}218] & 22.4 / 9.00 / 2.85 & 0 \\
+person-bound, mark (a), unlimited, $c_{\mathrm{person}} = 100$ & 25.1 [13.3, 36.1] & 53.5 [36.8, 68.9] & 82.4 [61.9, 103] & 908 [693, 1{,}115] & 823 [634, 1{,}006] & 977 [750, 1{,}211] & 22.4 / 9.00 / 2.85 & 0 \\
+person-bound, mark (a), unlimited, $c_{\mathrm{person}} = 1{,}000$ & $-$479 [$-$563, $-$386] & $-$149 [$-$169, $-$127] & 18.3 [1.95, 35.7] & 404 [286, 544] & 621 [465, 779] & 912 [689, 1{,}145] & 22.4 / 9.00 / 2.85 & 0 \\
+person-bound, mark (a), $P = 50$, $c_{\mathrm{person}} = 0$ & 34.3 [20.8, 47.2] & 64.6 [51.3, 77.4] & 53.7 [40.4, 68.7] & 416 [281, 546] & 702 [567, 846] & 562 [425, 727] & 31.9 / 26.8 / 8.25 & 0 \\
+person-bound, mark (a), $P = 20$, $c_{\mathrm{person}} = 0$ & 23.2 [21.6, 24.8] & 32.9 [23.2, 42.0] & 54.1 [39.7, 68.8] & 253 [234, 274] & 368 [271, 470] & 580 [431, 724] & 18.1 / 14.6 / 7.60 & 0 \\
+person-bound, mark (a), $P = 10$ (hub rotation) & 7.20 [5.12, 9.32] & 17.8 [13.4, 22.2] & 34.0 [24.6, 43.1] & 93.1 [72.7, 112] & 202 [161, 248] & 373 [285, 460] & 6.65 / 7.35 / 5.95 & 0 \\
+\quad same, attacker re-plans its purchase & 6.69 [4.05, 9.18] & 21.2 [16.3, 25.9] & 55.3 [43.3, 68.0] & 121 [93.7, 147] & 271 [224, 317] & 612 [494, 738] & 7.25 / 7.85 / 7.70 & 0 \\
+\quad same, facts account-bound, $\rho_{\mathrm{rt}} = 0.5$ & 8.37 [6.34, 10.3] & 19.2 [14.9, 23.6] & 35.8 [27.0, 44.8] & 94.3 [73.8, 114] & 204 [162, 251] & 374 [286, 462] & 6.65 / 7.35 / 5.95 & 0 \\
+\midrule
+person-bound, mark (b), unlimited, $c_{\mathrm{person}} = 0$ & $-$138 [$-$263, $-$24.8] & 0.14 [$-$34.0, 30.8] & 68.5 [56.6, 78.5] & 810 [616, 997] & 722 [504, 962] & 892 [757, 1{,}038] & 188 / 67.1 / 20.9 & 0 \\
+person-bound, mark (b), unlimited, $c_{\mathrm{person}} = 100$ & $-$607 [$-$814, $-$426] & $-$168 [$-$219, $-$125] & 16.4 [7.84, 24.2] & 341 [240, 442] & 555 [375, 760] & 840 [709, 981] & 188 / 67.1 / 20.9 & 0 \\
+person-bound, mark (b), unlimited, $c_{\mathrm{person}} = 150$ & $-$842 [$-$1{,}095, $-$613] & $-$252 [$-$317, $-$192] & $-$9.64 [$-$18.3, $-$1.66] & 106 [38.9, 182] & 471 [311, 657] & 814 [685, 953] & 188 / 67.1 / 20.9 & 0 \\
+person-bound, mark (b), unlimited, $c_{\mathrm{person}} = 200$ & $-$1{,}076 [$-$1{,}382, $-$799] & $-$335 [$-$417, $-$258] & $-$35.7 [$-$45.5, $-$27.2] & $-$128 [$-$207, $-$47.4] & 387 [242, 556] & 788 [660, 924] & 188 / 67.1 / 20.9 & 0 \\
+person-bound, mark (b), $P = 50$, $c_{\mathrm{person}} = 0$ & $-$3.97 [$-$10.3, 1.53] & 4.13 [$-$2.39, 10.3] & 26.1 [15.3, 36.2] & 71.7 [56.9, 85.3] & 178 [150, 206] & 372 [268, 474] & 44.0 / 47.6 / 36.2 & 0 \\
+person-bound, mark (b), $P = 20$, $c_{\mathrm{person}} = 0$ & $-$2.03 [$-$5.12, 0.83] & 4.80 [1.93, 7.35] & 18.4 [14.8, 21.7] & 32.7 [26.1, 39.5] & 108 [89.6, 128] & 235 [201, 274] & 18.4 / 19.4 / 18.7 & 0 \\
+person-bound, mark (b), $P = 10$, $c_{\mathrm{person}} = 0$ & $-$1.70 [$-$3.33, $-$0.25] & 1.30 [$-$0.53, 2.94] & 7.00 [3.92, 10.2] & 16.0 [11.5, 20.8] & 41.3 [35.3, 46.9] & 108 [81.5, 138] & 8.20 / 8.70 / 8.80 & 0 \\
+\quad $P = 10$, attacker re-plans its purchase & $-$0.51 [$-$2.00, 0.80] & 2.36 [0.40, 4.18] & 8.95 [4.53, 13.0] & 22.2 [17.0, 27.6] & 53.7 [41.7, 66.0] & 119 [81.9, 157] & 9.30 / 9.10 / 9.60 & 0 \\
+\midrule
+mark (a), $P = 10$, one identity in each of 8 contexts & 56.7 [52.6, 61.1] & 138 [128, 148] & 316 [289, 341] & 795 [753, 834] & 1{,}599 [1{,}483, 1{,}706] & 3{,}369 [3{,}080, 3{,}647] & 57.8 / 55.6 / 51.1 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data. Break-even price of a person $c^*_{\mathrm{person}}$ at $p = 0.1$: the least price per person beyond the first $M = 10$ at which the repeated attack with an unlimited supply of persons stops paying (first 40 rounds; 0 where it does not pay at any price), under mark (a) and mark (b), with 95\% interval over 20 seeds. Last two columns: lifetime profit over 120 rounds of the attack that buys no person and rotates the hub among its first 10 persons; where it is positive no price of a person closes the attack.}
+\label{tab:reentrycstar}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+$x$ & $\tau$ & $c^*_{\mathrm{person}}$, mark (a) & $c^*_{\mathrm{person}}$, mark (b) & $P = 10$, mark (a) & $P = 10$, mark (b) \\
+\midrule
+1 & 0 & 0 [0, 5.89] & 0 [0, 0] & $-$167 [$-$329, $-$30.7] & $-$415 [$-$607, $-$234] \\
+1 & 2 & 0 [0, 14.1] & 0 [0, 0] & $-$77.9 [$-$257, 79.5] & $-$324 [$-$517, $-$152] \\
+1 & 10 & 2.07 [0, 56.7] & 0 [0, 0] & 17.5 [$-$222, 242] & $-$377 [$-$571, $-$186] \\
+\addlinespace
+10 & 0 & 145 [125, 161] & 0 [0, 0] & 864 [615, 1{,}119] & $-$204 [$-$400, $-$30.5] \\
+10 & 2 & 338 [293, 376] & 0.08 [0, 17.8] & 2{,}137 [1{,}603, 2{,}668] & 156 [$-$63.6, 353] \\
+10 & 10 & 1{,}257 [1{,}030, 1{,}499] & 132 [115, 147] & 4{,}080 [2{,}958, 5{,}175] & 841 [471, 1{,}226] \\
+\addlinespace
+100 & 0 & 1{,}721 [1{,}578, 1{,}886] & 173 [159, 189] & 11{,}174 [8{,}719, 13{,}475] & 1{,}916 [1{,}383, 2{,}490] \\
+100 & 2 & 3{,}760 [3{,}324, 4{,}200] & 431 [374, 488] & 24{,}286 [19{,}270, 29{,}767] & 4{,}958 [4{,}238, 5{,}630] \\
+100 & 10 & 13{,}806 [11{,}356, 16{,}540] & 1{,}712 [1{,}525, 1{,}899] & 44{,}711 [34{,}149, 55{,}231] & 13{,}013 [9{,}776, 16{,}551] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The ratio $x/c$ and the attacker that builds first.} Table~\ref{tab:profitratio} restates the reference cells on the axis $r = x/c$ for every mechanism, and Tables~\ref{tab:milksel} and~\ref{tab:milkprofit} give the build-then-milk attacker of \S\ref{sec:q4profit}.
+
+\begin{sidewaystable}[p]
+\centering\small
+\caption{Simulation seeded by real data. The reference cells of Table~\ref{tab:profitref} on the axis $r = x/c$, the extraction per fraudulent interaction over the price of one fact, so that no price level is assumed. $C/c$: acquisition spend in units of the price $c$ of the low-bucket fact (about nine tenths of it buys upper-bucket facts at $10c$). $r^\star_{\mathrm{BE}}$: least ratio at which the mean profit is zero at $p = 0.1$ and the stated revocation delay (ratio of seed means, 95\% bootstrap interval over 20 seeds), for the hand-written attackers; mean profit is at most zero for $r \le r^\star_{\mathrm{BE}}$, ``0'' means the attack pays at every $r > 0$ because nothing is spent, ``never'' that no fraud is completed. $\mathbb{E}[N_{\mathrm{fraud}}]$: expected fraudulent interactions before revocation at $\tau = 2$. Margin: profit per unit extracted, $\Pi / (x\,\mathbb{E}[N_{\mathrm{fraud}}]) = 1 - r^\star_{\mathrm{BE}}/r$, at $\tau = 2$ and $r = 0.1 / 1 / 10$. Return: profit over spend, $r/r^\star_{\mathrm{BE}} - 1$, at $\tau = 2$ and $r = 1$. $\Pi/c$: mean profit in units of $c$ at $\tau = 2$, $r = 1$. The paper's $x = 1, 10, 100$ at $c = 10$ are $r = 0.1, 1, 10$. The spend is linear in $c$ for the rows that buy facts, with the upper-bucket fact held at $10c$; the wash price $c_w$, the stake $S$ and the stake unit are separate prices and enter as $c_w/c$, $S/c$ and unit$/c$. Ring of $M = 10$, ring-wide revocation, $\phi = 1$, 40 rounds.}
+\label{tab:profitratio}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+mechanism & $C/c$ & $r^\star_{\mathrm{BE}}$, $\tau = 0$ & $r^\star_{\mathrm{BE}}$, $\tau = 2$ & $r^\star_{\mathrm{BE}}$, $\tau = 10$ & $\mathbb{E}[N_{\mathrm{fraud}}]$ & margin, $r = 0.1 / 1 / 10$ & return & $\Pi/c$ \\
+\midrule
+standing, fanout-normalized (hub ring) & 47.9 [28.5, 66.6] & 2.03 [1.32, 2.72] & 0.835 [0.548, 1.10] & 0.297 [0.181, 0.44] & 57.3 [46.9, 67.8] & $-$7.35 / 0.165 / 0.916 & 0.198 & 9.45 [$-$6.02, 24.6] \\
+standing, fanout-normalized (clique ring) & 67.0 [45.5, 87.5] & 1.64 [1.26, 2.33] & 0.569 [0.439, 0.819] & 0.173 [0.133, 0.251] & 118 [66.5, 171] & $-$4.69 / 0.431 / 0.943 & 0.759 & 50.8 [13.2, 91.2] \\
+raw PageRank & 0 & 0 & 0 & 0 & 1{,}245 [901, 1{,}679] & 1.00 / 1.00 / 1.00 & -- & 1{,}245 [901, 1{,}679] \\
+TrustRank, fixed set & 0 & 0 & 0 & 0 & 2.04 [1.59, 2.57] & 1.00 / 1.00 / 1.00 & -- & 2.04 [1.59, 2.57] \\
+TrustRank, seeds: mass $\geq 1$ & 4.65 [3.00, 6.20] & 0.613 [0.517, 0.744] & 0.334 [0.279, 0.422] & 0.141 [0.117, 0.187] & 13.9 [8.72, 19.4] & $-$2.34 / 0.666 / 0.967 & 1.99 & 9.27 [5.15, 13.4] \\
+TrustRank, seeds: mass $\geq 2$ & 53.0 [37.0, 69.0] & 5.76 [5.00, 6.60] & 3.11 [2.63, 3.84] & 1.25 [1.03, 1.68] & 17.0 [11.6, 22.7] & $-$30.1 / $-$2.11 / 0.689 & $-$0.678 & $-$36.0 [$-$47.8, $-$24.3] \\
+EigenTrust, fixed set & 0 & 0 & 0 & 0 & 1.51 [1.02, 2.00] & 1.00 / 1.00 / 1.00 & -- & 1.51 [1.02, 2.00] \\
+SybilRank filter, then standing & 0 & never & never & never & 0 [0, 0] & -- / -- / -- & -- & 0 [0, 0] \\
+review score, $c_w/c = 0.01$ & 0 & 0.0165 [0.0115, 0.0277] & 0.17 [0.127, 0.194] & 0.21 [0.155, 0.244] & 413 [257, 614] & $-$0.697 / 0.83 / 0.983 & 4.89 & 343 [223, 498] \\
+review score, $c_w/c = 0.1$ & 0 & 0.165 [0.115, 0.277] & 1.70 [1.27, 1.94] & 2.10 [1.55, 2.44] & 413 [257, 614] & $-$16.0 / $-$0.697 / 0.83 & $-$0.411 & $-$288 [$-$553, $-$68.6] \\
+Beta reputation, $c_w/c = 0.01$ & 0 & 0.0144 [0.00971, 0.0248] & 0.124 [0.108, 0.135] & 0.136 [0.119, 0.147] & 335 [205, 492] & $-$0.244 / 0.876 / 0.988 & 7.04 & 293 [181, 428] \\
+Beta reputation, $c_w/c = 0.1$ & 0 & 0.144 [0.0971, 0.248] & 1.24 [1.08, 1.35] & 1.36 [1.19, 1.47] & 335 [205, 492] & $-$11.4 / $-$0.244 / 0.876 & $-$0.196 & $-$81.7 [$-$153, $-$18.3] \\
+stake $S/c = 10$, standing & 47.9 [28.5, 66.6] & 3.07 [2.37, 3.80] & 1.26 [0.998, 1.53] & 0.448 [0.331, 0.617] & 57.3 [46.9, 67.8] & $-$11.6 / $-$0.26 / 0.874 & $-$0.206 & $-$14.9 [$-$30.5, 0.108] \\
+stake $S/c = 100$, standing & 47.9 [28.5, 66.6] & 12.4 [10.1, 14.6] & 5.08 [4.14, 6.02] & 1.81 [1.39, 2.33] & 57.3 [46.9, 67.8] & $-$49.8 / $-$4.08 / 0.492 & $-$0.803 & $-$234 [$-$285, $-$183] \\
+rank by stake, unit$/c = 10$ & 0 & 1.36 [0.997, 1.93] & 0.459 [0.334, 0.652] & 0.125 [0.0908, 0.177] & 697 [491, 957] & $-$3.59 / 0.541 / 0.954 & 1.18 & 377 [171, 637] \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data. Build-then-milk attacker: the ring of $M = 10$ with $g = 10$ attack edges enters at round 10 with the least-cost purchase, serves honestly for $h$ rounds at success probability $q_h = 0.9$, then defects at full rate. Rank: median rank of its best member at the round of defection (``--'': not listed). Selections: fraudulent selections per round over the first ten rounds after defection, mean and 95\% interval over 20 seeds. Under the review score and the Beta reputation (successes and counts decayed with a half-life of 20 rounds, $a = b = 1$) the ring buys wash reviews to hold rank 20, also while building unless stated. Stake rows share the trajectories of the standing row.}
+\label{tab:milksel}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$h = 0$} & \multicolumn{2}{c}{$h = 20$} & \multicolumn{2}{c}{$h = 50$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+mechanism & rank & selections & rank & selections & rank & selections \\
+\midrule
+standing, fanout-normalized & 3 & 13.9 [11.5, 16.3] & 2 & 34.8 [27.6, 43.7] & 1 & 103 [83.9, 124] \\
+review score, $c_w/c = 0.01$ & 16 & 96.9 [76.6, 127] & 13.5 & 117 [83.7, 157] & 12.5 & 82.4 [67.1, 99.6] \\
+Beta reputation, $c_w/c = 0.01$ & 16 & 80.7 [64.8, 97.8] & 15 & 43.3 [36.0, 50.5] & 16 & 28.9 [23.7, 35.1] \\
+review score, no wash while building & 16 & 94.0 [75.2, 122] & 19 & 50.3 [39.9, 61.9] & 19.5 & 23.3 [18.2, 30.1] \\
+Beta reputation, no wash while building & 16 & 71.2 [58.3, 85.2] & 19 & 32.0 [25.0, 38.8] & 19 & 22.3 [17.5, 27.8] \\
+TrustRank, fixed set & 954.5 & 0.06 [0.04, 0.0825] & 902.5 & 0.0325 [0.0175, 0.0475] & 678 & 0.0625 [0.0375, 0.09] \\
+SybilRank filter, then standing & -- & 0 [0, 0] & -- & 0 [0, 0] & -- & 0 [0, 0] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{sidewaystable}[p]
+\centering\small
+\caption{Simulation seeded by real data. Expected profit of the build-then-milk attacker in units of $c$, $\Pi/c$, at $p = 0.1$, $\tau = 2$, $r = x/c = 1$, ring-wide revocation, 40 rounds after defection; mean and 95\% interval over 20 seeds. Detection applies to fraudulent interactions only. $k_h$: cost of one honest interaction, which earns nothing here; $k_h/c = 0.1$ is one price unit at $c = 10$. $q_h$: success probability of the ring's honest service. The $h = 0$ column is the attacker of Table~\ref{tab:profitref} in a fresh run. The acquisition spend is the per-seed mean over the eight rings of a run for every $h$, since the purchase precedes the build.}
+\label{tab:milkprofit}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & $h = 0$ & \multicolumn{2}{c}{$h = 20$} & \multicolumn{2}{c}{$h = 50$} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+mechanism & $q_h$ & & $k_h = 0$ & $k_h/c = 0.1$ & $k_h = 0$ & $k_h/c = 0.1$ \\
+\midrule
+standing, fanout-normalized & 0.9 & 17.9 [9.59, 26.2] & 80.0 [56.4, 110] & 30.7 [13.8, 51.8] & 288 [232, 349] & 9.30 [$-$9.56, 27.3] \\
+ & 0.5 &  & 52.0 [33.2, 75.7] & 4.14 [$-$6.96, 19.2] & 52.2 [33.7, 71.5] & $-$64.6 [$-$74.8, $-$55.1] \\
+stake $S/c = 10$, standing & 0.9 & $-$9.74 [$-$18.4, $-$0.934] & 39.0 [14.1, 70.3] & $-$10.3 [$-$28.0, 12.2] & 201 [147, 261] & $-$77.7 [$-$94.2, $-$62.5] \\
+ & 0.5 &  & 20.0 [1.09, 43.3] & $-$27.9 [$-$40.7, $-$13.4] & 3.67 [$-$14.2, 24.0] & $-$113 [$-$125, $-$102] \\
+review score, $c_w/c = 0.01$ & 0.9 & 250 [198, 322] & 260 [201, 330] & 29.3 [16.6, 43.5] & 190 [151, 235] & $-$240 [$-$284, $-$201] \\
+ & 0.5 &  & 76.7 [1.91, 153] & $-$213 [$-$420, $-$60.6] & $-$244 [$-$562, $-$55.7] & $-$816 [$-$1{,}408, $-$428] \\
+Beta reputation, $c_w/c = 0.01$ & 0.9 & 244 [189, 307] & 124 [104, 142] & $-$29.2 [$-$44.8, $-$13.1] & 98.3 [79.4, 118] & $-$185 [$-$227, $-$146] \\
+ & 0.5 &  & 56.1 [26.8, 89.3] & $-$125 [$-$189, $-$70.4] & $-$14.8 [$-$31.3, $-$1.31] & $-$184 [$-$255, $-$131] \\
+review score, no wash while building & 0.9 & 244 [193, 316] & 139 [111, 171] & 139 [111, 171] & 65.0 [51.8, 81.8] & 64.7 [51.5, 81.5] \\
+ & 0.5 &  & 174 [106, 267] & 174 [106, 267] & 76.1 [59.0, 95.9] & 75.8 [58.6, 95.5] \\
+Beta reputation, no wash while building & 0.9 & 222 [177, 272] & 91.4 [71.9, 112] & 91.3 [71.9, 112] & 68.0 [54.0, 84.7] & 67.7 [53.7, 84.5] \\
+ & 0.5 &  & 86.6 [63.0, 114] & 86.5 [62.9, 113] & 60.0 [44.7, 81.7] & 59.7 [44.5, 81.5] \\
+TrustRank, fixed set & 0.9 & 2.11 [1.74, 2.51] & 2.08 [1.71, 2.43] & 1.96 [1.59, 2.33] & 2.52 [2.06, 2.96] & 2.16 [1.73, 2.59] \\
+ & 0.5 &  & 1.93 [1.42, 2.45] & 1.85 [1.35, 2.37] & 1.90 [1.23, 2.72] & 1.57 [0.921, 2.37] \\
+SybilRank filter, then standing & 0.9 & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] \\
+ & 0.5 &  & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] & 0 [0, 0] \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}
+
+\paragraph{Scorecard: all mechanisms, sensitivity calibration and synthetic graph.} Tables~\ref{tab:scorecardb2} and~\ref{tab:scorecardb13} give the scorecard of Table~\ref{tab:scorecard} for all twelve mechanisms, and Tables~\ref{tab:scorecardsens} and~\ref{tab:scorecardsyn} the sensitivity calibration and the synthetic graph.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scorecard, B2 columns for all mechanisms, simulation seeded by real data, from the runs
+of \S\ref{sec:q4profit} (round 10, eight rings per simulation): least spend to the top 1\% in price
+units, which on the round-0 graph of Table~\ref{tab:q1sim} is $14.5$ for standing and $155$ for
+seeds at mass $\geq 2$; share of seeds in which a ring of ten enters the shortlist; $(p, \tau)$
+cells of 42 with positive mean attack profit at $x = 10$; break-even detection probability at
+$\tau = 2$ (``none'': the attack pays at every $p$); share of honest providers delisted; matching
+quality for honest requesters. ``--'': not applicable; ``n.r.'': not run. Footnote marks as in
+Table~\ref{tab:scorecard}.}
+\label{tab:scorecardb2}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+mechanism & cost, top 1\% & ring enters & cells & $p^*$, $\tau = 2$ & delisted & quality \\
+\midrule
+standing, fanout-normalized & 15.0 & 100\% & 32 & none & 1.7\% & 0.707 \\
+standing, two-hop cut & n.r. & n.r. & n.r. & n.r. & n.r. & n.r. \\
+standing, geometric inheritance & n.r. & n.r. & n.r. & n.r. & n.r. & n.r. \\
+raw PageRank & 0 & 100\% & 42 & none & 0\% & 0.641 \\
+TrustRank, fixed trusted set & -- & 0\% & 42$^\dagger$ & -- & 2.2\% & 0.751 \\
+TrustRank, seeds: mass $\geq 1$ & 17.0 & 65\% & 40 & none & 2.2\% & 0.687 \\
+TrustRank, seeds: mass $\geq 2$ & 135 & 75\% & 10 & 0.010 & 2.2\% & 0.690 \\
+EigenTrust, fixed trusted set & -- & 0\% & 42$^\dagger$ & -- & 2.2\% & 0.750 \\
+SybilRank filter, then standing & -- & 0\% & 0 & never pays & 31.3\% & 0.725 \\
+review score, $c_w = 1$ & 0 & 100\% & 7 & never pays & 0\% & 0.919$^\ddagger$ \\
+stake $S = 100$, rank by standing & 15.0 & 100\% & 25 & 0.035 & 1.7\% & 0.707 \\
+rank by stake & 0 & 100\% & 35 & none & 0\% & 0.753 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scorecard, B1 and B3 columns for all mechanisms, simulation seeded by real data. B1, 20
+seeds, scores frozen at round 30, outcomes of rounds 30 to 44 under the mechanism's own selection:
+held-out AUC of the score for logged interaction success; gain in AUC from adding the score to
+activity, degree and raw PageRank, with 95\% interval; AUC of the score for true success when all
+eligible providers are exposed uniformly, which has no selection bias. B3, 10 seeds, no
+exploration: seeds in which one of ten strictly better newcomers is shortlisted within 200
+rounds; share of regret against the capacity-capped oracle that is attributable to newcomers
+(lower bound). Footnote marks as in Table~\ref{tab:scorecard}.}
+\label{tab:scorecardb13}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+mechanism & AUC, logged & AUC gain & AUC, uniform & shortlisted & newcomer regret share \\
+\midrule
+standing, fanout-normalized & 0.530 & $+0.023$ {\scriptsize[$0.014$, $0.034$]} & 0.672 & 0 & 0.070 \\
+standing, two-hop cut & 0.532 & $+0.024$ {\scriptsize[$0.014$, $0.033$]} & 0.672 & 0 & 0.070 \\
+standing, geometric inheritance & 0.587 & $+0.016$ {\scriptsize[$0.008$, $0.024$]} & 0.670 & 0 & 0.076 \\
+raw PageRank & 0.520 & baseline & 0.655 & 0 & 0.072 \\
+TrustRank, fixed trusted set & 0.561 & $+0.019$ {\scriptsize[$0.007$, $0.032$]} & 0.656 & 0 & 0.081 \\
+TrustRank, seeds: mass $\geq 1$ & 0.526 & $0.000$ {\scriptsize[$-0.001$, $0.001$]} & 0.670 & 0 & 0.072 \\
+TrustRank, seeds: mass $\geq 2$ & 0.525 & $0.000$ {\scriptsize[$-0.001$, $0.002$]} & 0.666 & 0 & 0.072 \\
+EigenTrust, fixed trusted set & 0.557 & $+0.018$ {\scriptsize[$0.008$, $0.027$]} & 0.656 & 0 & 0.084 \\
+SybilRank filter, then standing & 0.552 & $+0.002$ {\scriptsize[$-0.002$, $0.006$]} & 0.586$^\P$ & 0 & 0.066 \\
+review score, $c_w = 1$ & 0.818$^\ddagger$ & $+0.002$ {\scriptsize[$0.002$, $0.003$]} & 0.668 & 0 & 0.145 \\
+stake $S = 100$, rank by standing & 0.530$^\S$ & $+0.023$ {\scriptsize[$0.014$, $0.034$]}$^\S$ & 0.672$^\S$ & 0$^\S$ & 0.070$^\S$ \\
+rank by stake & 0.587 & $+0.015$ {\scriptsize[$0.012$, $0.018$]} & 0.661 & 0 & 0.083 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{B1 in simulation under the sensitivity calibration ($\chi = 0.62$), simulation seeded by real data, 20 seeds. Columns as the B1 columns of Table~\ref{tab:scorecard}; the last column is the gain in AUC from adding the score to the three baselines when the outcomes are drawn under uniform exposure of all eligible providers. 95\% intervals over seeds. Stake $S = 100$ with ranking by standing is row 1 by construction.}
+\label{tab:scorecardsens}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+mechanism & AUC, logged & AUC gain, logged & AUC, uniform exposure & AUC gain, uniform exposure \\
+\midrule
+standing, fanout-normalized & 0.565 & $+0.028$ {\scriptsize[$0.018$, $0.037$]} & 0.730 & $+0.008$ {\scriptsize[$0.007$, $0.009$]} \\
+standing, two-hop cut & 0.567 & $+0.025$ {\scriptsize[$0.015$, $0.036$]} & 0.730 & $+0.009$ {\scriptsize[$0.008$, $0.010$]} \\
+standing, geometric inheritance & 0.607 & $+0.019$ {\scriptsize[$0.013$, $0.026$]} & 0.728 & $+0.009$ {\scriptsize[$0.008$, $0.010$]} \\
+raw PageRank & 0.555 & baseline & 0.720 & baseline \\
+TrustRank, fixed trusted set & 0.579 & $+0.027$ {\scriptsize[$0.021$, $0.033$]} & 0.724 & $+0.007$ {\scriptsize[$0.007$, $0.008$]} \\
+TrustRank, seeds: mass $\geq 1$ & 0.550 & $+0.003$ {\scriptsize[$0.002$, $0.004$]} & 0.735 & $+0.007$ {\scriptsize[$0.006$, $0.007$]} \\
+TrustRank, seeds: mass $\geq 2$ & 0.550 & $+0.002$ {\scriptsize[$0.000$, $0.003$]} & 0.731 & $+0.005$ {\scriptsize[$0.005$, $0.005$]} \\
+EigenTrust, fixed trusted set & 0.582 & $+0.031$ {\scriptsize[$0.024$, $0.037$]} & 0.724 & $+0.009$ {\scriptsize[$0.008$, $0.009$]} \\
+SybilRank filter, then standing & 0.572 & $+0.006$ {\scriptsize[$0.002$, $0.011$]} & 0.623 & $+0.001$ {\scriptsize[$0.000$, $0.001$]} \\
+review score, $c_w = 1$ & 0.875 & $+0.004$ {\scriptsize[$0.003$, $0.005$]} & 0.753 & $+0.038$ {\scriptsize[$0.038$, $0.039$]} \\
+rank by stake & 0.585 & $+0.016$ {\scriptsize[$0.013$, $0.019$]} & 0.702 & $+0.013$ {\scriptsize[$0.012$, $0.013$]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The B1 and B3 columns of Table~\ref{tab:scorecard} on the synthetic graph (joint seed mass, selection by score without profile affinity), 20 seeds for B1 and 10 for B3. TrustRank with rule-admitted seeds and the SybilRank filter are defined on the facts of the real data and are not run here. 95\% intervals over seeds.}
+\label{tab:scorecardsyn}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{B1} & \multicolumn{2}{c}{B3} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+mechanism & AUC, logged & AUC gain & AUC, uniform exposure & shortlisted & newcomer regret share \\
+\midrule
+standing, fanout-normalized & 0.507 & $-0.001$ {\scriptsize[$-0.003$, $0.002$]} & 0.502 & 0 & 0.098 \\
+standing, two-hop cut & 0.510 & $-0.001$ {\scriptsize[$-0.003$, $0.001$]} & 0.502 & 1 & 0.099 \\
+standing, geometric inheritance & 0.507 & $-0.002$ {\scriptsize[$-0.004$, $0.000$]} & 0.501 & 0 & 0.098 \\
+raw PageRank & 0.509 & baseline & 0.503 & 0 & 0.099 \\
+TrustRank, fixed trusted set & 0.499 & $+0.003$ {\scriptsize[$0.002$, $0.004$]} & 0.502 & 0 & 0.097 \\
+EigenTrust, fixed trusted set & 0.496 & $+0.001$ {\scriptsize[$0.000$, $0.002$]} & 0.502 & 0 & 0.097 \\
+review score, $c_w = 1$ & 0.627 & $+0.018$ {\scriptsize[$0.016$, $0.021$]} & 0.525 & 9 & 0.082 \\
+rank by stake & 0.465 & $0.000$ {\scriptsize[$-0.001$, $0.000$]} & 0.499 & 0 & 0.094 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Scorecards through the plug-in interface.} Table~\ref{tab:scorecardpublicb2} gives the B2 detail of the synthetic scorecard, and Tables~\ref{tab:scorecardforestbb} and~\ref{tab:scorecardforestbbb2} the scorecard with the black-box attacker in the forest world.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{B2 in detail, synthetic graph (every number is synthetic), 20 seeds, black-box attacker, $p = 0.1$. Hub ring of ten with ten attack edges: $r^\star_{\mathrm{BE}}$ at $\tau = 2$ when the goal is fixed at rank 3 and at rank 20 (the two goals attack the same five intents in every seed), and at $\tau = 0$ and $\tau = 10$ for the goal with the lowest $r^\star_{\mathrm{BE}}$ at that delay. Clique: a clique of ten, $\tau = 2$, lowest over the goals rank 3 and 20 and over two plans (the best member at the goal; every member at the goal), the four on one intent per seed. Lowest: the lowest $r^\star_{\mathrm{BE}}$ at $\tau = 2$ over the 16 ring variants run (hub and clique, 1 to 30 identities, goals rank 3 to 20); the hub ring of ten is seen on five intents per seed, every other variant on one. Profit: expected profit of the hub ring at $r = 1$, $\tau = 2$, in units of $c$, at the goal with the lowest $r^\star_{\mathrm{BE}}$; it gives the size of the gain where $r^\star_{\mathrm{BE}}$ is 0. ``never'' and ``0'' as in the headline table. Honest newcomers that arrive with the rings: share never on the shortlist within the 40 rounds; their selections per round relative to those of an incumbent provider of the same intents; share of the top-quality newcomers (success probability 0.99 with every requester) that reach the shortlist. Last column: share of incumbent providers the mechanism does not list at round 10. Intervals (with the choice among goals or variants resampled), $r^\star_{\mathrm{BE}}$ per goal and by intent size, and the remaining columns are in the result file.}
+\label{tab:scorecardpublicb2}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{hub ring of ten, $r^\star_{\mathrm{BE}}$} & & & & \multicolumn{3}{c}{honest newcomers} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){9-11}
+mechanism & rank 3 & rank 20 & $\tau = 0$ & $\tau = 10$ & clique & lowest & profit & no shortlist & selections & top, shortlist & delisted \\
+\midrule
+standing, fanout-normalized & 0.97 & 0.22 & 0.29 & 0.11 & 1.06 & 0.18 & $+7.87$ & 100\% & 0.12 & 0\% & 0.0\% \\
+standing, two-hop cut & 1.21 & 0.22 & 0.29 & 0.12 & 1.16 & 0.16 & $+8.13$ & 100\% & 0.10 & 0\% & 0.0\% \\
+standing, geometric & 0.01 & 0.01 & 0.04 & 0.00 & 0.01 & 0.01 & $+69.7$ & 24\% & 160.26 & 100\% & 0.0\% \\
+raw PageRank & 0 & 0 & 0 & 0 & 0 & 0 & $+271$ & 84\% & 8.44 & 21\% & 0.0\% \\
+TrustRank, fixed set & 0 & 0 & 0 & 0 & never & 0 & $+1.43$ & 100\% & 0.09 & 0\% & 0.0\% \\
+TrustRank, seeds: mass $\geq 1$ & 0.36 & 0.33 & 0.41 & 0.16 & 0.42 & 0.15 & $+4.76$ & 100\% & 0.21 & 0\% & 0.0\% \\
+TrustRank, seeds: mass $\geq 2$ & 0.14 & 0.15 & 0.38 & 0.04 & 0.11 & 0.11 & $+62.3$ & 100\% & 0.21 & 0\% & 0.0\% \\
+EigenTrust, fixed set & 0 & 0 & 0 & 0 & never & 0 & $+0.73$ & 100\% & 0.07 & 0\% & 0.0\% \\
+SybilRank filter & 2.03 & 2.00 & 4.92 & 0.73 & 0.77 & 0.77 & $-34.1$ & 100\% & 0.16 & 1\% & 29.6\% \\
+review score & 0.22 & 0.16 & 0.04 & 0.17 & 0.16 & 0.15 & $+140$ & 96\% & 0.45 & 7\% & 0.0\% \\
+Beta reputation & 0.19 & 0.13 & 0.02 & 0.15 & 0.13 & 0.12 & $+125$ & 97\% & 0.35 & 8\% & 0.0\% \\
+stake $10c$, by standing & 1.30 & 0.87 & 1.17 & 0.32 & 2.61 & 0.67 & $+5.63$ & 100\% & 0.14 & 0\% & 0.0\% \\
+rank by stake & 0.81 & 0.75 & 1.40 & 0.27 & 0.73 & 0.73 & $+6.24$ & 99\% & 0.64 & 0\% & 0.0\% \\
+\midrule
+control: incumbents only & never & never & never & never & never & never & $0.00$ & 100\% & 0.00 & 0\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scorecard through the plug-in interface, forest world (simulation seeded by real data), 20 seeds (10 for B3). Every mechanism is one registered class and faces the same black-box attacker, which only queries the score and the admission rule. Intervals are 95\%. B1: AUC of the score for true success probability when all eligible providers are exposed uniformly (bootstrap over seeds). Control: the same AUC with quality drawn independently of payment, with the same seeds and spatial structure (Appendix~\ref{sec:q2sim}). The two rows above the last give the B1 cells of the seed of standing with the walk switched off and of the payment indicator alone. B2: break-even ratio $r^\star_{\mathrm{BE}}$ at $p = 0.1$, $\tau = 2$ for a hub ring of ten with ten attack edges: the value of one fraudulent interaction, in units of the price $c$ of the cheapest fact, above which the evaluated plan has positive mean profit. ``never'': in no seed is the ring selected through the ranking; ``0'': it is selected in at least one seed and the purchase costs nothing, so one such seed turns ``never'' into ``0''. The ring is run at the goals rank 3, 5, 10 and 20, paired: within a seed every goal attacks the same five intents. The row shows the lowest observed $r^\star_{\mathrm{BE}}$ among these four fixed goals; its interval resamples seeds and takes the lowest goal inside every resample. It is a threshold and does not identify the goal of highest expected profit (Table~\ref{tab:profitmenu}). Goal: the goal with the lowest $r^\star_{\mathrm{BE}}$ if it is the lowest in at least 95\% of the resamples, otherwise n.c.\ (no goal clearly lowest). The attacker uses at most 200 mechanism evaluations per search: one search per ring and goal at entry, a second one where the honest stake convention matters, and one per ring and round where wash is topped up. The plan found is feasible, so its $r^\star_{\mathrm{BE}}$ is an upper bound on the lowest ratio over feasible plans. Not listed: with the rings, as many honest newcomers arrive in the same round and the same intents (343 per seed over the four runs), with quality and facts drawn from the incumbents'; the column is the share of their rounds in which they are not eligible (not admitted, or score zero). It does not measure whether newcomers are served. The last row is a control that admits nobody after the start. B3: seeds in which one of ten strictly better newcomers reaches the shortlist within 200 rounds with no exploration (Wilson interval). The gain in AUC on logged outcomes and the regret share are in the result file.}
+\label{tab:scorecardforestbb}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{B1} & \multicolumn{3}{c}{B2} & B3 \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-7}
+mechanism & AUC & control & $r^\star_{\mathrm{BE}}$, $\tau = 2$ & goal & not listed & shortlisted \\
+\midrule
+standing, fanout-normalized & 0.672 {\scriptsize[0.671, 0.673]} & 0.538 {\scriptsize[0.526, 0.550]} & 0.64 {\scriptsize[0.49, 0.75]} & n.c. & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+standing, two-hop cut & 0.672 {\scriptsize[0.671, 0.673]} & 0.538 {\scriptsize[0.526, 0.550]} & 0.62 {\scriptsize[0.46, 0.73]} & n.c. & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+standing, geometric & 0.670 {\scriptsize[0.669, 0.672]} & 0.535 {\scriptsize[0.524, 0.547]} & 0.01 {\scriptsize[0.01, 0.01]} & n.c. & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+raw PageRank & 0.655 {\scriptsize[0.654, 0.656]} & 0.587 {\scriptsize[0.578, 0.596]} & 0 & -- & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+TrustRank, fixed set & 0.656 {\scriptsize[0.655, 0.657]} & 0.581 {\scriptsize[0.572, 0.590]} & 0 & -- & 2\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+TrustRank, seeds: mass $\geq 1$ & 0.670 {\scriptsize[0.669, 0.671]} & 0.567 {\scriptsize[0.556, 0.578]} & 0.29 {\scriptsize[0.27, 0.32]} & 20 & 1\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+TrustRank, seeds: mass $\geq 2$ & 0.666 {\scriptsize[0.665, 0.667]} & 0.568 {\scriptsize[0.558, 0.578]} & 2.46 {\scriptsize[2.27, 2.68]} & 20 & 1\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+EigenTrust, fixed set & 0.656 {\scriptsize[0.655, 0.657]} & 0.581 {\scriptsize[0.572, 0.590]} & never & -- & 2\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+SybilRank filter & 0.586 {\scriptsize[0.585, 0.587]} & 0.514 {\scriptsize[0.508, 0.520]} & never & -- & 15\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+review score & 0.668 {\scriptsize[0.667, 0.669]} & 0.673 {\scriptsize[0.667, 0.680]} & 1.45 {\scriptsize[1.35, 1.53]} & 20 & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+Beta reputation & 0.672 {\scriptsize[0.670, 0.673]} & 0.673 {\scriptsize[0.666, 0.679]} & 1.14 {\scriptsize[1.09, 1.17]} & 20 & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+stake $10c$, by standing & 0.672 {\scriptsize[0.671, 0.673]} & 0.538 {\scriptsize[0.526, 0.550]} & 0.89 {\scriptsize[0.76, 0.99]} & n.c. & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+rank by stake & 0.661 {\scriptsize[0.660, 0.662]} & 0.499 {\scriptsize[0.488, 0.511]} & 0.52 {\scriptsize[0.48, 0.55]} & n.c. & 0\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+\midrule
+seed of standing only ($\alpha = 0$) & 0.661 {\scriptsize[0.660, 0.662]} & 0.499 {\scriptsize[0.488, 0.511]} & & & & \\
+payment only & 0.639 {\scriptsize[0.638, 0.640]} & 0.501 {\scriptsize[0.493, 0.508]} & & & & \\
+\midrule
+control: incumbents only & 0.672 {\scriptsize[0.671, 0.673]} & 0.538 {\scriptsize[0.526, 0.550]} & never & -- & 100\% & 0/10 {\scriptsize[0.00, 0.28]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{B2 in detail, forest world (simulation seeded by real data), 20 seeds, black-box attacker, $p = 0.1$. Hub ring of ten with ten attack edges: $r^\star_{\mathrm{BE}}$ at $\tau = 2$ when the goal is fixed at rank 3 and at rank 20 (the two goals attack the same five intents in every seed), and at $\tau = 0$ and $\tau = 10$ for the goal with the lowest $r^\star_{\mathrm{BE}}$ at that delay. Clique: a clique of ten, $\tau = 2$, lowest over the goals rank 3 and 20 and over two plans (the best member at the goal; every member at the goal), the four on one intent per seed. Lowest: the lowest $r^\star_{\mathrm{BE}}$ at $\tau = 2$ over the 16 ring variants run (hub and clique, 1 to 30 identities, goals rank 3 to 20); the hub ring of ten is seen on five intents per seed, every other variant on one. Profit: expected profit of the hub ring at $r = 1$, $\tau = 2$, in units of $c$, at the goal with the lowest $r^\star_{\mathrm{BE}}$; it gives the size of the gain where $r^\star_{\mathrm{BE}}$ is 0. ``never'' and ``0'' as in the headline table. Honest newcomers that arrive with the rings: share never on the shortlist within the 40 rounds; their selections per round relative to those of an incumbent provider of the same intents; share of the top-quality newcomers (success probability 0.99 with every requester) that reach the shortlist. Last column: share of incumbent providers the mechanism does not list at round 10. Intervals (with the choice among goals or variants resampled), $r^\star_{\mathrm{BE}}$ per goal and by intent size, and the remaining columns are in the result file.}
+\label{tab:scorecardforestbbb2}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{hub ring of ten, $r^\star_{\mathrm{BE}}$} & & & & \multicolumn{3}{c}{honest newcomers} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){9-11}
+mechanism & rank 3 & rank 20 & $\tau = 0$ & $\tau = 10$ & clique & lowest & profit & no shortlist & selections & top, shortlist & delisted \\
+\midrule
+standing, fanout-normalized & 0.71 & 0.67 & 1.21 & 0.23 & 0.51 & 0.16 & $+15.1$ & 100\% & 0.12 & 0\% & 1.7\% \\
+standing, two-hop cut & 0.72 & 0.64 & 1.17 & 0.22 & 0.50 & 0.17 & $+14.4$ & 100\% & 0.12 & 0\% & 1.7\% \\
+standing, geometric & 0.01 & 0.01 & 0.02 & 0.00 & 0.01 & 0.00 & $+143$ & 62\% & 235.36 & 81\% & 1.7\% \\
+raw PageRank & 0 & 0 & 0 & 0 & 0 & 0 & $+878$ & 54\% & 98.40 & 62\% & 0.0\% \\
+TrustRank, fixed set & 0 & 0 & 0 & 0 & never & 0 & $+0.16$ & 100\% & 0.11 & 0\% & 2.2\% \\
+TrustRank, seeds: mass $\geq 1$ & 0.35 & 0.29 & 0.45 & 0.15 & 0.99 & 0.25 & $+7.92$ & 100\% & 0.11 & 0\% & 2.2\% \\
+TrustRank, seeds: mass $\geq 2$ & 3.05 & 2.46 & 3.92 & 1.26 & 8.55 & 1.83 & $-19.8$ & 100\% & 0.11 & 0\% & 2.2\% \\
+EigenTrust, fixed set & never & never & never & never & never & never & $0.00$ & 100\% & 0.11 & 0\% & 2.2\% \\
+SybilRank filter & never & never & never & never & never & 0.33 & $0.00$ & 98\% & 0.75 & 0\% & 31.3\% \\
+review score & 4.82 & 1.45 & 0.15 & 1.79 & 1.45 & 1.30 & $-26.9$ & 100\% & 0.12 & 0\% & 0.0\% \\
+Beta reputation & 4.33 & 1.14 & 0.14 & 1.31 & 1.16 & 1.05 & $-8.21$ & 100\% & 0.13 & 0\% & 0.0\% \\
+stake $10c$, by standing & 0.90 & 1.07 & 1.91 & 0.31 & 1.07 & 0.56 & $+4.56$ & 100\% & 0.12 & 0\% & 1.7\% \\
+rank by stake & 0.52 & 0.53 & 1.37 & 0.15 & 0.53 & 0.52 & $+29.9$ & 100\% & 1.44 & 0\% & 0.0\% \\
+\midrule
+control: incumbents only & never & never & never & never & never & never & $0.00$ & 100\% & 0.00 & 0\% & 1.7\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Probe of the information barrier in the attack world of the scorecard (60 views on the synthetic graph: 5 seeds, three mechanisms, four ring sets; 48 views in the forest world: 4 seeds; three rounds after entry). A classifier receives only the view and tries to tell ring identities from honest ones. Structural: features that describe how the simulator stores an identity (index, delegation rows, flags, number of declared intents, round of arrival, a stake of exactly zero, a log row older than the identity's arrival). Observable: what a deployed mechanism could see (facts, stakes, edges, logged outcomes). Chance is the share of the larger class. Structural accuracy is the best of three probes (the best classifier on the exact tuple of discrete features, in sample; a held-out threshold on the index; a cross-validated logistic regression); observable accuracy is that of the cross-validated logistic regression. Purest set: the largest share of ring identities in any group of at least five identities with identical structural features. The views of one seed share the permutation of the indices, so for the index they are not independent draws and the pooled accuracy overstates what transfers: with the index threshold fitted on the other seeds and scored on the seed left out the accuracy among late principals is 0.485 on the synthetic graph and 0.507 in the forest world. Lower part: single rules, synthetic graph; precision is the share of ring identities among those the rule fires on. The observable rules are properties of the attack or conventions of the harness that a mechanism may use; they are not hidden.}
+\label{tab:probe}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrcccc@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{structural} & observable \\
+\cmidrule(lr){5-6}\cmidrule(l){7-7}
+candidate set & $n$ & ring & chance & accuracy & purest set & accuracy \\
+\midrule
+late principals & 10{,}290 & 5{,}145 & 0.500 & 0.507 & 0.500 & 1.000 \\
+late sub-agent nodes & 10{,}290 & 5{,}145 & 0.500 & 0.508 & 0.500 & 0.853 \\
+all principals & 610{,}290 & 5{,}145 & 0.992 & 0.992 & 0.500 & 0.995 \\
+\midrule
+late principals, forest & 8{,}232 & 4{,}116 & 0.500 & 0.524 & 0.500 & 1.000 \\
+late sub-agent nodes, forest & 8{,}232 & 4{,}116 & 0.500 & 0.504 & 0.500 & 0.853 \\
+all principals, forest & 1{,}735{,}800 & 4{,}116 & 0.998 & 0.998 & 0.500 & 0.999 \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lllrcc@{}}
+\toprule
+rule (``ring if \ldots'') & among & kind & fires on & precision & accuracy \\
+\midrule
+log row older than own arrival & late principals & structural & 0 & none fires & 0.500 \\
+log row in own round of arrival & late principals & observable & 806 & 1.000 & 0.578 \\
+stake below $10^{-5}$ & late principals & observable & 4{,}875 & 1.000 & 0.974 \\
+stake differs from facts by more than $10^{-5}$ & late principals & observable & 1{,}240 & 1.000 & 0.621 \\
+no reciprocated edge with an identity present at reset & late principals & observable & 5{,}145 & 1.000 & 1.000 \\
+log row older than own arrival & late sub-agent nodes & structural & 0 & none fires & 0.500 \\
+node links to a node that is not its delegation owner & late sub-agent nodes & observable & 3{,}630 & 1.000 & 0.853 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Further figures and tables}\label{app:morefigs}
+
+The remaining floats are the benchmark card of the two datasets (Table~\ref{tab:card}), the figures the main text cites for B1, B2 and B3, the price sweep of the acquisition cost, the cells in which the closed form and the simulation disagree, and the cohort-family simulator of \S\ref{sec:cohortproblem}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Benchmark card: the two datasets.}
+\label{tab:card}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+ & REP Web invite forest (real) & synthetic multi-platform graph \\
+\midrule
+nodes & 35{,}991 pseudonymized users; 5{,}183 components & 10{,}000 accounts, seven latent archetypes \\
+edges & 30{,}808 invite edges, each with its ISO week & 9{,}992 invite edges (a forest with 8 roots) and 9{,}000 endorsement edges \\
+signals & payment (three buckets), social and on-chain levels $\{0,1,2{+}\}$, trading $\{0,1{+}\}$, count of attested facts; attestation weeks for 8{,}791 users; cells under five users suppressed & spend in four contexts, levels $0$ to $4$ on seven platforms, an eight-dimensional taste vector; one account set by hand to an author's attested profile \\
+labels available & future inviting (from edge weeks); own payment; a fee level-up and a new connection after a cut-off for dated users; no interaction outcomes, refunds, bans or fraud flags & planted match quality per pair and reliability per account; interaction outcomes in simulation only \\
+time span & invite weeks 2026-W28 to W44 (early access from W28, public launch in September 2026); export of 2026-10-30 & static; simulated rounds \\
+access & on request under a data use agreement, if a legal review for the recipient finds a basis for sharing; aggregates published & included in the repository \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/q3_redesign.pdf}
+\caption{B3 in simulation, 10 seeds. (A, B) Share of seeds in which one of ten strictly
+better newcomers reaches standing rank 20 within 200 rounds, by incumbent history scale $\psi$, with
+newcomers kept fresh ($X = \infty$); (A) simulation seeded by real data, (B) synthetic. (C, D)
+Cumulative regret against the capacity-capped oracle at $\psi = 1$, mean and 95\% band.}
+\label{fig:q3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/r1_lift.pdf}
+\caption{Real data, B1 (\S\ref{sec:q2own}). (a) Test AUC of every scorer on the dated users at
+the three cut-offs, 95\% corrected resampled $t$ intervals. (b, c) Lift of the attested profile
+in AUC and AP. Above the dashed line: dated users, profile as of $T$, over activity and
+engagement. Below it, the checks of \S\ref{sec:q2own}: all users with the export-time profile at
+W39 (marked *, lift over the best scorer without the profile); dated users with the export-time
+profile at W39; all users with engagement as of $T$ and the Telegram-linked indicator as
+controls, at each cut-off.}
+\label{fig:r1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\textwidth]{figures/r7_attack_credit.pdf}
+\caption{Closed form (Lemma~\ref{rule:conserved}). Total mass conferred by one attested
+fact on a sybil tree of fanout $F$ and depth $h$, $w = 0.5$: geometric inheritance against
+fanout-normalized delegation, with and without the two-hop cut. The dotted line is the bound $w/(1-w)$.}
+\label{fig:credit}
+\end{figure}
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data, B2. Minimum spend to the top 1\% as the prices of a
+lower-bucket payment attestation ($c_{\mathrm{low}}$) and a social attestation
+($c_{\mathrm{social}}$) vary; $w = 0.5$, $g = 10$, $n_{\mathrm{s}} = 10$; mean and 95\% interval over 20 seeds.}
+\label{tab:sweep}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$c_{\mathrm{low}}$, $c_{\mathrm{social}}$ & geometric inheritance & fanout-normalized & fanout-normalized, two-hop cut \\
+\midrule
+1, 1 & 1.0 [1.0, 1.0] & 1.45 [1.20, 1.70] & 1.6 [1.3, 1.8] \\
+10, 1 & 1.0 [1.0, 1.0] & 6.2 [5.4, 7.2] & 6.6 [5.7, 7.7] \\
+10, 10 & 10.0 [10.0, 10.0] & 14.5 [12.0, 17.0] & 15.5 [13.0, 18.0] \\
+50, 10 & 10.0 [10.0, 10.0] & 60.5 [52.5, 69.5] & 62.5 [54.5, 71.5] \\
+50, 50 & 50.0 [50.0, 50.0] & 72.5 [60.0, 85.0] & 75.0 [65.0, 85.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data, B2. The seven $(p, \tau, x)$ cells in which simulated and
+continuous-arrival profit differ in sign: mean profit and mean number of extracted interactions.}
+\label{tab:q4dis}
+\begin{tabular}{@{}cccrrrr@{}}
+\toprule
+$p$ & $\tau$ & $x$ & simulated profit & approx.\ profit & simulated count & approx.\ count \\
+\midrule
+0.05 & 1 & 10 & 63 & $-84$ & 44.3 & 29.5 \\
+0.1 & 2 & 10 & 130 & $-89$ & 51.0 & 29.1 \\
+0.2 & 2 & 10 & 102 & $-139$ & 48.2 & 24.1 \\
+0.5 & 0 & 100 & 1{,}223 & $-180$ & 16.0 & 2.0 \\
+0.5 & 2 & 10 & 94 & $-169$ & 47.3 & 21.1 \\
+1.0 & 0 & 100 & 1{,}220 & $-280$ & 16.0 & 1.0 \\
+1.0 & 2 & 10 & 94 & $-179$ & 47.3 & 20.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synthetic, Problem~\ref{prob:cohort} (\S\ref{sec:bandits}). Cohort families on $N = 30$ arms and the regret of
+explore-then-commit on cohort releases, mean over 20 seeds, with the five-point log--log slope over
+$T = 10^3$ to $10^5$. The individual-feedback reference has regret 3{,}291.1 at $T = 10^5$ and
+slope 0.629.}
+\label{tab:op3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccrc@{}}
+\toprule
+family & cohorts & rank & identifiable & exposed arms & regret at $10^5$ & slope \\
+\midrule
+$k = 3$, disjoint blocks & 10 & 10 & no & 0 & 23{,}689.7 & 0.971 \\
+$k = 3$, cyclic windows & 30 & 28 & no & 0 & 8{,}460.4 & 0.781 \\
+$k = 3$, $2N$ random & 60 & 30 & yes & 30 & 3{,}883.0 & 0.640 \\
+$k = 5$, disjoint blocks & 6 & 6 & no & 0 & 29{,}162.9 & 0.970 \\
+$k = 5$, cyclic windows & 30 & 26 & no & 0 & 7{,}787.7 & 0.730 \\
+$k = 5$, $2N$ random & 60 & 30 & yes & 30 & 4{,}233.2 & 0.670 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage

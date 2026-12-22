@@ -1,0 +1,795 @@
+\begin{thebibliography}{150}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adler et~al.(2024)Adler, Hitzig, Jain, et~al.]{adler2024}
+Steven Adler, Zo{\"e} Hitzig, Shrey Jain, et~al.
+\newblock Personhood credentials: Artificial intelligence and the value of privacy-preserving tools to distinguish who is real online, 2024.
+\newblock arXiv:2408.07892.
+
+\bibitem[Alon et~al.(2013)Alon, Cesa-Bianchi, Gentile, and Mansour]{alon2013}
+Noga Alon, Nicol{\`o} Cesa-Bianchi, Claudio Gentile, and Yishay Mansour.
+\newblock From bandits to experts: A tale of domination and independence.
+\newblock In \emph{Advances in Neural Information Processing Systems 26 (NIPS 2013)}, pages 1610--1618, 2013.
+
+\bibitem[Alon et~al.(2015)Alon, Cesa-Bianchi, Dekel, and Koren]{alon2015}
+Noga Alon, Nicol{\`o} Cesa-Bianchi, Ofer Dekel, and Tomer Koren.
+\newblock Online learning with feedback graphs: Beyond bandits.
+\newblock In \emph{Proceedings of the 28th Conference on Learning Theory (COLT 2015)}, volume~40 of \emph{PMLR}, pages 23--35, 2015.
+
+\bibitem[Altman and Tennenholtz(2005)]{altman2005}
+Alon Altman and Moshe Tennenholtz.
+\newblock Ranking systems: The {PageRank} axioms.
+\newblock In \emph{Proceedings of the 6th ACM Conference on Electronic Commerce (EC '05)}, pages 1--8, 2005.
+
+\bibitem[Alvisi et~al.(2013)Alvisi, Clement, Epasto, Lattanzi, and Panconesi]{alvisi2013}
+Lorenzo Alvisi, Allen Clement, Alessandro Epasto, Silvio Lattanzi, and Alessandro Panconesi.
+\newblock {SoK}: The evolution of sybil defense via social networks.
+\newblock In \emph{Proceedings of the 2013 IEEE Symposium on Security and Privacy}, pages 382--396, 2013.
+
+\bibitem[Andersen et~al.(2006)Andersen, Chung, and Lang]{andersen2006}
+Reid Andersen, Fan Chung, and Kevin Lang.
+\newblock Local graph partitioning using {PageRank} vectors.
+\newblock In \emph{Proceedings of the 47th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2006)}, pages 475--486, 2006.
+
+\bibitem[Andersen et~al.(2008)Andersen, Borgs, Chayes, Feige, Flaxman, Kalai, Mirrokni, and Tennenholtz]{andersen2008}
+Reid Andersen, Christian Borgs, Jennifer Chayes, Uriel Feige, Abraham Flaxman, Adam Kalai, Vahab Mirrokni, and Moshe Tennenholtz.
+\newblock Trust-based recommendation systems: An axiomatic approach.
+\newblock In \emph{Proceedings of the 17th International World Wide Web Conference (WWW 2008)}, pages 199--208, 2008.
+
+\bibitem[Anderson et~al.(2015)Anderson, Huttenlocher, Kleinberg, Leskovec, and Tiwari]{anderson2015}
+Ashton Anderson, Daniel Huttenlocher, Jon Kleinberg, Jure Leskovec, and Mitul Tiwari.
+\newblock Global diffusion via cascading invitations: Structure, growth, and homophily.
+\newblock In \emph{Proceedings of the 24th International World Wide Web Conference (WWW 2015)}, pages 66--76, 2015.
+
+\bibitem[Aperjis and Johari(2010)]{aperjis2010}
+Christina Aperjis and Ramesh Johari.
+\newblock Optimal windows for aggregating ratings in electronic marketplaces.
+\newblock \emph{Management Science}, 56\penalty0 (5):\penalty0 864--880, 2010.
+
+\bibitem[Aral et~al.(2009)Aral, Muchnik, and Sundararajan]{aral2009}
+Sinan Aral, Lev Muchnik, and Arun Sundararajan.
+\newblock Distinguishing influence-based contagion from homophily-driven diffusion in dynamic networks.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 106\penalty0 (51):\penalty0 21544--21549, 2009.
+
+\bibitem[Arun et~al.(2024)Arun, Setty, and Thaler]{arun2024}
+Arasu Arun, Srinath Setty, and Justin Thaler.
+\newblock Jolt: {SNARKs} for virtual machines via lookups.
+\newblock In \emph{Advances in Cryptology -- EUROCRYPT 2024}, volume 14656 of \emph{LNCS}, pages 3--33, 2024.
+
+\bibitem[Babaioff et~al.(2012)Babaioff, Dobzinski, Oren, and Zohar]{babaioff2012}
+Moshe Babaioff, Shahar Dobzinski, Sigal Oren, and Aviv Zohar.
+\newblock On {Bitcoin} and red balloons.
+\newblock In \emph{Proceedings of the 13th ACM Conference on Electronic Commerce (EC 2012)}, pages 56--73, 2012.
+\newblock \doi{10.1145/2229012.2229022}.
+
+\bibitem[Bansal et~al.(2025)]{bansal2025}
+Gagan Bansal et~al.
+\newblock Magentic marketplace: An open-source environment for studying agentic markets.
+\newblock arXiv:2510.25779, 2025.
+
+\bibitem[Bart{\'o}k et~al.(2014)Bart{\'o}k, Foster, P{\'a}l, Rakhlin, and Szepesv{\'a}ri]{bartok2014}
+G{\'a}bor Bart{\'o}k, Dean~P. Foster, D{\'a}vid P{\'a}l, Alexander Rakhlin, and Csaba Szepesv{\'a}ri.
+\newblock Partial monitoring: Classification, regret bounds, and algorithms.
+\newblock \emph{Mathematics of Operations Research}, 39\penalty0 (4):\penalty0 967--997, 2014.
+
+\bibitem[Beluri et~al.(2024)Beluri, Acharya, Khodayari, Stivala, Pellegrino, and Holz]{beluri2024}
+Mario Beluri, Bhupendra Acharya, Soheil Khodayari, Giada Stivala, Giancarlo Pellegrino, and Thorsten Holz.
+\newblock Exploration of the dynamics of buy and sale of social media accounts.
+\newblock arXiv:2412.14985, 2024.
+
+\bibitem[Bhattacharjee and Goel(2005)]{bhattacharjee2005}
+Rajat Bhattacharjee and Ashish Goel.
+\newblock Avoiding ballot stuffing in {eBay}-like reputation systems.
+\newblock In \emph{Proceedings of the 2005 ACM SIGCOMM Workshop on Economics of Peer-to-Peer Systems}, pages 133--137, 2005.
+\newblock \doi{10.1145/1080192.1080203}.
+
+\bibitem[Bianchini et~al.(2005)Bianchini, Gori, and Scarselli]{bianchini2005}
+Monica Bianchini, Marco Gori, and Franco Scarselli.
+\newblock Inside {PageRank}.
+\newblock \emph{ACM Transactions on Internet Technology}, 5\penalty0 (1):\penalty0 92--128, 2005.
+
+\bibitem[Boldi et~al.(2011)Boldi, Bonchi, Castillo, and Vigna]{boldi2011}
+Paolo Boldi, Francesco Bonchi, Carlos Castillo, and Sebastiano Vigna.
+\newblock Viscous democracy for social networks.
+\newblock \emph{Communications of the ACM}, 54\penalty0 (6):\penalty0 129--137, 2011.
+\newblock \doi{10.1145/1953122.1953154}.
+
+\bibitem[Borge et~al.(2017)Borge, Kokoris-Kogias, Jovanovic, Gasser, Gailly, and Ford]{borge2017}
+Maria Borge, Eleftherios Kokoris-Kogias, Philipp Jovanovic, Linus Gasser, Nicolas Gailly, and Bryan Ford.
+\newblock Proof-of-personhood: Redemocratizing permissionless cryptocurrencies.
+\newblock In \emph{2017 IEEE European Symposium on Security and Privacy Workshops (EuroS\&PW)}, pages 23--26, 2017.
+\newblock \doi{10.1109/EuroSPW.2017.46}.
+
+\bibitem[Brill(2018)]{brill2018}
+Markus Brill.
+\newblock Interactive democracy.
+\newblock In \emph{Proceedings of the 17th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2018)}, pages 1183--1187, 2018.
+
+\bibitem[Camenisch and Lysyanskaya(2001)]{camenisch2001}
+Jan Camenisch and Anna Lysyanskaya.
+\newblock An efficient system for non-transferable anonymous credentials with optional anonymity revocation.
+\newblock In \emph{Advances in Cryptology -- EUROCRYPT 2001}, volume 2045 of \emph{LNCS}, pages 93--118, 2001.
+
+\bibitem[Cao et~al.(2012)Cao, Sirivianos, Yang, and Pregueiro]{cao2012}
+Qiang Cao, Michael Sirivianos, Xiaowei Yang, and Tiago Pregueiro.
+\newblock Aiding the detection of fake accounts in large scale social online services.
+\newblock In \emph{Proceedings of the 9th USENIX Symposium on Networked Systems Design and Implementation (NSDI 2012)}, pages 197--210, 2012.
+
+\bibitem[Carpentier and Valko(2015)]{carpentier2015}
+Alexandra Carpentier and Michal Valko.
+\newblock Simple regret for infinitely many armed bandits.
+\newblock In \emph{Proceedings of the 32nd International Conference on Machine Learning (ICML 2015)}, volume~37 of \emph{PMLR}, pages 1133--1141, 2015.
+
+\bibitem[Cesa-Bianchi et~al.(2013)Cesa-Bianchi, Gentile, and Zappella]{cesabianchi2013}
+Nicol{\`o} Cesa-Bianchi, Claudio Gentile, and Giovanni Zappella.
+\newblock A gang of bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems 26 (NIPS 2013)}, pages 737--745, 2013.
+
+\bibitem[Chakrabarti et~al.(2008)Chakrabarti, Kumar, Radlinski, and Upfal]{chakrabarti2008}
+Deepayan Chakrabarti, Ravi Kumar, Filip Radlinski, and Eli Upfal.
+\newblock Mortal multi-armed bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems 21 (NIPS 2008)}, pages 273--280, 2008.
+
+\bibitem[Chan et~al.(2011)Chan, Shi, and Song]{chan2011}
+T.-H.~Hubert Chan, Elaine Shi, and Dawn Song.
+\newblock Private and continual release of statistics.
+\newblock \emph{ACM Transactions on Information and System Security}, 14\penalty0 (3):\penalty0 26:1--26:24, 2011.
+\newblock \doi{10.1145/2043621.2043626}.
+
+\bibitem[Chaney et~al.(2018)Chaney, Stewart, and Engelhardt]{chaney2018}
+Allison J.~B. Chaney, Brandon~M. Stewart, and Barbara~E. Engelhardt.
+\newblock How algorithmic confounding in recommendation systems increases homogeneity and decreases utility.
+\newblock In \emph{Proceedings of the 12th ACM Conference on Recommender Systems}, pages 224--232, 2018.
+\newblock \doi{10.1145/3240323.3240370}.
+
+\bibitem[Chaum(1985)]{chaum1985}
+David Chaum.
+\newblock Security without identification: Transaction systems to make big brother obsolete.
+\newblock \emph{Communications of the ACM}, 28\penalty0 (10):\penalty0 1030--1044, 1985.
+
+\bibitem[Chen et~al.(2023)Chen, Zaharia, and Zou]{chen2023frugalgpt}
+Lingjiao Chen, Matei Zaharia, and James Zou.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and improving performance.
+\newblock arXiv:2305.05176, 2023.
+
+\bibitem[Cheng and Friedman(2005)]{cheng2005}
+Alice Cheng and Eric Friedman.
+\newblock Sybilproof reputation mechanisms.
+\newblock In \emph{Proceedings of the ACM SIGCOMM Workshop on Economics of Peer-to-Peer Systems}, pages 128--132, 2005.
+
+\bibitem[Cheng and Friedman(2006)]{cheng2006}
+Alice Cheng and Eric Friedman.
+\newblock Manipulability of {PageRank} under sybil strategies.
+\newblock In \emph{First Workshop on the Economics of Networked Systems (NetEcon '06)}, 2006.
+\newblock URL \url{https://netecon.seas.harvard.edu/NetEcon06/index06.html}.
+
+\bibitem[Chitra and Raphael(2019)]{chitra2019}
+Uthsav Chitra and Benjamin~J. Raphael.
+\newblock Random walks on hypergraphs with edge-dependent vertex weights.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine Learning (ICML 2019)}, volume~97 of \emph{PMLR}, pages 1172--1181, 2019.
+
+\bibitem[Christoff and Grossi(2017)]{christoff2017}
+Zo{\'e} Christoff and Davide Grossi.
+\newblock Binary voting with delegable proxy: An analysis of liquid democracy.
+\newblock In \emph{Proceedings of the 16th Conference on Theoretical Aspects of Rationality and Knowledge (TARK 2017)}, volume 251 of \emph{EPTCS}, pages 134--150, 2017.
+
+\bibitem[Conitzer and Sandholm(2006)]{conitzer2006}
+Vincent Conitzer and Tuomas Sandholm.
+\newblock Computing the optimal strategy to commit to.
+\newblock In \emph{Proceedings of the 7th ACM Conference on Electronic Commerce (EC '06)}, pages 82--90, 2006.
+
+\bibitem[Cripps et~al.(2004)Cripps, Mailath, and Samuelson]{cripps2004}
+Martin~W. Cripps, George~J. Mailath, and Larry Samuelson.
+\newblock Imperfect monitoring and impermanent reputations.
+\newblock \emph{Econometrica}, 72\penalty0 (2):\penalty0 407--432, 2004.
+
+\bibitem[Danezis and Mittal(2009)]{danezis2009}
+George Danezis and Prateek Mittal.
+\newblock {SybilInfer}: Detecting sybil nodes using social networks.
+\newblock In \emph{Proceedings of the Network and Distributed System Security Symposium (NDSS 2009)}, 2009.
+
+\bibitem[Davidson et~al.(2018)Davidson, Goldberg, Sullivan, Tankersley, and Valsorda]{davidson2018}
+Alex Davidson, Ian Goldberg, Nick Sullivan, George Tankersley, and Filippo Valsorda.
+\newblock Privacy pass: Bypassing internet challenges anonymously.
+\newblock \emph{Proceedings on Privacy Enhancing Technologies}, 2018\penalty0 (3):\penalty0 164--180, 2018.
+\newblock \doi{10.1515/popets-2018-0026}.
+
+\bibitem[Davidson et~al.(2023)Davidson, Faz-Hernandez, Sullivan, and Wood]{rfc9497}
+Alex Davidson, Armando Faz-Hernandez, Nick Sullivan, and Christopher~A. Wood.
+\newblock Oblivious pseudorandom functions ({OPRFs}) using prime-order groups.
+\newblock RFC 9497, Internet Research Task Force, 2023.
+
+\bibitem[de~Montjoye et~al.(2015)de~Montjoye, Radaelli, Singh, and Pentland]{montjoye2015}
+Yves-Alexandre de~Montjoye, Laura Radaelli, Vivek~Kumar Singh, and Alex Pentland.
+\newblock Unique in the shopping mall: On the reidentifiability of credit card metadata.
+\newblock \emph{Science}, 347\penalty0 (6221):\penalty0 536--539, 2015.
+\newblock \doi{10.1126/science.1256297}.
+
+\bibitem[De~Rossi et~al.(2025)De~Rossi, Crapis, Ellis, and Reppel]{erc8004}
+Marco De~Rossi, Davide Crapis, Jordan Ellis, and Erik Reppel.
+\newblock {ERC-8004}: Trustless agents.
+\newblock Ethereum Improvement Proposals, ERC-8004 (Draft, Standards Track: ERC), 2025.
+\newblock URL \url{https://eips.ethereum.org/EIPS/eip-8004}.
+\newblock Created 2025-08-13.
+
+\bibitem[Dellarocas(2003)]{dellarocas2003}
+Chrysanthos Dellarocas.
+\newblock The digitization of word of mouth: Promise and challenges of online feedback mechanisms.
+\newblock \emph{Management Science}, 49\penalty0 (10):\penalty0 1407--1424, 2003.
+
+\bibitem[Dinur and Nissim(2003)]{dinur2003}
+Irit Dinur and Kobbi Nissim.
+\newblock Revealing information while preserving privacy.
+\newblock In \emph{Proceedings of the 22nd ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database Systems (PODS 2003)}, pages 202--210, 2003.
+
+\bibitem[Douceur(2002)]{douceur2002}
+John~R. Douceur.
+\newblock The sybil attack.
+\newblock In \emph{Peer-to-Peer Systems: First International Workshop (IPTPS 2002)}, volume 2429 of \emph{LNCS}, pages 251--260. Springer, 2002.
+
+\bibitem[Drucker and Fleischer(2012)]{drucker2012}
+Fabio~A. Drucker and Lisa~K. Fleischer.
+\newblock Simpler sybil-proof mechanisms for multi-level marketing.
+\newblock In \emph{Proceedings of the 13th ACM Conference on Electronic Commerce (EC 2012)}, pages 441--458, 2012.
+\newblock \doi{10.1145/2229012.2229046}.
+
+\bibitem[Dwork et~al.(2010)Dwork, Naor, Pitassi, and Rothblum]{dwork2010}
+Cynthia Dwork, Moni Naor, Toniann Pitassi, and Guy~N. Rothblum.
+\newblock Differential privacy under continual observation.
+\newblock In \emph{Proceedings of the 42nd ACM Symposium on Theory of Computing (STOC 2010)}, pages 715--724, 2010.
+\newblock \doi{10.1145/1806689.1806787}.
+
+\bibitem[Emek et~al.(2011)Emek, Karidi, Tennenholtz, and Zohar]{emek2011}
+Yuval Emek, Ron Karidi, Moshe Tennenholtz, and Aviv Zohar.
+\newblock Mechanisms for multi-level marketing.
+\newblock In \emph{Proceedings of the 12th ACM Conference on Electronic Commerce (EC 2011)}, pages 209--218, 2011.
+\newblock \doi{10.1145/1993574.1993606}.
+
+\bibitem[Faria(1985)]{faria1985}
+Isabel Faria.
+\newblock Permanental roots and the star degree of a graph.
+\newblock \emph{Linear Algebra and its Applications}, 64:\penalty0 255--265, 1985.
+
+\bibitem[Feldman et~al.(2006)Feldman, Papadimitriou, Chuang, and Stoica]{feldman2006}
+Michal Feldman, Christos Papadimitriou, John Chuang, and Ion Stoica.
+\newblock Free-riding and whitewashing in peer-to-peer systems.
+\newblock \emph{IEEE Journal on Selected Areas in Communications}, 24\penalty0 (5):\penalty0 1010--1019, 2006.
+
+\bibitem[Frasca et~al.(2020)Frasca, Rossi, Eynard, Chamberlain, Bronstein, and Monti]{frasca2020}
+Fabrizio Frasca, Emanuele Rossi, Davide Eynard, Ben Chamberlain, Michael Bronstein, and Federico Monti.
+\newblock {SIGN}: Scalable inception graph neural networks.
+\newblock arXiv:2004.11198, 2020.
+
+\bibitem[Friedman et~al.(2007)Friedman, Resnick, and Sami]{friedman2007}
+Eric Friedman, Paul Resnick, and Rahul Sami.
+\newblock Manipulation-resistant reputation systems.
+\newblock In Noam Nisan, Tim Roughgarden, {\'E}va Tardos, and Vijay~V. Vazirani, editors, \emph{Algorithmic Game Theory}, chapter~27, pages 677--698. Cambridge University Press, 2007.
+\newblock \doi{10.1017/CBO9780511800481.029}.
+
+\bibitem[Friedman and Resnick(2001)]{friedman2001}
+Eric~J. Friedman and Paul Resnick.
+\newblock The social cost of cheap pseudonyms.
+\newblock \emph{Journal of Economics \& Management Strategy}, 10\penalty0 (2):\penalty0 173--199, 2001.
+
+\bibitem[Gao et~al.(2019)Gao, Han, Ren, and Zhou]{gao2019}
+Zijun Gao, Yanjun Han, Zhimei Ren, and Zhengqing Zhou.
+\newblock Batched multi-armed bandits problem.
+\newblock In \emph{Advances in Neural Information Processing Systems 32 (NeurIPS 2019)}, 2019.
+
+\bibitem[Gatta et~al.(2026)Gatta, Naviglio, and Tarantelli]{gatta2026}
+Federico Gatta, Manuel Naviglio, and Francesco Tarantelli.
+\newblock Tempting the agent: The economics of reputation without persistent identity in {AI} agent markets.
+\newblock arXiv:2609.02992, 2026.
+
+\bibitem[Gentile et~al.(2014)Gentile, Li, and Zappella]{gentile2014}
+Claudio Gentile, Shuai Li, and Giovanni Zappella.
+\newblock Online clustering of bandits.
+\newblock In \emph{Proceedings of the 31st International Conference on Machine Learning (ICML 2014)}, volume~32 of \emph{PMLR}, pages 757--765, 2014.
+
+\bibitem[G{\"o}lz et~al.(2021)G{\"o}lz, Kahng, Mackenzie, and Procaccia]{goelz2021}
+Paul G{\"o}lz, Anson Kahng, Simon Mackenzie, and Ariel~D. Procaccia.
+\newblock The fluid mechanics of liquid democracy.
+\newblock \emph{ACM Transactions on Economics and Computation}, 9\penalty0 (4):\penalty0 1--39, 2021.
+\newblock \doi{10.1145/3485012}.
+\newblock Conference version in Web and Internet Economics (WINE 2018), LNCS 11316, pp.~188--202.
+
+\bibitem[Grover and Leskovec(2016)]{grover2016}
+Aditya Grover and Jure Leskovec.
+\newblock node2vec: Scalable feature learning for networks.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2016)}, pages 855--864, 2016.
+
+\bibitem[Gurkan et~al.(2020)Gurkan, Jie, and Whitehat]{semaphore2020}
+Kobi Gurkan, Koh~Wei Jie, and Barry Whitehat.
+\newblock Community proposal: Semaphore: Zero-knowledge signaling on {Ethereum}.
+\newblock ZKProof Community Proposal, 3rd ZKProof Workshop, March 2020.
+\newblock URL \url{https://docs.zkproof.org/pages/standards/accepted-workshop3/proposal-semaphore.pdf}.
+
+\bibitem[Guy et~al.(2009)Guy, Zwerdling, Carmel, Ronen, Uziel, Yogev, and Ofek-Koifman]{guy2009}
+Ido Guy, Naama Zwerdling, David Carmel, Inbal Ronen, Erel Uziel, Sivan Yogev, and Shila Ofek-Koifman.
+\newblock Personalized recommendation of social software items based on social relations.
+\newblock In \emph{Proceedings of the Third ACM Conference on Recommender Systems (RecSys)}, pages 53--60, 2009.
+\newblock \doi{10.1145/1639714.1639725}.
+
+\bibitem[Gy{\"o}ngyi et~al.(2004)Gy{\"o}ngyi, Garcia-Molina, and Pedersen]{gyongyi2004}
+Zolt{\'a}n Gy{\"o}ngyi, Hector Garcia-Molina, and Jan Pedersen.
+\newblock Combating web spam with {TrustRank}.
+\newblock In \emph{Proceedings of the 30th International Conference on Very Large Data Bases (VLDB 2004)}, pages 576--587, 2004.
+
+\bibitem[Hamilton et~al.(2017)Hamilton, Ying, and Leskovec]{hamilton2017}
+William~L. Hamilton, Rex Ying, and Jure Leskovec.
+\newblock Inductive representation learning on large graphs.
+\newblock In \emph{Advances in Neural Information Processing Systems 30 (NIPS 2017)}, pages 1024--1034, 2017.
+
+\bibitem[Hanawal et~al.(2015)Hanawal, Saligrama, Valko, and Munos]{hanawal2015}
+Manjesh~Kumar Hanawal, Venkatesh Saligrama, Michal Valko, and R{\'e}mi Munos.
+\newblock Cheap bandits.
+\newblock In \emph{Proceedings of the 32nd International Conference on Machine Learning (ICML 2015)}, volume~37 of \emph{Proceedings of Machine Learning Research}, pages 2133--2142, 2015.
+
+\bibitem[Haveliwala(2002)]{haveliwala2002}
+Taher~H. Haveliwala.
+\newblock Topic-sensitive {PageRank}.
+\newblock In \emph{Proceedings of the 11th International World Wide Web Conference (WWW 2002)}, pages 517--526, 2002.
+
+\bibitem[Hay et~al.(2008)Hay, Miklau, Jensen, Towsley, and Weis]{hay2008}
+Michael Hay, Gerome Miklau, David Jensen, Don Towsley, and Philipp Weis.
+\newblock Resisting structural re-identification in anonymized social networks.
+\newblock \emph{Proceedings of the VLDB Endowment}, 1\penalty0 (1):\penalty0 102--114, 2008.
+
+\bibitem[He et~al.(2026)He, Cai, Wu, Zheng, Jiang, et~al.]{he2026recursive}
+Lixuan He, Shengqu Cai, Fang Wu, Shikang Zheng, Liwei Jiang, et~al.
+\newblock Recursive collective intelligence: Emergence on an equal-budget ladder in multi-agent {LLM} systems.
+\newblock arXiv:2611.32606, 2026.
+
+\bibitem[Hopcroft and Sheldon(2007)]{hopcroft2007}
+John Hopcroft and Daniel Sheldon.
+\newblock Manipulation-resistant reputations using hitting time.
+\newblock In \emph{Algorithms and Models for the Web-Graph (WAW 2007)}, volume 4863 of \emph{Lecture Notes in Computer Science}, pages 68--81. Springer, 2007.
+
+\bibitem[H{\"o}rner(2002)]{horner2002}
+Johannes H{\"o}rner.
+\newblock Reputation and competition.
+\newblock \emph{American Economic Review}, 92\penalty0 (3):\penalty0 644--663, 2002.
+
+\bibitem[Hu et~al.(2026)Hu, Rong, and Van~Kleek]{hu2026dissociative}
+Botao~Amber Hu, Helena Rong, and Max Van~Kleek.
+\newblock Dissociative identity: Language model agents lack grounding for reputation mechanisms.
+\newblock arXiv:2605.30169; ACM FAccT 2026, 2026.
+
+\bibitem[Jeh and Widom(2003)]{jeh2003}
+Glen Jeh and Jennifer Widom.
+\newblock Scaling personalized web search.
+\newblock In \emph{Proceedings of the 12th International World Wide Web Conference (WWW 2003)}, pages 271--279, 2003.
+
+\bibitem[Johnson et~al.(2007)Johnson, Kapadia, Tsang, and Smith]{johnson2007}
+Peter~C. Johnson, Apu Kapadia, Patrick~P. Tsang, and Sean~W. Smith.
+\newblock Nymble: Anonymous {IP}-address blocking.
+\newblock In \emph{Privacy Enhancing Technologies (PET 2007)}, volume 4776 of \emph{Lecture Notes in Computer Science}, pages 113--133. Springer, 2007.
+
+\bibitem[J{\o}sang et~al.(2007)J{\o}sang, Ismail, and Boyd]{josang2007}
+Audun J{\o}sang, Roslan Ismail, and Colin Boyd.
+\newblock A survey of trust and reputation systems for online service provision.
+\newblock \emph{Decision Support Systems}, 43\penalty0 (2):\penalty0 618--644, 2007.
+
+\bibitem[Joulani et~al.(2013)Joulani, Gy{\"o}rgy, and Szepesv{\'a}ri]{joulani2013}
+Pooria Joulani, Andr{\'a}s Gy{\"o}rgy, and Csaba Szepesv{\'a}ri.
+\newblock Online learning under delayed feedback.
+\newblock In \emph{Proceedings of the 30th International Conference on Machine Learning (ICML 2013)}, volume~28 of \emph{PMLR}, pages 1453--1461, 2013.
+
+\bibitem[Kahng et~al.(2021)Kahng, Mackenzie, and Procaccia]{kahng2021}
+Anson Kahng, Simon Mackenzie, and Ariel~D. Procaccia.
+\newblock Liquid democracy: An algorithmic perspective.
+\newblock \emph{Journal of Artificial Intelligence Research}, 70:\penalty0 1223--1252, 2021.
+\newblock Conference version in Proceedings of the 32nd AAAI Conference on Artificial Intelligence (AAAI 2018), pp.~1095--1102.
+
+\bibitem[Kamvar et~al.(2003)Kamvar, Schlosser, and Garcia-Molina]{kamvar2003}
+Sepandar~D. Kamvar, Mario~T. Schlosser, and Hector Garcia-Molina.
+\newblock The {EigenTrust} algorithm for reputation management in {P2P} networks.
+\newblock In \emph{Proceedings of the 12th International World Wide Web Conference (WWW '03)}, pages 640--651, 2003.
+
+\bibitem[Kaufmann et~al.(2012)Kaufmann, Korda, and Munos]{kaufmann2012}
+Emilie Kaufmann, Nathaniel Korda, and R{\'e}mi Munos.
+\newblock Thompson sampling: An asymptotically optimal finite-time analysis.
+\newblock In \emph{Algorithmic Learning Theory (ALT)}, volume 7568 of \emph{Lecture Notes in Computer Science}, pages 199--213. Springer, 2012.
+
+\bibitem[Kim et~al.(2025)Kim, Gu, Park, Park, Schmidgall, et~al.]{kim2025scaling}
+Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, Samuel Schmidgall, et~al.
+\newblock Towards a science of scaling agent systems.
+\newblock arXiv:2512.08296, 2025.
+
+\bibitem[Kirschner et~al.(2020)Kirschner, Lattimore, and Krause]{kirschner2020}
+Johannes Kirschner, Tor Lattimore, and Andreas Krause.
+\newblock Information directed sampling for linear partial monitoring.
+\newblock In \emph{Proceedings of the 33rd Conference on Learning Theory (COLT 2020)}, volume 125 of \emph{PMLR}, pages 2328--2369, 2020.
+
+\bibitem[Kleinberg et~al.(2010)Kleinberg, Niculescu-Mizil, and Sharma]{kleinberg2010}
+Robert Kleinberg, Alexandru Niculescu-Mizil, and Yogeshwer Sharma.
+\newblock Regret bounds for sleeping experts and bandits.
+\newblock \emph{Machine Learning}, 80\penalty0 (2--3):\penalty0 245--272, 2010.
+
+\bibitem[Koc{\'a}k et~al.(2014)Koc{\'a}k, Valko, Munos, and Agrawal]{kocak2014}
+Tom{\'a}{\v{s}} Koc{\'a}k, Michal Valko, R{\'e}mi Munos, and Shipra Agrawal.
+\newblock Spectral {Thompson} sampling.
+\newblock In \emph{Proceedings of the 28th AAAI Conference on Artificial Intelligence (AAAI 2014)}, pages 1911--1917, 2014.
+
+\bibitem[Koc{\'a}k et~al.(2020)Koc{\'a}k, Munos, Kveton, Agrawal, and Valko]{kocak2020}
+Tom{\'a}{\v{s}} Koc{\'a}k, R{\'e}mi Munos, Branislav Kveton, Shipra Agrawal, and Michal Valko.
+\newblock Spectral bandits.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0 (218):\penalty0 1--44, 2020.
+
+\bibitem[Kreps and Wilson(1982)]{kreps1982}
+David~M. Kreps and Robert Wilson.
+\newblock Reputation and imperfect information.
+\newblock \emph{Journal of Economic Theory}, 27\penalty0 (2):\penalty0 253--279, 1982.
+
+\bibitem[Kumar et~al.(2016)Kumar, Spezzano, Subrahmanian, and Faloutsos]{kumar2016}
+Srijan Kumar, Francesca Spezzano, V.~S. Subrahmanian, and Christos Faloutsos.
+\newblock Edge weight prediction in weighted signed networks.
+\newblock In \emph{Proceedings of the IEEE 16th International Conference on Data Mining (ICDM 2016)}, pages 221--230, 2016.
+\newblock \doi{10.1109/ICDM.2016.0033}.
+
+\bibitem[Kumar et~al.(2018)Kumar, Hooi, Makhija, Kumar, Faloutsos, and Subrahmanian]{kumar2018}
+Srijan Kumar, Bryan Hooi, Disha Makhija, Mohit Kumar, Christos Faloutsos, and V.~S. Subrahmanian.
+\newblock {REV2}: Fraudulent user prediction in rating platforms.
+\newblock In \emph{Proceedings of the 11th ACM International Conference on Web Search and Data Mining (WSDM 2018)}, pages 333--341, 2018.
+\newblock \doi{10.1145/3159652.3159729}.
+
+\bibitem[Lai and Robbins(1985)]{lai1985}
+Tze~Leung Lai and Herbert Robbins.
+\newblock Asymptotically efficient adaptive allocation rules.
+\newblock \emph{Advances in Applied Mathematics}, 6\penalty0 (1):\penalty0 4--22, 1985.
+\newblock \doi{10.1016/0196-8858(85)90002-8}.
+
+\bibitem[Lakkaraju et~al.(2017)Lakkaraju, Kleinberg, Leskovec, Ludwig, and Mullainathan]{lakkaraju2017}
+Himabindu Lakkaraju, Jon Kleinberg, Jure Leskovec, Jens Ludwig, and Sendhil Mullainathan.
+\newblock The selective labels problem: Evaluating algorithmic predictions in the presence of unobservables.
+\newblock In \emph{Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pages 275--284, 2017.
+\newblock \doi{10.1145/3097983.3098066}.
+
+\bibitem[Langville and Meyer(2004)]{langville2004}
+Amy~N. Langville and Carl~D. Meyer.
+\newblock Deeper inside {PageRank}.
+\newblock \emph{Internet Mathematics}, 1\penalty0 (3):\penalty0 335--380, 2004.
+
+\bibitem[Lattimore and Szepesv{\'a}ri(2019)]{lattimore2019}
+Tor Lattimore and Csaba Szepesv{\'a}ri.
+\newblock Cleaning up the neighborhood: A full classification for adversarial partial monitoring.
+\newblock In \emph{Proceedings of the 30th International Conference on Algorithmic Learning Theory (ALT 2019)}, volume~98 of \emph{PMLR}, pages 529--556, 2019.
+
+\bibitem[Lattimore and Szepesv{\'a}ri(2020)]{lattimore2020}
+Tor Lattimore and Csaba Szepesv{\'a}ri.
+\newblock \emph{Bandit Algorithms}.
+\newblock Cambridge University Press, 2020.
+
+\bibitem[Levien(2009)]{levien2009}
+Raph Levien.
+\newblock Attack-resistant trust metrics.
+\newblock In \emph{Computing with Social Trust}, pages 121--132. Springer, 2009.
+
+\bibitem[Li et~al.(2010)Li, Chu, Langford, and Schapire]{li2010}
+Lihong Li, Wei Chu, John Langford, and Robert~E. Schapire.
+\newblock A contextual-bandit approach to personalized news article recommendation.
+\newblock In \emph{Proceedings of the 19th International World Wide Web Conference (WWW 2010)}, pages 661--670, 2010.
+
+\bibitem[Li et~al.(2011)Li, Chu, Langford, and Wang]{li2011}
+Lihong Li, Wei Chu, John Langford, and Xuanhui Wang.
+\newblock Unbiased offline evaluation of contextual-bandit-based news article recommendation algorithms.
+\newblock In \emph{Proceedings of the 4th ACM International Conference on Web Search and Data Mining (WSDM 2011)}, pages 297--306, 2011.
+
+\bibitem[Liben-Nowell and Kleinberg(2007)]{libennowell2007}
+David Liben-Nowell and Jon Kleinberg.
+\newblock The link-prediction problem for social networks.
+\newblock \emph{Journal of the American Society for Information Science and Technology}, 58\penalty0 (7):\penalty0 1019--1031, 2007.
+
+\bibitem[Liu and Skrzypacz(2014)]{liu2014}
+Qingmin Liu and Andrzej Skrzypacz.
+\newblock Limited records and reputation bubbles.
+\newblock \emph{Journal of Economic Theory}, 151:\penalty0 2--29, 2014.
+
+\bibitem[Liu et~al.(2026)Liu, Li, Li, Fang, Xu, Shi, and Evans]{liu2026markets}
+Xiao Liu, Haoyang Li, Songwei Li, Hongbo Fang, Fengli Xu, Feng Shi, and James Evans.
+\newblock Markets, not planners: Decentralized orchestration of {LLM} agents with private information.
+\newblock arXiv:2608.23867, 2026.
+
+\bibitem[Lysyanskaya et~al.(2000)Lysyanskaya, Rivest, Sahai, and Wolf]{lysyanskaya2000}
+Anna Lysyanskaya, Ronald~L. Rivest, Amit Sahai, and Stefan Wolf.
+\newblock Pseudonym systems.
+\newblock In \emph{Selected Areas in Cryptography (SAC 1999)}, volume 1758 of \emph{Lecture Notes in Computer Science}, pages 184--199. Springer, 2000.
+
+\bibitem[Ma et~al.(2008)Ma, Yang, Lyu, and King]{ma2008}
+Hao Ma, Haixuan Yang, Michael~R. Lyu, and Irwin King.
+\newblock {SoRec}: Social recommendation using probabilistic matrix factorization.
+\newblock In \emph{Proceedings of the 17th ACM Conference on Information and Knowledge Management (CIKM)}, pages 931--940, 2008.
+\newblock \doi{10.1145/1458082.1458205}.
+
+\bibitem[Mailath and Samuelson(2001)]{mailath2001}
+George~J. Mailath and Larry Samuelson.
+\newblock Who wants a good reputation?
+\newblock \emph{The Review of Economic Studies}, 68\penalty0 (2):\penalty0 415--441, 2001.
+
+\bibitem[Maleki et~al.(2026)Maleki, Sainz, Legarda, and Santos-Grueiro]{maleki2026}
+Homayoun Maleki, Nekane Sainz, Jon Legarda, and Igor Santos-Grueiro.
+\newblock Identity amortization: Shared resources and the cost of sybil attacks.
+\newblock arXiv:2610.32685, 2026.
+
+\bibitem[Mannor and Shamir(2011)]{mannor2011}
+Shie Mannor and Ohad Shamir.
+\newblock From bandits to experts: On the value of side-observations.
+\newblock In \emph{Advances in Neural Information Processing Systems 24 (NIPS 2011)}, pages 684--692, 2011.
+
+\bibitem[Maram et~al.(2021)Maram, Malvai, Zhang, Jean-Louis, Frolov, Kell, Lobban, Moy, Juels, and Miller]{maram2021}
+Deepak Maram, Harjasleen Malvai, Fan Zhang, Nerla Jean-Louis, Alexander Frolov, Tyler Kell, Tyrone Lobban, Christine Moy, Ari Juels, and Andrew Miller.
+\newblock {CanDID}: Can-do decentralized identity with legacy compatibility, sybil-resistance, and accountability.
+\newblock In \emph{IEEE Symposium on Security and Privacy}, 2021.
+\newblock \doi{10.1109/SP40001.2021.00038}.
+
+\bibitem[Miller et~al.(2005)Miller, Resnick, and Zeckhauser]{miller2005}
+Nolan Miller, Paul Resnick, and Richard Zeckhauser.
+\newblock Eliciting informative feedback: The peer-prediction method.
+\newblock \emph{Management Science}, 51\penalty0 (9):\penalty0 1359--1373, 2005.
+
+\bibitem[Nadeau and Bengio(2003)]{nadeau2003}
+Claude Nadeau and Yoshua Bengio.
+\newblock Inference for the generalization error.
+\newblock \emph{Machine Learning}, 52\penalty0 (3):\penalty0 239--281, 2003.
+
+\bibitem[Narayanan and Shmatikov(2008)]{narayanan2008}
+Arvind Narayanan and Vitaly Shmatikov.
+\newblock Robust de-anonymization of large sparse datasets.
+\newblock In \emph{IEEE Symposium on Security and Privacy}, pages 111--125, 2008.
+\newblock \doi{10.1109/SP.2008.33}.
+
+\bibitem[Narayanan and Shmatikov(2009)]{narayanan2009}
+Arvind Narayanan and Vitaly Shmatikov.
+\newblock De-anonymizing social networks.
+\newblock In \emph{Proceedings of the 30th IEEE Symposium on Security and Privacy (S\&P 2009)}, pages 173--187, 2009.
+
+\bibitem[Ng et~al.(2001)Ng, Zheng, and Jordan]{ng2001}
+Andrew~Y. Ng, Alice~X. Zheng, and Michael~I. Jordan.
+\newblock Stable algorithms for link analysis.
+\newblock In \emph{Proceedings of the 24th Annual International ACM SIGIR Conference}, pages 258--266, 2001.
+
+\bibitem[Ong et~al.(2024)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and Stoica]{ong2024routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E. Gonzalez, M.~Waleed Kadous, and Ion Stoica.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data.
+\newblock arXiv:2406.18665, 2024.
+
+\bibitem[Page et~al.(1999)Page, Brin, Motwani, and Winograd]{page1999}
+Lawrence Page, Sergey Brin, Rajeev Motwani, and Terry Winograd.
+\newblock The {PageRank} citation ranking: Bringing order to the web.
+\newblock Technical Report 1999-66, Stanford InfoLab, November 1999.
+
+\bibitem[Perchet et~al.(2016)Perchet, Rigollet, Chassang, and Snowberg]{perchet2016}
+Vianney Perchet, Philippe Rigollet, Sylvain Chassang, and Erik Snowberg.
+\newblock Batched bandit problems.
+\newblock \emph{The Annals of Statistics}, 44\penalty0 (2):\penalty0 660--681, 2016.
+\newblock \doi{10.1214/15-AOS1381}.
+
+\bibitem[Perdomo et~al.(2020)Perdomo, Zrnic, Mendler-D{\"u}nner, and Hardt]{perdomo2020}
+Juan~C. Perdomo, Tijana Zrnic, Celestine Mendler-D{\"u}nner, and Moritz Hardt.
+\newblock Performative prediction.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning (ICML 2020)}, volume 119 of \emph{PMLR}, pages 7599--7609, 2020.
+
+\bibitem[Perozzi et~al.(2014)Perozzi, Al-Rfou, and Skiena]{perozzi2014}
+Bryan Perozzi, Rami Al-Rfou, and Steven Skiena.
+\newblock {DeepWalk}: Online learning of social representations.
+\newblock In \emph{Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2014)}, pages 701--710, 2014.
+
+\bibitem[Pike-Burke et~al.(2018)Pike-Burke, Agrawal, Szepesv{\'a}ri, and Gr{\"u}new{\"a}lder]{pikeburke2018}
+Ciara Pike-Burke, Shipra Agrawal, Csaba Szepesv{\'a}ri, and Steffen Gr{\"u}new{\"a}lder.
+\newblock Bandits with delayed, aggregated anonymous feedback.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning (ICML 2018)}, volume~80 of \emph{PMLR}, pages 4105--4113, 2018.
+
+\bibitem[Qian et~al.(2025)Qian, Xie, Wang, Liu, Zhu, Xia, Dang, Du, et~al.]{qian2025macnet}
+Chen Qian, Zihao Xie, YiFei Wang, Wei Liu, Kunlun Zhu, Hanchen Xia, Yufan Dang, Zhuoyun Du, et~al.
+\newblock Scaling large language model-based multi-agent collaboration.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem[Qiu et~al.(2018)Qiu, Dong, Ma, Li, Wang, and Tang]{qiu2018}
+Jiezhong Qiu, Yuxiao Dong, Hao Ma, Jian Li, Kuansan Wang, and Jie Tang.
+\newblock Network embedding as matrix factorization: Unifying {DeepWalk}, {LINE}, {PTE}, and node2vec.
+\newblock In \emph{Proceedings of the 11th ACM International Conference on Web Search and Data Mining (WSDM 2018)}, pages 459--467, 2018.
+
+\bibitem[Quadrianto et~al.(2009)Quadrianto, Smola, Caetano, and Le]{quadrianto2009}
+Novi Quadrianto, Alex~J. Smola, Tib{\'e}rio~S. Caetano, and Quoc~V. Le.
+\newblock Estimating labels from label proportions.
+\newblock \emph{Journal of Machine Learning Research}, 10:\penalty0 2349--2374, 2009.
+
+\bibitem[Resnick and Sami(2007)]{resnick2007}
+Paul Resnick and Rahul Sami.
+\newblock The influence limiter: Provably manipulation-resistant recommender systems.
+\newblock In \emph{Proceedings of the 2007 ACM Conference on Recommender Systems (RecSys '07)}, pages 25--32, 2007.
+
+\bibitem[Resnick et~al.(2000)Resnick, Kuwabara, Zeckhauser, and Friedman]{resnick2000}
+Paul Resnick, Ko~Kuwabara, Richard Zeckhauser, and Eric Friedman.
+\newblock Reputation systems.
+\newblock \emph{Communications of the ACM}, 43\penalty0 (12):\penalty0 45--48, 2000.
+
+\bibitem[Resnick et~al.(2006)Resnick, Zeckhauser, Swanson, and Lockwood]{resnick2006}
+Paul Resnick, Richard Zeckhauser, John Swanson, and Kate Lockwood.
+\newblock The value of reputation on {eBay}: A controlled experiment.
+\newblock \emph{Experimental Economics}, 9\penalty0 (2):\penalty0 79--101, 2006.
+\newblock \doi{10.1007/s10683-006-4309-2}.
+
+\bibitem[Salganik et~al.(2006)Salganik, Dodds, and Watts]{salganik2006}
+Matthew~J. Salganik, Peter~Sheridan Dodds, and Duncan~J. Watts.
+\newblock Experimental study of inequality and unpredictability in an artificial cultural market.
+\newblock \emph{Science}, 311\penalty0 (5762):\penalty0 854--856, 2006.
+\newblock \doi{10.1126/science.1121066}.
+
+\bibitem[Seradji and Fallah(2017)]{seradji2017}
+Shabnam Seradji and Mehran~S. Fallah.
+\newblock A {B}ayesian game of whitewashing in reputation systems.
+\newblock \emph{The Computer Journal}, 60\penalty0 (8):\penalty0 1223--1237, 2017.
+\newblock \doi{10.1093/comjnl/bxx018}.
+
+\bibitem[Seuken and Parkes(2014)]{seuken2014}
+Sven Seuken and David~C. Parkes.
+\newblock Sybil-proof accounting mechanisms with transitive trust.
+\newblock In \emph{Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2014)}, pages 205--212, 2014.
+
+\bibitem[Shahidi et~al.(2025)Shahidi, Rusak, Manning, Fradkin, and Horton]{shahidi2025}
+Peyman Shahidi, Gili Rusak, Benjamin~S. Manning, Andrey Fradkin, and John~J. Horton.
+\newblock The {C}oasean singularity? {D}emand, supply, and market design with {AI} agents.
+\newblock NBER Working Paper 34468, National Bureau of Economic Research, 2025.
+
+\bibitem[Shalizi and Thomas(2011)]{shalizi2011}
+Cosma~Rohilla Shalizi and Andrew~C. Thomas.
+\newblock Homophily and contagion are generically confounded in observational social network studies.
+\newblock \emph{Sociological Methods \& Research}, 40\penalty0 (2):\penalty0 211--239, 2011.
+
+\bibitem[Shapiro(1983)]{shapiro1983}
+Carl Shapiro.
+\newblock Premiums for high quality products as returns to reputations.
+\newblock \emph{The Quarterly Journal of Economics}, 98\penalty0 (4):\penalty0 659--679, 1983.
+
+\bibitem[Shariff and Sheffet(2018)]{shariff2018}
+Roshan Shariff and Or~Sheffet.
+\newblock Differentially private contextual linear bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems 31 (NeurIPS 2018)}, pages 4296--4306, 2018.
+
+\bibitem[Siddarth et~al.(2020)Siddarth, Ivliev, Siri, and Berman]{siddarth2020}
+Divya Siddarth, Sergey Ivliev, Santiago Siri, and Paula Berman.
+\newblock Who watches the watchmen? a review of subjective approaches for sybil-resistance in proof of personhood protocols.
+\newblock \emph{Frontiers in Blockchain}, 3:\penalty0 590171, 2020.
+\newblock \doi{10.3389/fbloc.2020.590171}.
+
+\bibitem[Sweeney(2002)]{sweeney2002}
+Latanya Sweeney.
+\newblock k-anonymity: A model for protecting privacy.
+\newblock \emph{International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems}, 10\penalty0 (5):\penalty0 557--570, 2002.
+
+\bibitem[Tadelis(1999)]{tadelis1999}
+Steven Tadelis.
+\newblock What's in a name? {R}eputation as a tradeable asset.
+\newblock \emph{American Economic Review}, 89\penalty0 (3):\penalty0 548--563, 1999.
+
+\bibitem[Tambe(2011)]{tambe2011}
+Milind Tambe.
+\newblock \emph{Security and Game Theory: Algorithms, Deployed Systems, Lessons Learned}.
+\newblock Cambridge University Press, 2011.
+
+\bibitem[Thomas et~al.(2013)Thomas, McCoy, Grier, Kolcz, and Paxson]{thomas2013}
+Kurt Thomas, Damon McCoy, Chris Grier, Alek Kolcz, and Vern Paxson.
+\newblock Trafficking fraudulent accounts: The role of the underground market in {Twitter} spam and abuse.
+\newblock In \emph{Proceedings of the 22nd USENIX Security Symposium}, pages 195--210, 2013.
+
+\bibitem[Thomas et~al.(2014)Thomas, Iatskiv, Bursztein, Pietraszek, Grier, and McCoy]{thomas2014}
+Kurt Thomas, Dmytro Iatskiv, Elie Bursztein, Tadek Pietraszek, Chris Grier, and Damon McCoy.
+\newblock Dialing back abuse on phone verified accounts.
+\newblock In \emph{Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS)}, 2014.
+\newblock \doi{10.1145/2660267.2660321}.
+
+\bibitem[Toma{\v{s}}ev et~al.(2025{\natexlab{a}})Toma{\v{s}}ev, Franklin, Jacobs, Krier, and Osindero]{tomasev2025distributional}
+Nenad Toma{\v{s}}ev, Matija Franklin, Julian Jacobs, S{\'e}bastien Krier, and Simon Osindero.
+\newblock Distributional {AGI} safety.
+\newblock arXiv:2512.16856, 2025{\natexlab{a}}.
+
+\bibitem[Toma{\v{s}}ev et~al.(2025{\natexlab{b}})Toma{\v{s}}ev, Franklin, Leibo, Jacobs, Cunningham, Gabriel, and Osindero]{tomasev2025virtual}
+Nenad Toma{\v{s}}ev, Matija Franklin, Joel~Z. Leibo, Julian Jacobs, William~A. Cunningham, Iason Gabriel, and Simon Osindero.
+\newblock Virtual agent economies.
+\newblock arXiv:2509.10147, 2025{\natexlab{b}}.
+
+\bibitem[Tsang et~al.(2007)Tsang, Au, Kapadia, and Smith]{tsang2007}
+Patrick~P. Tsang, Man~Ho Au, Apu Kapadia, and Sean~W. Smith.
+\newblock Blacklistable anonymous credentials: Blocking misbehaving users without {TTPs}.
+\newblock In \emph{Proceedings of the 14th ACM Conference on Computer and Communications Security (CCS)}, pages 72--81, 2007.
+
+\bibitem[Valko et~al.(2013)Valko, Korda, Munos, Flaounas, and Cristianini]{valko2013}
+Michal Valko, Nathaniel Korda, R{\'e}mi Munos, Ilias Flaounas, and Nello Cristianini.
+\newblock Finite-time analysis of kernelised contextual bandits.
+\newblock In \emph{Proceedings of the 29th Conference on Uncertainty in Artificial Intelligence (UAI 2013)}, volume R11 of \emph{PMLR}, pages 559--568, 2013.
+\newblock URL \url{https://proceedings.mlr.press/r11/munos13a.html}.
+
+\bibitem[Valko et~al.(2014)Valko, Munos, Kveton, and Koc{\'a}k]{valko2014}
+Michal Valko, R{\'e}mi Munos, Branislav Kveton, and Tom{\'a}{\v{s}} Koc{\'a}k.
+\newblock Spectral bandits for smooth graph functions.
+\newblock In \emph{Proceedings of the 31st International Conference on Machine Learning (ICML 2014)}, volume~32 of \emph{PMLR}, pages 46--54, 2014.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Kveton, Wen, Ghavamzadeh, Lakshmanan, and Schmidt]{vaswani2017}
+Sharan Vaswani, Branislav Kveton, Zheng Wen, Mohammad Ghavamzadeh, Laks V.~S. Lakshmanan, and Mark Schmidt.
+\newblock Model-independent online learning for influence maximization.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine Learning (ICML 2017)}, volume~70 of \emph{PMLR}, pages 3530--3539, 2017.
+
+\bibitem[Viswanath et~al.(2010)Viswanath, Post, Gummadi, and Mislove]{viswanath2010}
+Bimal Viswanath, Ansley Post, Krishna~P. Gummadi, and Alan Mislove.
+\newblock An analysis of social network-based sybil defenses.
+\newblock In \emph{Proceedings of the ACM SIGCOMM 2010 Conference}, pages 363--374, 2010.
+
+\bibitem[von Stackelberg(1934)]{stackelberg1934}
+Heinrich von Stackelberg.
+\newblock \emph{Marktform und Gleichgewicht}.
+\newblock Springer, Vienna, 1934.
+
+\bibitem[{W3C}(2025)]{w3c2025}
+{W3C}.
+\newblock Verifiable credentials data model v2.0.
+\newblock W3C Recommendation, 2025.
+
+\bibitem[Wang et~al.(2008)Wang, Audibert, and Munos]{wang2008}
+Yizao Wang, Jean-Yves Audibert, and R{\'e}mi Munos.
+\newblock Algorithms for infinitely many-armed bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems 21 (NeurIPS 2008)}, pages 1729--1736, 2008.
+
+\bibitem[Wen et~al.(2017)Wen, Kveton, Valko, and Vaswani]{wen2017}
+Zheng Wen, Branislav Kveton, Michal Valko, and Sharan Vaswani.
+\newblock Online influence maximization under independent cascade model with semi-bandit feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems 30 (NIPS 2017)}, pages 3022--3032, 2017.
+
+\bibitem[Xiong et~al.(2026)Xiong, Li, Wei, Wang, Knottenbelt, and Wang]{xiong2026}
+Xihan Xiong, Zelin Li, Wei Wei, Qin Wang, William Knottenbelt, and Zhipeng Wang.
+\newblock Can trustless agents be trusted? {A}n empirical study of the {ERC-8004} decentralized {AI} agent ecosystem.
+\newblock arXiv:2606.26028, 2026.
+
+\bibitem[Yang et~al.(2020)Yang, Toni, and Dong]{yang2020}
+Kaige Yang, Laura Toni, and Xiaowen Dong.
+\newblock Laplacian-regularized graph bandits: Algorithms and theoretical analysis.
+\newblock In \emph{Proceedings of the 23rd International Conference on Artificial Intelligence and Statistics (AISTATS 2020)}, volume 108 of \emph{PMLR}, pages 3133--3143, 2020.
+
+\bibitem[Yang et~al.(2011)Yang, Wilson, Wang, Gao, Zhao, and Dai]{yang2011}
+Zhi Yang, Christo Wilson, Xiao Wang, Tingting Gao, Ben~Y. Zhao, and Yafei Dai.
+\newblock Uncovering social network sybils in the wild.
+\newblock In \emph{Proceedings of the ACM Internet Measurement Conference (IMC)}, pages 259--268, 2011.
+\newblock \doi{10.1145/2068816.2068841}.
+
+\bibitem[Yu et~al.(2006)Yu, Kaminsky, Gibbons, and Flaxman]{yu2006}
+Haifeng Yu, Michael Kaminsky, Phillip~B. Gibbons, and Abraham Flaxman.
+\newblock {SybilGuard}: Defending against sybil attacks via social networks.
+\newblock In \emph{Proceedings of ACM SIGCOMM 2006}, pages 267--278, 2006.
+
+\bibitem[Yu et~al.(2008)Yu, Gibbons, Kaminsky, and Xiao]{yu2008}
+Haifeng Yu, Phillip~B. Gibbons, Michael Kaminsky, and Feng Xiao.
+\newblock {SybilLimit}: A near-optimal social network defense against sybil attacks.
+\newblock In \emph{Proceedings of the 2008 IEEE Symposium on Security and Privacy}, pages 3--17, 2008.
+
+\bibitem[Zhang et~al.(2020{\natexlab{a}})Zhang, Maram, Malvai, Goldfeder, and Juels]{zhang2020}
+Fan Zhang, Deepak Maram, Harjasleen Malvai, Steven Goldfeder, and Ari Juels.
+\newblock {DECO}: Liberating web data using decentralized oracles for {TLS}.
+\newblock In \emph{Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS '20)}, pages 1919--1938, 2020{\natexlab{a}}.
+\newblock \doi{10.1145/3372297.3417239}.
+
+\bibitem[Zhang et~al.(2020{\natexlab{b}})Zhang, Maram, Malvai, Goldfeder, and Juels]{zhang2020deco}
+Fan Zhang, Deepak Maram, Harjasleen Malvai, Steven Goldfeder, and Ari Juels.
+\newblock {DECO}: Liberating web data using decentralized oracles for {TLS}.
+\newblock In \emph{Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS)}, 2020{\natexlab{b}}.
+\newblock \doi{10.1145/3372297.3417239}.
+
+\bibitem[Zhou et~al.(2003)Zhou, Bousquet, Lal, Weston, and Sch{\"o}lkopf]{zhou2003}
+Dengyong Zhou, Olivier Bousquet, Thomas~Navin Lal, Jason Weston, and Bernhard Sch{\"o}lkopf.
+\newblock Learning with local and global consistency.
+\newblock In \emph{Advances in Neural Information Processing Systems 16 (NIPS 2003)}, pages 321--328, 2003.
+
+\bibitem[Zhou et~al.(2006)Zhou, Huang, and Sch{\"o}lkopf]{zhou2006}
+Dengyong Zhou, Jiayuan Huang, and Bernhard Sch{\"o}lkopf.
+\newblock Learning with hypergraphs: Clustering, classification, and embedding.
+\newblock In \emph{Advances in Neural Information Processing Systems 19 (NIPS 2006)}, pages 1601--1608, 2006.
+
+\bibitem[Zhu et~al.(2003)Zhu, Ghahramani, and Lafferty]{zhu2003}
+Xiaojin Zhu, Zoubin Ghahramani, and John Lafferty.
+\newblock Semi-supervised learning using {Gaussian} fields and harmonic functions.
+\newblock In \emph{Proceedings of the 20th International Conference on Machine Learning (ICML 2003)}, pages 912--919, 2003.
+
+\end{thebibliography}

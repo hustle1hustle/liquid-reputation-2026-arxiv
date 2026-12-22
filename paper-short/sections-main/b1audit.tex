@@ -1,0 +1,48 @@
+% sections-main/b1audit.tex: the B1 prediction audit on human platform records, moved from section 4.1 to
+% Appendix D.1 (2026-12-04).
+The prediction test on the platform's own outcomes is null and has design
+limits that cap what it can show: the seed of standing uses 3 coarse variables of the 234 families, the
+$27{,}200$ accounts with undated facts get a zero seed, the edges are invitations with no transactions on
+them, the own-history baseline contains the lagged outcome, and the minimum detectable lift is 0.02 to
+0.08 AUC. On three outcomes that record something a user did after a cut-off week (inviting, a fee
+level-up among holders of a fee fact, a new connection), neither the attested profile nor standing adds a
+detectable lift over activity and engagement (Table~\xref{tab:m-quality}), under random, forward-chained
+and inviter-grouped splits and in average precision; the one interval that excludes zero does not repeat
+in adjacent weeks or survive a Holm correction (Appendix~\xref{sec:q2quality}). On the Bitcoin OTC and
+Alpha rating networks, PageRank adds no detectable lift over an account's own rating history in any of 64
+intervals, where the labels are stated distrust and not verified fraud (\S\xref{sec:publicb1}). B1 is therefore not established on real data. A predeclared study on outcomes dated on chain, the behaviour of the
+dated users' own wallets after week $T$ (technical report, \S\ref{S-sec:walletb1}), shows what the attested profile
+holds. Reported beside the test, as declared, and carrying no verdict: over activity and engagement the profile
+raises the AUC for reactivation, a transaction after eight weeks without one, by $0.13$ $[0.09, 0.17]$ and $0.18$
+$[0.14, 0.23]$ at two of three cut-offs ($0.02$ $[-0.01, 0.05]$ at the first; 1{,}243 to 1{,}671 users), where a year
+of the wallet's raw history adds $0.25$ and $0.27$; for money moved, an outflow of 10 USD or more in four weeks
+(4{,}276 to 5{,}385 users), it adds $0.03$ $[0.01, 0.05]$ at one cut-off and nothing detectable at the others, against
+$0.12$ to $0.15$ for the raw history. The declared test then puts that history in the baseline, and neither the
+profile nor standing adds a detectable lift, with lifts above $0.01$ AUC excluded. The attested profile is a partial
+summary of the wallet's own history, which is what a counterparty holds when the ledger is not shown to it; that a
+history predicts its own continuation is expected, the cuts share users, and the outcome is behaviour of the user's
+own wallets, not quality of service. An analysis plan for later weeks is fixed in Appendix~\xref{sec:q2plan}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Real data. Outcomes after week $T$ on dated users who hold an attestation at $T$ (fee
+level-up: holders of a fee fact at $T$). Standing uses only attestations dated by $T$;
+the $27{,}200$ users with undated ones are not evaluated. Ten stratified 50/50 splits, logistic models. Base AUC:
+activity and engagement. Lifts: paired differences over it, mean and 95\% corrected resampled $t$
+interval. MDE: minimum detectable lift of the profile at level $0.05$ and power $0.8$. $^{*}$: the
+interval excludes $0$ in both model classes. Outcomes that mostly record when the platform computed
+a fact are in Table~\xref{tab:quality}, which also gives the cut-off weeks W38 and W40.}
+\label{tab:m-quality}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrcccc@{}}
+\toprule
+outcome & $T$ & users & positives & base AUC & lift of profile & lift of standing & MDE \\
+\midrule
+ inviting & W39 & 8{,}426 & 154 & 0.838 & $-$.015 [$-$.049, $+$.018] & $-$.002 [$-$.011, $+$.006] & 0.046 \\
+\addlinespace
+fee level-up, holders & W39 & 5{,}336 & 302 & 0.569 & $+$.020 [$+$.005, $+$.035]$^{*}$ & $+$.001 [$-$.019, $+$.021] & 0.021 \\
+\addlinespace
+new connection & W39 & 8{,}426 & 125 & 0.639 & $-$.003 [$-$.047, $+$.041] & $-$.006 [$-$.028, $+$.017] & 0.061 \\
+\bottomrule
+\end{tabular}
+\end{table}

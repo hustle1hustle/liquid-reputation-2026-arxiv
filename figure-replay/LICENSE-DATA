@@ -1,0 +1,12 @@
+Copyright 2026 REP Labs
+
+The figure summaries adapt aggregate plots and tables from Liquid Reputation
+and REP Bench. They retain the coordinates, display categories and intervals
+needed to draw the seven figures. README.md identifies the inputs and changes.
+
+Data, figures and documentation: Creative Commons Attribution 4.0 International
+(CC BY 4.0). Give appropriate credit, link to the license and indicate changes.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code: Apache License 2.0. See LICENSE.

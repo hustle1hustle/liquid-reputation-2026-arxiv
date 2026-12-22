@@ -1,0 +1,52 @@
+Licensing by directory
+
+Copyright 2026 REP Labs
+
+1. Code: Apache License 2.0 (see LICENSE)
+
+  - graphs/rep_graphs/         loader package
+  - graphs/synthetic/*.py      dataset build script
+  - tasks/                     baselines and shared helpers (*.py)
+  - figures/*.py               figure scripts
+  - notebooks/                 notebook code
+  - artifact/tools/            export and viewer build scripts
+  - rep-bench/                 simulation harness (*.py, *.c, *.sh)
+  - joint/                     joint simulator and analyses (*.py)
+  - artifact/llm_market/       market runners, prompts and analysis (*.py)
+  - build and packaging files (pyproject.toml, Makefile, requirements.txt)
+
+2. Data, figures and text: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+  - graphs/synthetic/          rep-synth data files (parquet files and meta.json)
+  - artifact/graph/            synthetic graph export, claims, cohorts and substrate files
+  - artifact/viewer.html       interactive viewer page except the embedded Jolt transcript
+                               (the transcript remains subject to section 3)
+  - rep-bench/data/, rep-bench/results/   benchmark graph and result tables
+  - artifact/llm_market/       raw runs and result files
+  - figures/                   figure images (png, pdf)
+  - tasks/*/                   results.json files and plots
+  - paper-short/               paper text (the .tex and .bib files)
+  - documentation (*.md)
+
+You are free to share and adapt this material for any purpose, including commercially, provided
+you give appropriate credit, provide a link to the license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+3. artifact/jolt/: verification use only for REP Labs material
+
+  - artifact/jolt/bin/         prebuilt verifier binary
+  - artifact/jolt/elf/         guest programs
+  - artifact/jolt/proofs/      proof bundles and day roots
+  - artifact/jolt/verify.sh, artifact/jolt/TRANSCRIPT.txt
+
+REP Labs permits you to run these files only to verify the proofs in this repository.
+REP Labs grants no other license to its material in this directory. Redistribution
+and modification of that material are not permitted.
+
+Third-party components retain their own licenses. See THIRD-PARTY-NOTICES.txt
+for notices concerning the prebuilt verifier and guest programs.
+Ordinary GitHub platform permissions under GitHub's Terms of Service still apply.
+
+To cite this work, see the BibTeX block in README.md.

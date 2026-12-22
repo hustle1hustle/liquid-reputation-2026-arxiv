@@ -1,0 +1,353 @@
+% app_spectral.tex: Appendix C, further spectral computations, the simulated bandit on the real graph, and supplementary statements for Section 9.
+
+\section{Graph structure and supplementary statements for Section~\ref{sec:bandits}}\label{app:spectral}
+
+This appendix gives the computations behind \S\ref{sec:bandits}: the smoothness test and the
+effective-dimension details on the real forest, the simulated bandit on the real graph, and the
+supplementary statements of two components of OP2 (Problem~\ref{prob:cohort}): OP2-N, spectral
+exposure for newcomers with individual feedback, and OP2-C, matching under cohort-only feedback in
+the background model.
+
+\subsection{Smoothness and effective dimension}\label{sec:q3spectral}
+
+\paragraph{Payment is smooth beyond degree.} On the largest tree with sibling leaves pooled
+(each vertex's leaf neighbours merged into one node; $3{,}280$ nodes, of which $2{,}845$ have
+observed payment), the Rayleigh ratio $y^{\top} L y / y^{\top} y$ of uncentred payment on the subgraph of
+observed nodes is $0.179$, against a mean of $0.562$ (centred, as in Table~\ref{tab:smoothness}: $0.461$ against $1.442$; the $z$-score is the same) under 500 permutations within degree bins
+($z = -28.6$, permutation $p$-value $0.002$, the smallest attainable). Weight-binned and degree $\times$
+weight-binned nulls give the same conclusion ($z = -30.4$ and $-27.2$).
+
+\paragraph{Observation~\ref{lem:obstruction} in detail.} With edge weights, two pendant vertices joined
+to a common neighbour by edges of equal weight $\omega$ give $L(e_a - e_b) = \omega\,(e_a - e_b)$,
+so the pendant eigenvalue equals the edge weight $\omega$ in place of $1$. The proof
+(Appendix~\ref{app:proofs}) combines one zero eigenvalue of $L$ per component with the bound of
+\citet{faria1985} on the multiplicity of eigenvalue $1$. Pooling sibling leaves removes exactly the
+$17{,}120$ pendant copies and leaves $9$ eigenvalues equal to $1$. On the pooled forest each of the
+$4{,}864$ singletons adds about $1$ to $d_{\mathcal{K}}$ under the regularized inverse-Laplacian
+kernel (Table~\ref{tab:effdim}), so any advantage from smoothness would have to come from the norm
+of the reward.
+
+\paragraph{Power of the smoothness test on a sparse label.} Table~\ref{tab:smoothness-control} gives the planted-rate control of \S\ref{sec:smoothness}: the real graph, synthetic labels.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Power control for the smoothness test of Table~\ref{tab:smoothness}. Real graph (sibling-pooled largest tree as of $T$), synthetic labels: Bernoulli draws from a planted rate with the observed mean, 200 draws per row (1{,}000 for the calibration rows), each tested with the same 500 degree-binned permutations. $z_r$ is the test applied to the noiseless rate, $\bar z$ the mean over label draws, power the share of draws with one-sided $p \le 0.05$, share the mean low-frequency energy share of the labels (50 lowest eigenvectors). ``eig $k$, contrast $c$'': rate affine in the sum of the $k$ lowest non-constant Laplacian eigenvectors, 90th to 10th percentile ratio $c$. ``confined'': rate constant on the top level set of the eig-20 pattern and zero elsewhere. The first row is the real outcome.}
+\label{tab:smoothness-control}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{$T=$ W38} & \multicolumn{4}{c}{$T=$ W39} & \multicolumn{4}{c}{$T=$ W40} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+rate & $z_r$ & $\bar z$ & power & share & $z_r$ & $\bar z$ & power & share & $z_r$ & $\bar z$ & power & share \\
+\midrule
+observed inviting (real data) & -- & $-4.0$ & -- & 0.045 & -- & $-3.2$ & -- & 0.040 & -- & $-0.5$ & -- & 0.021 \\
+\addlinespace
+degree only (calibration) & -- & $0.0$ & 0.05 & 0.016 & -- & $0.0$ & 0.04 & 0.014 & -- & $0.1$ & 0.04 & 0.013 \\
+constant (calibration) & -- & $0.0$ & 0.06 & 0.015 & -- & $0.0$ & 0.05 & 0.014 & -- & $0.0$ & 0.06 & 0.014 \\
+\addlinespace
+\multicolumn{13}{@{}l}{\emph{planted rate, no degree dependence (synthetic labels)}} \\
+eig 5, contrast 10 & $-48.4$ & $-1.3$ & 0.42 & 0.065 & $-47.7$ & $-0.7$ & 0.20 & 0.043 & $-46.0$ & $-0.6$ & 0.14 & 0.036 \\
+eig 20, contrast 3 & $-45.7$ & $-0.5$ & 0.15 & 0.034 & $-45.3$ & $-0.3$ & 0.06 & 0.027 & $-47.8$ & $-0.1$ & 0.07 & 0.023 \\
+eig 20, contrast 10 & $-44.6$ & $-1.4$ & 0.41 & 0.058 & $-47.7$ & $-0.6$ & 0.14 & 0.038 & $-47.7$ & $-0.4$ & 0.12 & 0.031 \\
+eig 50, contrast 10 & $-48.6$ & $-1.2$ & 0.39 & 0.055 & $-52.1$ & $-0.8$ & 0.23 & 0.044 & $-51.5$ & $-0.5$ & 0.14 & 0.036 \\
+eig 20, contrast 100 & $-45.7$ & $-1.9$ & 0.56 & 0.073 & $-49.1$ & $-0.9$ & 0.24 & 0.044 & $-45.6$ & $-0.7$ & 0.20 & 0.035 \\
+payment pattern & $-30.2$ & $-0.7$ & 0.20 & 0.027 & $-29.6$ & $-0.4$ & 0.11 & 0.021 & $-29.5$ & $-0.2$ & 0.10 & 0.018 \\
+payment, diffused & $-42.2$ & $-0.5$ & 0.14 & 0.027 & $-41.0$ & $-0.4$ & 0.10 & 0.022 & $-42.6$ & $-0.1$ & 0.08 & 0.018 \\
+confined to 50\% of nodes & $-46.8$ & $-1.8$ & 0.55 & 0.071 & $-54.9$ & $-1.0$ & 0.27 & 0.052 & $-50.1$ & $-0.7$ & 0.17 & 0.039 \\
+confined to 33\% & $-53.4$ & $-4.0$ & 0.98 & 0.131 & $-52.8$ & $-2.4$ & 0.72 & 0.093 & $-49.8$ & $-1.7$ & 0.47 & 0.069 \\
+confined to 25\% & $-45.3$ & $-5.8$ & 1.00 & 0.180 & $-51.0$ & $-4.3$ & 0.96 & 0.123 & $-51.4$ & $-2.7$ & 0.74 & 0.091 \\
+confined to 10\% & $-43.2$ & $-18.6$ & 1.00 & 0.480 & $-48.0$ & $-13.3$ & 1.00 & 0.348 & $-48.3$ & $-8.9$ & 1.00 & 0.264 \\
+\addlinespace
+\multicolumn{13}{@{}l}{\emph{planted rate times the fitted degree profile (synthetic labels)}} \\
+eig 20, contrast 10 & $-2.5$ & $-1.4$ & 0.42 & 0.034 & $0.4$ & $0.1$ & 0.03 & 0.022 & $1.0$ & $0.4$ & 0.01 & 0.019 \\
+eig 50, contrast 10 & $-2.7$ & $-1.7$ & 0.47 & 0.037 & $-1.1$ & $-0.9$ & 0.17 & 0.028 & $-1.6$ & $-0.8$ & 0.18 & 0.023 \\
+eig 50, contrast 100 & $-2.9$ & $-2.1$ & 0.68 & 0.044 & $-1.1$ & $-1.1$ & 0.18 & 0.035 & $-1.8$ & $-1.1$ & 0.30 & 0.027 \\
+payment pattern & $-1.3$ & $-0.2$ & 0.06 & 0.022 & $-0.4$ & $-0.2$ & 0.10 & 0.018 & $-0.1$ & $0.1$ & 0.01 & 0.015 \\
+payment, diffused & $-2.5$ & $-1.6$ & 0.45 & 0.023 & $-1.8$ & $-1.2$ & 0.27 & 0.018 & $-0.9$ & $-0.7$ & 0.16 & 0.015 \\
+confined to 50\% of nodes & $-3.9$ & $-3.7$ & 1.00 & 0.062 & $-0.8$ & $-0.7$ & 0.04 & 0.043 & $-0.1$ & $-0.1$ & 0.00 & 0.034 \\
+confined to 33\% & $-6.2$ & $-6.2$ & 1.00 & 0.113 & $-2.8$ & $-2.7$ & 1.00 & 0.079 & $-1.3$ & $-1.3$ & 0.34 & 0.062 \\
+confined to 25\% & $-7.4$ & $-6.9$ & 1.00 & 0.150 & $-8.3$ & $-7.2$ & 1.00 & 0.094 & $-5.0$ & $-4.8$ & 1.00 & 0.071 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{A simulated bandit on the real graph}\label{sec:q3replay}
+
+We simulate a Bernoulli bandit on the pooled largest tree, which is connected ($3{,}280$ nodes): the
+arms are the $2{,}845$ nodes with an observed fee bucket, and the eigenbasis is that of the
+combinatorial Laplacian of the whole tree. Eigenvalue $0$ has multiplicity $1$, the constant
+vector; $\lambda_2 = 1.8 \times 10^{-4}$, $\lambda_{50} = 0.022$ and $\lambda_{200} = 0.130$.
+Individual binary payment makes $1{,}498$ arms tie at the maximal mean, so we use two instances
+with a unique or small best set. In the \emph{graded} instance an arm's attribute is its seed
+mass from payment, on-chain and social attestations (the masses of \S\ref{sec:harness}), averaged
+over pooled leaves; the mean reward is the Laplacian-regularized interpolation $f =
+\arg\min_f \sum_{v \in \mathrm{arms}} (f_v - g_v)^2 + \gamma f^{\top} L f$ with $\gamma = 1$, mapped
+affinely to $[0.1, 0.9]$. It has one best arm, $18$ arms within $0.05$ of it, and the first $50$
+eigenvectors explain $66\%$ of the variance of the means. In the \emph{rare-target} instance the
+$10$ arms with the highest interpolated rate of fees of at least 100 USD have mean $0.7$ and all
+others $0.3$; the first $50$ eigenvectors explain $2\%$ of the variance of these means and the
+first $200$ explain $55\%$. We compare SpectralUCB \citep{valko2014} and spectral Thompson
+sampling \citep{kocak2014} with $k = 50$ and $k = 200$, LinUCB on four structural features
+(degree, depth, subtree size, fanout), UCB1, Thompson sampling on independent arms with a
+$\mathrm{Beta}(1,1)$ prior, and uniform random play. For each linear learner the regularization
+$\lambda \in \{0.1, 1, 10\}$ and the width scale $\in \{0.01, 0.1, 1\}$ are chosen on 3 held-out
+seeds at $T = 2{,}000$ by minimal mean regret; evaluation uses 20 seeds and $T = 10^4$
+(Table~\ref{tab:replay2}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulated bandit on the real graph (pooled largest tree, $2{,}845$ arms): pseudo-regret at
+$T = 10^4$, mean and $[2.5\%, 97.5\%]$ quantiles over 20 seeds, and the share of pulls within
+$0.05$ of the best mean (graded) or on a target arm (rare target). Means are simulated from
+interpolated attributes.}
+\label{tab:replay2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{graded} & \multicolumn{2}{c}{rare target} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+learner & regret & near-best pulls & regret & target pulls \\
+\midrule
+SpectralUCB, $k = 50$ & 827 [735, 1{,}171] & 0.68 & 456 [374, 589] & 0.89 \\
+SpectralUCB, $k = 200$ & 2{,}499 [1{,}584, 2{,}663] & 0.00 & 168 [25, 1{,}221] & 0.96 \\
+spectral TS, $k = 50$ & 2{,}491 [2{,}469, 2{,}520] & 0.00 & 3{,}187 [3{,}032, 3{,}308] & 0.20 \\
+spectral TS, $k = 200$ & 998 [206, 2{,}112] & 0.42 & 248 [49, 610] & 0.94 \\
+LinUCB, structural features & 2{,}397 [1{,}663, 3{,}816] & 0.00 & 4{,}000 [4{,}000, 4{,}000] & 0.00 \\
+UCB1 & 4{,}562 [4{,}552, 4{,}571] & 0.01 & 3{,}981 [3{,}979, 3{,}983] & 0.005 \\
+TS, independent arms & 3{,}664 [3{,}598, 3{,}716] & 0.03 & 3{,}956 [3{,}939, 3{,}969] & 0.011 \\
+uniform random & 4{,}812 [4{,}762, 4{,}839] & 0.01 & 3{,}986 [3{,}980, 3{,}992] & 0.004 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Graph learners separate from independent arms.} With $2{,}845$ arms and $T = 10^4$,
+UCB1 and independent Thompson sampling stay within $25\%$ of random play on both instances. On the
+graded instance SpectralUCB with $k = 50$ has the lowest regret, $827$, and spends $68\%$ of its
+pulls within $0.05$ of the best mean, while LinUCB on structural features reaches $2{,}397$; the
+means are nearly uncorrelated with degree ($-0.05$). On the rare target, which lies mostly outside
+the first 50 eigenvectors, the learners with $k = 200$ put $94\%$ to $96\%$ of pulls on a target,
+SpectralUCB with $k = 50$ puts $89\%$, spectral Thompson sampling with $k = 50$ puts $20\%$, and
+LinUCB none. Widths chosen at $T = 2{,}000$ are near greedy for several learners, and for
+SpectralUCB with $k = 200$ and spectral Thompson sampling with $k = 50$ on the graded instance
+they lock onto an arm below the best, which gives the tight high-regret intervals. Both instances
+draw their means from attributes smoothed over the graph, so they test whether a learner uses
+smoothness that is present; whether real interaction outcomes are this smooth requires an outcome
+per interaction, which the export does not carry.
+
+\subsection{A full-basis reference on a small tree}\label{sec:fullbasis}
+
+To separate the effect of truncation from the cost of estimating a larger basis, we run the learner
+of \S\ref{sec:q3} on a graph small enough for the full basis. The graph is one random recursive
+tree on $N = 100$ nodes with unit weights; the features are the $k$ eigenvectors of smallest
+eigenvalue of its normalized Laplacian, the prior precision is those eigenvalues plus $\lambda =
+0.01$, the width is $1$, one arm is played per round with Bernoulli rewards, and $T = 3{,}000$ over
+20 seeds. The cutoffs avoid splitting a block of equal eigenvalues: eigenvalue $1$ has multiplicity
+18 on this tree (modes 42 to 59), and $k = 41$ and $k = 59$ sit at its two ends; $k = 50$ would
+retain an arbitrary part of it. In the \emph{smooth} instance the means lie in the span of the 5
+lowest modes, so $e_k = 0$ for every $k \ge 5$. In the \emph{outside} instance one pendant leaf, the
+one with the least weight in those modes, is raised $0.15$ above the best smooth mean, so the best
+arm lies mostly outside the low modes, as a newcomer does in \S\ref{sec:q3}. UCB1 on independent arms
+is the graph-agnostic baseline. With $k = N$ the posterior mean equals the node-coordinate solve of
+$(L + \lambda I + \operatorname{diag}(n))\, m = s$, with $n$ the pull counts and $s$ the reward
+sums, to machine precision (Table~\ref{tab:fullbasis}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synthetic. Full basis against truncated bases on one 100-node tree with known means:
+pseudo-regret at $T = 3{,}000$ and in rounds $1{,}501$ to $3{,}000$, mean and 95\% bootstrap
+interval over 20 seeds; best: share of the last 500 rounds on the best arm; $\|e_k\|_\infty$: largest
+absolute residual of the means outside the $k$ retained modes ($0$ for every row of the smooth
+instance).}
+\label{tab:fullbasis}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{smooth} & \multicolumn{4}{c}{outside} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+learner & regret & best & regret & second half & best & $\|e_k\|_\infty$ \\
+\midrule
+SpectralUCB, $k = 5$ & 36 [21, 53] & 0.88 & 486 [471, 503] & 233 [227, 241] & 0.00 & 0.51 \\
+SpectralUCB, $k = 10$ & 61 [48, 75] & 0.74 & 511 [498, 525] & 243 [234, 253] & 0.00 & 0.51 \\
+SpectralUCB, $k = 20$ & 94 [81, 107] & 0.59 & 544 [531, 557] & 246 [239, 254] & 0.00 & 0.51 \\
+SpectralUCB, $k = 41$ & 164 [145, 185] & 0.54 & 614 [595, 635] & 267 [254, 280] & 0.00 & 0.35 \\
+SpectralUCB, $k = 59$ & 214 [189, 238] & 0.56 & 448 [341, 556] & 152 [93, 215] & 0.45 & 0.20 \\
+SpectralUCB, full basis ($k = 100$) & 278 [260, 297] & 0.35 & 202 [187, 222] & 5 [2, 9] & 0.99 & 0 \\
+UCB1, independent arms & 769 [764, 774] & 0.04 & 1{,}159 [1{,}154, 1{,}164] & -- & 0.08 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When the means lie in the retained modes, fewer modes leave less to estimate, and regret rises from
+$36$ at $k = 5$ to $278$ with the full basis. When the best arm lies outside them, learners with $k
+\le 41$ never play it in the last 500 rounds and add $233$ to $267$ to their regret in the second half
+of the horizon, so on this instance and horizon their regret grows in proportion to $T$; $k = 59$
+plays it in $45\%$ of those rounds, and the full basis in $99\%$, with regret $5$ in the second half.
+UCB1 has the highest regret on both instances at this horizon. This is one constructed graph with
+known means; on the real forest no mean reward is observed, and a full basis on the agent graph of
+\S\ref{sec:q3} was not run.
+
+\subsection{The release rule of Problem~\ref{prob:cohort} in simulation}\label{app:effstruct}
+
+\paragraph{The release rule with $k_d$ distinct agents.} Table~\ref{tab:kdistinct} and Figure~\ref{fig:kdistinct} give the simulation of the release rule of Problem~\ref{prob:cohort}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synthetic simulator, exposure model with the release rule of Problem~\ref{prob:cohort}: a cohort's sum and count are republished only when at least $k_d$ distinct members and at least $m$ exposures have accrued since its last publication. $N = 100$ agents, cohorts of size $k = 5$, $T = 10^5$, $D = 0$, 20 seeds. Regret: mean over seeds on the full-rank overlapping family and on the partition; slope: log--log slope of mean regret over $T \in \{10^3, \dots, 10^5\}$ (overlap / partition). RMSE: error on individual means of a third party who sees only the publications, over all agents / over the top 10\%; the prior mean gives $0.289$ / $0.45$. Hold then fill: the index-maximizing agent is exposed $m$ times, then the $k_d - 1$ cohort members of highest index once each. Designed windows: the hold grows geometrically and the fillers rotate cyclically. At $k_d = 5$ the rows $m = 1$ and $m = 5$ coincide for every learner except hold then fill, for which both are shown.}
+\label{tab:kdistinct}
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{regret} & & \multicolumn{2}{c}{third-party RMSE, all / top 10\%} \\
+\cmidrule(lr){4-5}\cmidrule(l){7-8}
+learner & $k_d$ & $m$ & overlap & partition & slope & overlap & partition \\
+\midrule
+explore-then-commit & 1 & 1 & 5{,}569 & 5{,}569 & 0.64 / 0.64 & 0.040 / 0.020 & 0.274 / 0.356 \\
+ & 1 & 5 & 5{,}628 & 28{,}273 & 0.65 / 0.93 & 0.040 / 0.020 & 0.265 / 0.389 \\
+ & 1 & 20 & 5{,}628 & 28{,}273 & 0.62 / 0.92 & 0.040 / 0.020 & 0.265 / 0.389 \\
+ & 2 & 1 & 5{,}908 & 7{,}131 & 0.63 / 0.65 & 0.040 / 0.021 & 0.260 / 0.380 \\
+ & 2 & 20 & 5{,}628 & 28{,}273 & 0.62 / 0.92 & 0.040 / 0.021 & 0.260 / 0.380 \\
+ & 3 & 1 & 5{,}865 & 9{,}549 & 0.64 / 0.70 & 0.040 / 0.021 & 0.260 / 0.380 \\
+ & 3 & 20 & 5{,}628 & 28{,}273 & 0.62 / 0.92 & 0.040 / 0.021 & 0.260 / 0.380 \\
+ & 5 & 1, 5 & 5{,}628 & 28{,}273 & 0.65 / 0.93 & 0.040 / 0.021 & 0.260 / 0.380 \\
+ & 5 & 20 & 5{,}628 & 28{,}273 & 0.62 / 0.92 & 0.040 / 0.021 & 0.260 / 0.380 \\
+\addlinespace
+UCB & 1 & 1 & 2{,}064 & 2{,}041 & 0.46 / 0.46 & 0.091 / 0.006 & 0.398 / 0.027 \\
+ & 1 & 5 & 4{,}084 & 25{,}759 & 0.51 / 0.97 & 0.051 / 0.006 & 0.287 / 0.431 \\
+ & 1 & 20 & 6{,}937 & 46{,}450 & 0.62 / 1.00 & 0.039 / 0.005 & 0.287 / 0.447 \\
+ & 2 & 1 & 3{,}417 & 25{,}857 & 0.52 / 0.99 & 0.348 / 0.010 & 0.296 / 0.332 \\
+ & 2 & 20 & 6{,}980 & 46{,}450 & 0.63 / 1.00 & 0.215 / 0.009 & 0.287 / 0.447 \\
+ & 3 & 1 & 4{,}946 & 13{,}320 & 0.58 / 0.85 & 0.331 / 0.020 & 0.296 / 0.364 \\
+ & 3 & 20 & 7{,}215 & 46{,}450 & 0.63 / 1.00 & 0.256 / 0.012 & 0.287 / 0.447 \\
+ & 5 & 1, 5 & 8{,}558 & 25{,}759 & 0.67 / 0.97 & 0.333 / 0.035 & 0.287 / 0.431 \\
+ & 5 & 20 & 8{,}890 & 46{,}450 & 0.68 / 1.00 & 0.339 / 0.043 & 0.287 / 0.447 \\
+\addlinespace
+UCB, hold then fill & 1 & 1 & 2{,}032 & 2{,}032 & 0.45 / 0.45 & 0.094 / 0.007 & 0.396 / 0.028 \\
+ & 1 & 5 & 2{,}147 & 2{,}147 & 0.41 / 0.41 & 0.086 / 0.008 & 0.391 / 0.033 \\
+ & 1 & 20 & 2{,}594 & 2{,}594 & 0.34 / 0.34 & 0.068 / 0.011 & 0.382 / 0.040 \\
+ & 2 & 1 & 13{,}916 & 13{,}916 & 0.95 / 0.95 & 0.297 / 0.282 & 0.297 / 0.316 \\
+ & 2 & 20 & 3{,}648 & 3{,}648 & 0.41 / 0.41 & 0.376 / 0.047 & 0.376 / 0.047 \\
+ & 3 & 1 & 13{,}439 & 13{,}439 & 0.93 / 0.93 & 0.293 / 0.301 & 0.293 / 0.396 \\
+ & 3 & 20 & 5{,}597 & 5{,}597 & 0.51 / 0.51 & 0.365 / 0.064 & 0.365 / 0.064 \\
+ & 5 & 1 & 27{,}226 & 27{,}226 & 0.98 / 0.98 & 0.290 / 0.351 & 0.290 / 0.434 \\
+ & 5 & 5 & 28{,}034 & 28{,}034 & 0.89 / 0.89 & 0.281 / 0.250 & 0.281 / 0.250 \\
+ & 5 & 20 & 10{,}735 & 10{,}735 & 0.65 / 0.65 & 0.338 / 0.112 & 0.338 / 0.112 \\
+\addlinespace
+designed windows & 1 & 1 & 2{,}030 & 2{,}030 & 0.45 / 0.45 & 0.096 / 0.006 & 0.396 / 0.028 \\
+ & 1 & 5 & 2{,}156 & 2{,}156 & 0.41 / 0.41 & 0.084 / 0.007 & 0.392 / 0.031 \\
+ & 1 & 20 & 2{,}578 & 2{,}578 & 0.34 / 0.34 & 0.073 / 0.009 & 0.383 / 0.042 \\
+ & 2 & 1 & 3{,}052 & 3{,}052 & 0.46 / 0.46 & 0.386 / 0.037 & 0.386 / 0.037 \\
+ & 2 & 20 & 2{,}968 & 2{,}968 & 0.38 / 0.38 & 0.383 / 0.037 & 0.383 / 0.037 \\
+ & 3 & 1 & 3{,}709 & 3{,}709 & 0.47 / 0.47 & 0.376 / 0.050 & 0.376 / 0.050 \\
+ & 3 & 20 & 3{,}138 & 3{,}138 & 0.40 / 0.40 & 0.380 / 0.043 & 0.380 / 0.043 \\
+ & 5 & 1, 5 & 5{,}237 & 5{,}237 & 0.54 / 0.54 & 0.362 / 0.067 & 0.362 / 0.067 \\
+ & 5 & 20 & 3{,}747 & 3{,}747 & 0.44 / 0.44 & 0.376 / 0.050 & 0.376 / 0.050 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/s9_kdistinct.pdf}
+\caption{Synthetic simulator, release rule with $k_d$ distinct agents per publication: regret
+against the error of a third party on the top tenth of agents, points labelled by $k_d$ and $m$,
+one panel per cohort family.}
+\label{fig:kdistinct}
+\end{figure}
+
+\subsection{Open problem OP2: supplementary statements}\label{sec:problems}
+
+OP2 (Problem~\ref{prob:cohort}) combines two learning problems, stated separately here: exposure for
+newcomers as a spectral bandit (OP2-N, behind B3), and matching when outcomes are released only as
+$k$-anonymous cohort aggregates (OP2-C). OP1, the price of the cut, is stated at the end of
+\S\ref{sec:q1}. Remarks marked
+\emph{elementary} are proved in Appendix~\ref{app:proofs}.
+
+\paragraph{The graph the learner sees.} For a view $\nu$, let $L_\nu = D_{\mathcal{A},\nu} -
+B\,W_\nu\,D_{\mathcal{F}}^{-1}B^{\top}$, with the incidence data of \S\ref{sec:operator}.
+\emph{Remark (elementary).} $L_\nu = \sum_{f} \frac{\operatorname{we}_\nu(f)}{z(f)}
+\sum_{\{a,b\} \subseteq \partial f} (e_a - e_b)(e_a - e_b)^{\top}$. Hence $L_\nu$ is the
+combinatorial Laplacian of the clique expansion of the claim hypergraph with pair weight
+$\operatorname{we}_\nu(f)/z(f)$, it is positive semidefinite, and on non-dangling rows the
+transition of \S\ref{sec:operator} is $\widehat{P}_\nu = I - D_{\mathcal{A},\nu}^{+} L_\nu$. The
+ranking operator and the Laplacian a spectral learner uses are the same object up to
+normalization; $d$ below is computed from the eigenvalues of $L_\nu + \gamma I$.
+
+\subsubsection*{OP2-N. Spectral exposure for newcomers}\label{op:op2}
+
+\paragraph{Model and protocol.} Fix an intent. Arms are agents; the unknown quality $\mu \in
+[0,1]^n$ satisfies $\mu^{\top}(L_\nu + \gamma I) \mu \le C_\mu^2$ \citep{valko2014}. At each round
+$t \le T$ the learner sees the current graph and candidate set $\mathcal{A}_t$, exposes $a_t \in
+\mathcal{A}_t$ and observes $\mu(a_t) + \eta_t$ with $\eta_t$ conditionally sub-Gaussian. In the
+static version $\mathcal{A}_t = \mathcal{A}$ and $L_\nu$ is fixed; in the dynamic version agents
+and claims arrive and $L_{\nu,t}$ grows. A newcomer is an arm not yet played, whose information
+is the set of claims it shares with other agents.
+
+\paragraph{What is known.} See \S\ref{sec:cohortproblem}. Sleeping and mortal bandits handle
+arriving and expiring arms without a graph prior \citep{kleinberg2010,chakrabarti2008}; graphs over
+users that couple parameters \citep{cesabianchi2013,yang2020,gentile2014} and feedback graphs
+\citep{mannor2011,alon2013,alon2015} use the graph differently.
+
+\paragraph{Sybil-robust variant.} An adversary adds $n_{\mathrm{s}}$ sybil agents with their own claims
+(Laplacian $L_S$) and $g$ attack claims of weight at most $\omega$ co-issued with honest agents. Let
+$d_H$, $d_S$ and $d_{H+S}$ be the effective dimensions of the honest, sybil and attacked graphs.
+\emph{Remark (elementary).} $\max(d_H, d_S) - g \le d_{H+S} \le d_H + d_S$, and for $\mu \in
+[0,1]^n$ the attack claims raise $\mu^{\top} L \mu$ by at most $g\omega$. The adversary's leverage on $d$
+is $d_S$, which it controls: $n_{\mathrm{s}}$ isolated sybils at small $\gamma$ raise $d$ by up to $n_{\mathrm{s}}$, until
+the cap $1 + \lfloor B_T/\gamma \rfloor$.
+
+\paragraph{What would count as new.} (a) For the dynamic version, a bound $R_T \le
+\widetilde{O}(d_T\sqrt{T}) + R^{\mathrm{new}}_T$ with $d_T = \max_{t \le T} d(L_{\nu,t})$ at
+horizon $T$ and an explicit newcomer term $R^{\mathrm{new}}_T$; (b) a measurement on a claim graph
+with $k\lambda_{k+1} > B_T$ for some $k \ll \sqrt{T}$, which is equivalent to $d \le k$, together
+with per-intent outcomes smoother than a degree-matched null; (c) a restriction of the arm set,
+for instance to agents whose standing under an honest perspective exceeds a threshold, with regret
+$\widetilde{O}((d_H + g)\sqrt{T})$ against the best honest arm, or a construction showing that no
+restriction based on standing achieves it; (d) a lower bound on newcomer regret in terms of the
+claim cost a whitewasher pays. \emph{Falsifier:} on a claim graph, the effective dimension of the
+component that carries the evaluator's perspective exceeds $\sqrt{T}$ at practical horizons, or
+grows linearly in the number of sybils behind a fixed number of attack claims under every
+restriction based on standing.
+
+\subsubsection*{OP2-C. Matching under cohort-only feedback}\label{op:op3}
+
+\paragraph{Model and protocol.} There are $N$ candidates with unknown means $\mu \in \mathcal{M}
+\subseteq [0,1]^N$ for one intent. A family $\mathcal{C} = \{S_1, \dots, S_J\}$ of cohorts with
+$\lvert S_j \rvert \ge k$ \citep{sweeney2002} is declared in advance; $H \in \{0,1\}^{J \times N}$
+is the cohort incidence matrix and $\bar H = \operatorname{diag}(\lvert S_j\rvert)^{-1} H$ averages
+over a cohort, with rows $\bar h_j$ and row space $\operatorname{row}(H)$. At each round the
+learner plays $a_t$, collects an unobserved reward of mean $\mu_{a_t}$, and observes $Y_t = \bar
+h_{j_t}^{\top}\mu + \xi_t$ for a declared cohort $j_t \ni a_t$, with noise whose law does not
+depend on $\mu$. In the \emph{coupled} protocol $j_t = \varphi(a_t)$ for a declared map $\varphi$.
+This is the background model of \S\ref{sec:cohortobs}, close to the group-average observation of \citet{hanawal2015} with the groups fixed by a privacy
+rule, where they are chosen there to save cost.
+
+\paragraph{Targets.} Sublinear regret over $\mathcal{M}$, and \emph{differencing safety}: no
+individual mean is a fixed linear combination of released cohort means, which over $\mathcal{M}
+= [0,1]^N$ says $e_i \notin \operatorname{row}(H)$ for every $i$. The $k$ floor does not imply it:
+cohorts $R \cup \{a\}$ and $R \cup \{b\}$ with $\lvert R \rvert \ge k-1$ release $\mu_a - \mu_b$
+exactly, an instance of reconstruction from subset queries \citep{dinur2003}.
+
+\paragraph{The tension.} The remarks below are for the background model of \S\ref{sec:cohortobs}, in which the release does not depend on who was exposed; in the exposure model a learner that knows its own exposures recovers individual outcomes by differencing in time, and Remark 2 does not apply. \emph{Remark 1 (elementary).} If $e_a - e_b \in \operatorname{row}(H)$
+for all $a, b$, then $\operatorname{row}(H) = \mathbb{R}^N$, so $\mathcal{C}$ is not
+differencing-safe; quantitatively, with $\kappa_{ab}$ and $\kappa_i$ the least Euclidean norms of
+$y$ with $y^{\top}\bar H = (e_a - e_b)^{\top}$ and $y^{\top}\bar H = e_i^{\top}$, $\kappa_i \le 1
++ \max_l \kappa_{li}$: whoever can compare every pair can reconstruct every individual almost as
+precisely. \emph{Remark 2 (elementary).} If $\mathcal{M} = [0,1]^N$ and $e_a - e_b \notin
+\operatorname{row}(H)$ for some $a \ne b$, every algorithm has regret $\Omega(T)$ on some
+instance. Over the box, sublinear regret therefore forces the loss of differencing safety. The
+coupled protocol is a finite game of linear partial monitoring \citep{kirschner2020}; it is
+globally observable exactly when $\operatorname{row}(H_\varphi) = \mathbb{R}^N$ and, for $k \ge 2$,
+not locally observable, so the classification gives an upper bound $\widetilde{O}(T^{2/3})$ on the
+box after rescaling. The matching lower bound $\Omega(T^{2/3})$ transfers if the perturbed
+parameters of its construction can be chosen inside the box; the claim here is the upper bound.
+
+The simulator behind the evidence of \S\ref{sec:cohortproblem} runs explore-then-commit with
+$\lceil (T/N)^{2/3} \rceil$ exploration pulls per arm and an $\varepsilon$-greedy learner on cohort
+releases against explore-then-commit with individual feedback (Table~\ref{tab:op3}). Cyclic
+windows are rank-deficient (rank 28 and 26) and sit between the full-rank and the disjoint
+families (slopes $0.73$ to $0.78$) at these horizons. In every family, identifiable means that all
+30 arms are exposed, and differencing-safe means not identifiable, as the remarks predict.
+
+\clearpage

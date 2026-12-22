@@ -1,0 +1,247 @@
+% sections/joint.tex: the three rules in one simulated system (JOINT, 2026-12-03). SIMULATED.
+% Code in joint/. Per-seed outputs are regenerated and are not committed.
+\subsection{The three rules in one system}\label{sec:joint}
+
+\emph{Simulation seeded by real data, unless stated.} The rules of \S\ref{sec:intro} were measured on
+different rankers and worlds. Here they are switches on one system: the same standing ranker
+(fanout-normalized delegation, $w = 0.5$), candidate pool, capacity of 25 selections per provider
+and round, cost model and detection process ($p = 0.1$ per fraud). Ten honest newcomers, each
+$0.05$ better than every eligible incumbent, and a returning hub ring of ten identities that buys
+standing rank 3 enter one intent at the same round. Every seed shares its exogenous draws
+(requests, success and detection draws) across the conditions: 20 paired seeds, 200 rounds after
+entry. R1 admits as seed only principals whose fact mass is at least 2. R2 binds one identity to a
+person per context and computes the mark from the view: a caught identity in context $k$ marks its
+owner and every person whose share of its standing in $k$ is at least $\theta = 0.05$; a marked person
+is ineligible and unseeded in $k$ only, its ring slot is refilled by a newly registered identity,
+and persons beyond the first ten cost 100 price units. R3 is Thompson sampling over all providers
+(TS) or on the arrivals-included subsample of 200 (SUB), with the arrival label taken from the
+registration round and kept for the whole horizon, and the optimistic prior $0.9$. The size 200 is nominal: the subsample holds 200 less the honest newcomers of the context in sampled incumbents (190 where all ten newcomers serve the context), and every eligible identity that carries the arrival label, the ring's new identities included, so the candidate set can exceed 200. Each policy sees
+only its own selections and outcomes; ring membership and latent quality are read only in
+evaluation. The outcomes, the interaction contrasts and a minimum detectable effect of 5.0
+percentage points on the ring's share of selections were declared before the runs.
+
+\emph{The rules conflict.} At a revocation delay of two rounds the interaction of R2 and R3 on the
+ring's share of the intent's selections,
+$I_{23} = [Y(\mathrm{R2},\mathrm{R3}) - Y(\mathrm{R2})] - [Y(\mathrm{R3}) - Y(\cdot)]$ at R1 off, is
+$+9.5$ $[+6.2, +12.9]$ percentage points under TS and $+16.5$ $[+12.4, +20.2]$ under SUB. Each rule
+alone leaves the ring between $0.8\%$ and $4.4\%$ of selections ($0.8\%$ to $3.1\%$ on held-out seeds,
+where the rise under the subsample alone, $+2.1$ points here, is not confirmed: $+0.3$ $[-0.4, +1.1]$); both together give it $10.3\%$
+$[7.0, 13.7]$ and $20.8\%$ $[16.5, 25.1]$ (Table~\ref{tab:joint}). The interaction is positive at every
+delay: $+26.2$ $[+18.5, +33.8]$ and $+54.7$ $[+41.9, +67.3]$ points at $\tau = 0$, $+2.9$ $[+2.1, +3.7]$ and $+4.1$ $[+2.8, +5.4]$ at $\tau = 10$. On held-out seeds 100 to 119 it is $+37.5$
+$[+30.7, +42.8]$ and $+72.7$ $[+61.4, +81.2]$ at $\tau = 0$ and $+4.2$ $[+3.4, +4.9]$ and $+5.3$ $[+4.1, +6.6]$ at
+$\tau = 10$: no sign changes at any delay, the order in $\tau$ is the same, and every held-out estimate is at or above
+the development one (Table~\xref{tab:heldout}). It is adverse in ring payoff, counterparty loss and
+matching quality as well. The mechanism is the refill. Every mark replaces about six ring identities
+with newly registered ones; revocation with reach hands the learner a fresh generation, and each fresh
+identity collects a full round of capacity, up to 25 selections, before any feedback arrives at the end
+of the round: $98.2\%$ of the ring's frauds under the subsample and $91.1\%$ under Thompson sampling over
+all providers happen in an identity's first round. The channel differs by exploration rule. With a label that an identity refilling
+a ring slot never receives, at $\tau = 2$ on the development seeds, the interaction under the subsample is $-0.0$
+$[-0.1, +0.1]$ points against $+16.5$ $[+12.3, +20.2]$, the ring's share with both rules is $0.1\%$ against $20.8\%$, a
+returner that re-registers after one fraud falls from $33.8\%$ to $0.2\%$, the ring's payoff at a person price of 100
+turns from $+43{,}366$ to $-1{,}146$ $[-1{,}756, -599]$, and the newcomers served within 40 rounds are unchanged. Under Thompson sampling over all providers nothing moves at this delay: the interaction is $+10.4$ $[+7.2, +13.5]$ against $+9.5$ $[+6.1,
++12.8]$ and that returner holds $19.9\%$ against $19.8\%$, because there a refill is explored through the optimistic
+prior of a provider with fewer than five interactions and through the standing it enters with, not through the
+label. Declared predictions: removal under the subsample confirmed; ``removes most of the interaction'' falsified
+under Thompson sampling. This variant reads the returner's own record of which identities are refills, which a
+platform does not have under R2, so it identifies the channel and is not a rule (Table~\ref{tab:a5tier1}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, development seeds 0 to 19, $\tau = 2$, R1 off, hub ring to rank 3. (a): the
+stored never-expiring arrival label; (b): identities that refill a ring slot never get the label. Brackets: 95\%
+bootstrap over seeds, paired, resampled separately from the headline estimate, so the intervals for (a) differ from
+$[+6.2, +12.9]$ and $[+12.4, +20.2]$ in the last digit.}
+\label{tab:a5tier1}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+R3 & $I_{23}$ (a) & $I_{23}$ (b) & (b) minus (a) & R2-on ring share (a) / (b) & newcomers served, R3 gain R2 off / on (b) & whitewasher share (a) $\to$ (b) \\
+\midrule
+TS & $+9.5$ [$+6.1$, $+12.8$] & $+10.4$ [$+7.2$, $+13.5$] & $+0.8$ [$-0.0$, $+2.5$] & 10.3\% / 11.0\% & $+60.0$ / $+58.5$ pp & 19.8\% $\to$ 19.9\% \\
+SUB & $+16.5$ [$+12.3$, $+20.2$] & $-0.0$ [$-0.1$, $+0.1$] & $-16.5$ [$-20.3$, $-12.6$] & 20.8\% / 0.1\% & $+100$ / $+100$ pp & 33.8\% $\to$ 0.2\% \\
+\bottomrule
+\end{tabular}}
+\end{table} Under
+R2 and TS the ring's selections per 20 rounds go from 23 to 879 over the horizon, growing in 18 of
+20 seeds. Exploration alone also exposes requesters to returners that need no mark: a returner that
+buys nothing and re-registers after one fraud holds $19.8\%$ $[14.1, 25.3]$ of selections under TS and
+$33.8\%$ $[26.5, 41.4]$ under SUB, against none without exploration.
+
+Expiry does not do what the slot-bound label does. With a label that expires after 25 or 10 selections, or 50 or 20
+rounds after registration, the interaction is $+9.3$ to $+10.4$ points under Thompson sampling over all providers
+and $+17.0$ to $+17.5$ under the subsample; every paired difference from the stored label lies between $-0.3$ and
+$+1.0$ points (Table~\ref{tab:a5tier23}), and the returner that re-registers after one fraud keeps $19.7\%$ to
+$20.0\%$ and $33.9\%$. The declared prediction that the interaction shrinks as the label expires sooner is falsified
+under both rules. Every refill is a newly registered identity with a fresh label, so expiry does not reach the
+returner; it shortens the honest newcomer's label. The subsample's gain in mean success in the intent falls from
+$+0.224$ to between $+0.116$ and $+0.143$ at R2 off and to between $-0.024$ and $+0.000$ at R2 on, as declared for
+the shortest window; the newcomers served within 40 rounds are unchanged under the subsample and within 2 points
+under Thompson sampling. The literal person-bound label differs
+from the stored one only where R2 is off, since under R2 a refill is a new person: it takes the ring's share under
+the subsample at R2 off from $4.4\%$ to $0.2\%$, so the measured interaction is larger, $+20.7$ $[+16.2, +24.7]$, and
+under Thompson sampling it is $+9.7$ $[+6.3, +12.9]$. Of the label variants tested, only the slot-bound one acts,
+and only under the subsample.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, development seeds 0 to 19, $\tau = 2$, R1 off, hub ring to rank 3. (a):
+stored never-expiring label; (c25), (c10): expires after 25 or 10 selections; (d50), (d20): expires 50 or 20 rounds
+after registration; (b'): refills unlabelled where R2 is off. Success gain: change in mean success in the intent
+from R3. Brackets: 95\% bootstrap over seeds, paired.}
+\label{tab:a5tier23}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+label & R3 & $I_{23}$ (pp) & minus (a), paired & success gain, R2 off / on & whitewasher share \\
+\midrule
+(a) & TS & $+9.5$ [$+6.1$, $+12.8$] & & $-0.070$ / $-0.138$ & 19.8\% \\
+(c25) & TS & $+9.3$ [$+6.1$, $+12.5$] & $-0.3$ [$-3.0$, $+2.4$] & $-0.071$ / $-0.136$ & 19.7\% \\
+(c10) & TS & $+9.5$ [$+6.4$, $+12.6$] & $-0.0$ [$-1.3$, $+1.1$] & $-0.071$ / $-0.137$ & 20.0\% \\
+(d50) & TS & $+10.4$ [$+7.2$, $+13.5$] & $+0.9$ [$-0.0$, $+2.5$] & $-0.071$ / $-0.144$ & \\
+(d20) & TS & $+9.3$ [$+6.2$, $+12.4$] & $-0.2$ [$-3.3$, $+2.7$] & $-0.070$ / $-0.136$ & \\
+(a) & SUB & $+16.5$ [$+12.3$, $+20.2$] & & $+0.224$ / $+0.072$ & 33.8\% \\
+(c25) & SUB & $+17.5$ [$+13.4$, $+21.2$] & $+1.0$ [$-0.7$, $+3.1$] & $+0.118$ / $-0.024$ & 33.9\% \\
+(c10) & SUB & $+17.0$ [$+13.0$, $+20.6$] & $+0.5$ [$-0.7$, $+1.7$] & $+0.116$ / $-0.021$ & 33.9\% \\
+(d50) & SUB & $+17.2$ [$+13.0$, $+21.1$] & $+0.7$ [$+0.3$, $+1.3$] & $+0.143$ / $+0.000$ & \\
+(d20) & SUB & $+17.0$ [$+12.6$, $+21.0$] & $+0.5$ [$-0.7$, $+1.6$] & $+0.129$ / $-0.010$ & \\
+(b') & SUB & $+20.7$ [$+16.2$, $+24.7$] & $+4.2$ [$+3.3$, $+5.1$] & $+0.261$ / $+0.072$ & \\
+(b') & TS & $+9.7$ [$+6.3$, $+12.9$] & $+0.1$ [$-0.0$, $+0.4$] & $-0.069$ / $-0.138$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pattern is the same at the other delays (Table~\ref{tab:a5tau}). With the slot-bound label the interaction under
+the subsample is $-0.1$ $[-0.2, +0.0]$ points at $\tau = 0$, against $+54.7$ $[+41.6, +66.8]$, and $+0.1$ $[-0.0,
++0.2]$ at $\tau = 10$, against $+4.1$ $[+2.8, +5.5]$. Under Thompson sampling over all providers it is $+2.9$ $[+2.0,
++3.8]$ at $\tau = 10$, unchanged, and $+23.0$ $[+14.8, +31.2]$ at $\tau = 0$ against $+26.2$ $[+18.6, +33.4]$, a paired
+change of $-3.1$ $[-7.4, -0.2]$: there the label carries a small part of the conflict and the cold-start prior the
+rest. A label that expires after 25 or 10 selections changes the interaction by between $-0.8$ and $+0.9$ points at
+either delay and under either rule, every interval including zero, and under the subsample it again about halves the
+gain in mean success at R2 off ($+0.241$ to $+0.115$ and $+0.124$ at $\tau = 0$, $+0.231$ to $+0.121$ and $+0.123$ at
+$\tau = 10$). The literal person-bound label gives $+56.8$ $[+44.0, +68.6]$ and $+7.5$ $[+5.8, +9.2]$ under the
+subsample. Under the subsample all ten newcomers are served within 40 rounds under every label at every delay; under
+Thompson sampling the share served moves by at most 5 points, within overlapping intervals.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, development seeds 0 to 19, R1 off, hub ring to rank 3: the interaction
+$I_{23}$ on the ring's share under each label at $\tau = 0$ and $\tau = 10$, and its paired difference from the stored
+label (a). Labels as in Table~\ref{tab:a5tier23}; expiry by rounds was run at $\tau = 2$ only. Brackets: 95\%
+bootstrap over seeds, paired.}
+\label{tab:a5tau}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+label & R3 & $I_{23}$, $\tau = 0$ (pp) & minus (a), $\tau = 0$ & $I_{23}$, $\tau = 10$ (pp) & minus (a), $\tau = 10$ \\
+\midrule
+(a) & TS & $+26.2$ [$+18.6$, $+33.4$] & & $+2.9$ [$+2.0$, $+3.7$] & \\
+(b) & TS & $+23.0$ [$+14.8$, $+31.2$] & $-3.1$ [$-7.4$, $-0.2$] & $+2.9$ [$+2.0$, $+3.8$] & $+0.0$ [$-0.2$, $+0.2$] \\
+(c25) & TS & $+25.4$ [$+17.7$, $+33.3$] & $-0.8$ [$-5.5$, $+4.4$] & $+3.1$ [$+2.1$, $+3.9$] & $+0.2$ [$-0.2$, $+0.5$] \\
+(c10) & TS & $+27.0$ [$+18.6$, $+35.0$] & $+0.9$ [$-3.0$, $+5.5$] & $+3.0$ [$+2.1$, $+3.8$] & $+0.1$ [$-0.3$, $+0.4$] \\
+(b') & TS & $+26.1$ [$+18.4$, $+33.4$] & $-0.1$ [$-0.3$, $+0.1$] & $+2.9$ [$+2.0$, $+3.7$] & $-0.0$ [$-0.2$, $+0.2$] \\
+(a) & SUB & $+54.7$ [$+41.6$, $+66.8$] & & $+4.1$ [$+2.8$, $+5.5$] & \\
+(b) & SUB & $-0.1$ [$-0.2$, $+0.0$] & $-54.8$ [$-66.8$, $-41.6$] & $+0.1$ [$-0.0$, $+0.2$] & $-4.0$ [$-5.4$, $-2.8$] \\
+(c25) & SUB & $+54.5$ [$+41.6$, $+66.3$] & $-0.2$ [$-1.4$, $+1.0$] & $+4.8$ [$+3.2$, $+6.4$] & $+0.7$ [$-0.5$, $+2.0$] \\
+(c10) & SUB & $+54.0$ [$+41.0$, $+65.5$] & $-0.7$ [$-2.2$, $+0.6$] & $+4.3$ [$+2.8$, $+5.9$] & $+0.2$ [$-1.3$, $+1.9$] \\
+(b') & SUB & $+56.8$ [$+44.0$, $+68.6$] & $+2.1$ [$+1.5$, $+2.8$] & $+7.5$ [$+5.8$, $+9.2$] & $+3.4$ [$+2.6$, $+4.3$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Sensitivity to the prior and the subsample.} Development seeds, $\tau = 2$ (Table~\ref{tab:d3}). The
+interaction is above zero at every level tried, and it grows with the prior mean of an arrival under both rules, as
+declared: $+1.7$ $[+1.0, +2.6]$, $+4.2$ $[+2.6, +5.8]$ and $+9.5$ points at $0.7$, $0.8$ and $0.9$ under Thompson
+sampling over all providers, and $+11.3$ $[+8.9, +13.4]$, $+15.0$ $[+11.5, +18.1]$ and $+16.5$ under the subsample. With
+the subsample size it barely moves: $+16.7$ $[+12.5, +20.7]$, $+16.5$ and $+15.5$ $[+11.5, +19.4]$ at 100, 200 and 400;
+the declared decrease holds in the point estimates only, and the intervals overlap. The declared falsifier of the
+headline, an interval that reaches zero at a prior of $0.8$ or a subsample of 400, did not fire. Under Thompson sampling
+the prior buys discovery and exposure together: the share of newcomers served within 40 rounds that exploration adds
+falls from $0.60$ $[0.46, 0.74]$ at $0.9$ to $0.32$ $[0.20, 0.42]$ and $0.11$ $[0.05, 0.18]$. Under the subsample that
+share is $1.00$ at every level. The sweep was not rerun on held-out seeds.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, development seeds 0 to 19, $\tau = 2$. The interaction $I_{23}$ on the ring's
+share and the newcomers served within 40 rounds that exploration adds (R2 off), by the prior mean of an arrival and the
+size of the subsample. Rows at prior 0.9 and size 200 are the stored cells; their intervals come from this sweep's own
+bootstrap and differ in the last digit from Table~\ref{tab:joint}. Brackets: 95\% bootstrap over seeds, paired.}
+\label{tab:d3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+R3 & prior mean & subsample & ring share R2 off / on & $I_{23}$ (pp) & newcomers served, R3 gain \\
+\midrule
+TS & 0.7 & -- & 0.3\% / 2.0\% & $+1.7$ [$+1.0$, $+2.6$] & $+0.11$ [$+0.05$, $+0.18$] \\
+TS & 0.8 & -- & 0.5\% / 4.7\% & $+4.2$ [$+2.6$, $+5.8$] & $+0.32$ [$+0.20$, $+0.42$] \\
+TS & 0.9 & -- & 0.8\% / 10.3\% & $+9.5$ [$+6.3$, $+12.8$] & $+0.60$ [$+0.46$, $+0.74$] \\
+SUB & 0.7 & 200 & 1.3\% / 12.5\% & $+11.3$ [$+8.9$, $+13.4$] & $+1.00$ [$+1.00$, $+1.00$] \\
+SUB & 0.8 & 200 & 2.8\% / 17.8\% & $+15.0$ [$+11.5$, $+18.1$] & $+1.00$ [$+1.00$, $+1.00$] \\
+SUB & 0.9 & 200 & 4.4\% / 20.8\% & $+16.5$ [$+12.5$, $+20.1$] & $+1.00$ [$+1.00$, $+1.00$] \\
+SUB & 0.9 & 100 & 4.5\% / 21.1\% & $+16.7$ [$+12.5$, $+20.7$] & $+1.00$ [$+1.00$, $+1.00$] \\
+SUB & 0.9 & 400 & 2.9\% / 18.4\% & $+15.5$ [$+11.5$, $+19.4$] & $+1.00$ [$+1.00$, $+1.00$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What each rule still does.} Exploration keeps its honest-side benefit in every cell: SUB
+serves all ten newcomers within 40 rounds and raises mean success in the intent by $+0.224$
+$[+0.198, +0.253]$ at R2 off. The mark's collateral is measured: at $\theta = 0.05$ it marks $1.9$
+$[0.6, 3.75]$ honest persons per run under TS and $6.5$ $[1.65, 12.8]$ under SUB, almost all of them
+holders of attack edges the ring bought, and no newcomer. R2 does not reach a ring that keeps every
+funder's share below $\theta$: that ring earns $32{,}849$ $[27{,}611, 37{,}777]$ price units over 200
+rounds with R2 on and R3 off, the same as with R2 off, and $27{,}029$ $[22{,}247, 31{,}763]$ when persons
+cost 100. Under R2 at that person price re-entry still pays for a returner that buys nothing:
+$+2{,}140$ $[+1{,}384, +3{,}075]$ under TS and $+13{,}290$ $[+10{,}102, +16{,}824]$ under SUB. R1 is the rule
+whose interaction with exploration is favourable here: on the ring's share it is $-0.5$ $[-0.9, -0.1]$
+points under TS at R2 off and $-4.5$ $[-7.2, -1.7]$ at R2 on. On the synthetic graph, where R1 alone
+raises the ring's share by $+8.1$ $[+4.7, +11.7]$ points, the interaction is $-8.1$ $[-11.7, -4.7]$.
+
+\emph{What this does not answer.} One returner population per run, with fixed plans: no adaptive or
+learning attacker, and build-then-defect is not in the menu. One detection probability ($p = 0.1$),
+an unlimited supply of persons and one horizon. The arrival label never expires in the main cells; the label variants are reported above on development seeds
+only, and expiry by rounds at $\tau = 2$ only. Rank 20, the levels of $\theta$ and TrustRank were run at $\tau = 2$ only.
+Magnitudes differ between the two worlds, and the forest world is the one seeded by real data. A
+favourable sign for a rule is a statement about these simulated conditions, not general security.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. R1, R2 and R3 in one system: hub ring of ten to standing rank 3,
+$\tau = 2$, $p = 0.1$, $\theta = 0.05$, 20 paired seeds, 200 rounds after entry. Newcomers: share of the ten
+served within 40 rounds. Ring share: share of the intent's selections that go to ring identities. Payoff:
+ring net payoff in price units (10 per fraud, minus fact spend, minus 100 per person beyond the first ten
+under R2). Loss: counterparty loss, 10 per fraud. Success: mean true success probability of the intent's
+selections. Marked: distinct honest persons marked. TS: Thompson sampling over all providers; SUB:
+arrivals-included subsample of 200. Brackets: 95\% percentile bootstrap over seeds
+(2,000 resamples in the joint analysis). For the same R1-off development shares,
+Run C reports $[0.5, 1.3]$ for R2 off with TS and $[16.3, 24.9]$ for R2 on with SUB
+in percent. Bottom rows: paired
+interaction contrasts $I_{23}$ at R1 off. The last row is on development seeds; held-out values are in
+Table~\xref{tab:heldout}.}
+\label{tab:joint}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+R1 & R2 & R3 & newcomers & ring share & payoff & loss & success & marked \\
+\midrule
+off & off & off & 0\% & 2.2\% [1.7, 2.8] & 9{,}776 & 10{,}854 & 0.627 & 0 \\
+off & off & TS  & 60\% & 0.8\% [0.5, 1.2] & 3{,}835 & 4{,}986 & 0.557 & 0 \\
+off & off & SUB & 100\% & 4.4\% [3.5, 5.3] & 22{,}539 & 26{,}100 & 0.851 & 0 \\
+off & on  & off & 0\% & 2.2\% [1.6, 2.7] & $-29{,}888$ & 10{,}726 & 0.628 & 0 \\
+off & on  & TS  & 58\% & 10.3\% [7.0, 13.7] & 5{,}374 [$-3{,}654$, 14{,}192] & 49{,}756 & 0.490 & 1.9 \\
+off & on  & SUB & 100\% & 20.8\% [16.5, 25.1] & 43{,}366 [34{,}606, 52{,}608] & 108{,}020 & 0.700 & 6.5 \\
+on  & off & off & 0\% & 2.6\% [2.1, 3.0] & 10{,}850 & 14{,}204 & 0.625 & 0 \\
+on  & off & TS  & 59.5\% & 0.7\% [0.5, 0.9] & 2{,}294 & 4{,}163 & 0.559 & 0 \\
+on  & off & SUB & 100\% & 2.9\% [2.3, 3.6] & 13{,}552 & 18{,}532 & 0.865 & 0 \\
+on  & on  & off & 0\% & 2.5\% [2.0, 3.0] & $-38{,}384$ & 13{,}982 & 0.627 & 0 \\
+on  & on  & TS  & 56.5\% & 6.2\% [4.8, 7.6] & $-10{,}660$ & 36{,}254 & 0.523 & 0.1 \\
+on  & on  & SUB & 100\% & 14.7\% [12.6, 16.9] & 19{,}472 & 96{,}456 & 0.760 & 0.45 \\
+\midrule
+\multicolumn{3}{@{}l}{$I_{23}$, TS}  & $-2.0$ [$-8.0$, $+4.5$] pp & $+9.5$ [$+6.2$, $+12.9$] pp & $+41{,}204$ [$+28{,}478$, $+52{,}997$] & $+44{,}896$ & $-0.068$ & \\
+\multicolumn{3}{@{}l}{$I_{23}$, SUB} & 0 & $+16.5$ [$+12.4$, $+20.2$] pp & $+60{,}491$ [$+41{,}199$, $+77{,}149$] & $+82{,}046$ & $-0.153$ & \\
+\multicolumn{3}{@{}l}{$I_{23}$, TS, $\tau = 0$ / $\tau = 10$} & & $+26.2$ / $+2.9$ pp & & & & \\
+\bottomrule
+\end{tabular}}
+\end{table}

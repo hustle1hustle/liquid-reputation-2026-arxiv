@@ -1,0 +1,184 @@
+{
+  "label": "REP Web: REAL-DERIVED, pseudonymized, aggregates only. rep-synth: SYNTHETIC.",
+  "definition": "d = max{i : (i-1) lambda_i <= T / log(1 + T/lam)}, lambda_i eigenvalues of L + lam I (Valko et al. 2014)",
+  "rep_web_invite_forest": {
+    "nodes": 35991,
+    "edges": 30808,
+    "components": 5183,
+    "largest_component": {
+      "T=1000,lam=0.01": {
+        "d": 517,
+        "d_over_n": 0.0253,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=1000,lam=1.0": {
+        "d": 141,
+        "d_over_n": 0.0069,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=0.01": {
+        "d": 1499,
+        "d_over_n": 0.0735,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=1.0": {
+        "d": 857,
+        "d_over_n": 0.042,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=0.01": {
+        "d": 6143,
+        "d_over_n": 0.3011,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=1.0": {
+        "d": 4343,
+        "d_over_n": 0.2129,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      }
+    },
+    "graph": {
+      "T=1000,lam=0.01": {
+        "d": 5250,
+        "d_over_n": 0.1459,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=1000,lam=1.0": {
+        "d": 145,
+        "d_over_n": 0.004,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=0.01": {
+        "d": 5761,
+        "d_over_n": 0.1601,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=1.0": {
+        "d": 1086,
+        "d_over_n": 0.0302,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=0.01": {
+        "d": 7502,
+        "d_over_n": 0.2084,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=1.0": {
+        "d": 6584,
+        "d_over_n": 0.1829,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      }
+    }
+  },
+  "rep_synth_user_graph": {
+    "nodes": 10000,
+    "edges": 18991,
+    "components": 1,
+    "largest_component": {
+      "T=1000,lam=0.01": {
+        "d": 192,
+        "d_over_n": 0.0192,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=1000,lam=1.0": {
+        "d": 105,
+        "d_over_n": 0.0105,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=0.01": {
+        "d": 927,
+        "d_over_n": 0.0927,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=1.0": {
+        "d": 656,
+        "d_over_n": 0.0656,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=0.01": {
+        "d": 3144,
+        "d_over_n": 0.3144,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=1.0": {
+        "d": 3014,
+        "d_over_n": 0.3014,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      }
+    },
+    "graph": {
+      "T=1000,lam=0.01": {
+        "d": 192,
+        "d_over_n": 0.0192,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=1000,lam=1.0": {
+        "d": 105,
+        "d_over_n": 0.0105,
+        "sqrt_T": 31.6,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=0.01": {
+        "d": 927,
+        "d_over_n": 0.0927,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=10000,lam=1.0": {
+        "d": 656,
+        "d_over_n": 0.0656,
+        "sqrt_T": 100.0,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=0.01": {
+        "d": 3144,
+        "d_over_n": 0.3144,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      },
+      "T=100000,lam=1.0": {
+        "d": 3014,
+        "d_over_n": 0.3014,
+        "sqrt_T": 316.2,
+        "d_below_sqrt_T": false
+      }
+    }
+  },
+  "outcome_smoothness": {
+    "T": "2026-W39",
+    "users": 34634,
+    "positives": 238,
+    "dirichlet_ratio": 29.4202,
+    "unrestricted": {
+      "null_mean": 1.8363,
+      "null_q05": 1.021,
+      "null_q95": 2.6529,
+      "share_of_null_at_or_above_observed": 0.015
+    },
+    "degree_binned": {
+      "null_mean": 29.3247,
+      "null_q05": 28.987,
+      "null_q95": 29.6901,
+      "share_of_null_at_or_above_observed": 0.36
+    }
+  }
+}

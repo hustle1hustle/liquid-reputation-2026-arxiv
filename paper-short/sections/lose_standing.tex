@@ -1,0 +1,54 @@
+% sections/lose_standing.tex: the price of losing standing. Input by the supplement and by Appendix D of the main builds.
+\subsection{The price of losing standing}\label{sec:losestanding}
+
+The profits above count what an attacker spends to acquire standing and give honest service no
+value, so the standing a ring would lose by defecting is not priced. This check prices it, as
+planned in \texttt{PROTOCOL.md} before it was run, by post-processing the stored build-then-milk
+runs of the forest world (20 seeds; no new simulation). A ring that has served honestly for $h$
+rounds at success probability $0.9$ would earn a margin $e$ per honest selection if it kept
+serving. Once it has acquired its standing, that spend is sunk, and defecting pays only if
+$x\,\mathbb{E}[N_{\mathrm{fraud}}] > e\,s_h\,40 + c_w W_f$, where $s_h$ is the ring's honest selections
+per round over its last five honest rounds, 40 the rounds after defection and $c_w W_f$ the wash
+spend of the fraud phase. This is a stated-margin proxy for the incumbent's comparison \eqref{eq:incumbent} at the state
+reached after $h$ honest rounds, for full-rate defection. The simplifications move the gain from
+deviating as follows: both streams are undiscounted over the 40 rounds of the runs, and the sign of a discounting correction depends on their timing, so we state none; no value after revocation or from re-entry, and defection at
+full rate rather than mixed with honest service, lower the gain; holding the honest selection rate
+at $s_h$, a proxy for future honest demand taken from the last five honest rounds and not a paired continuation run, can move it either way. Table~\ref{tab:losestanding} gives the break-even value per fraud
+$r_{\mathrm{lose}}$ in units of $c$, next to $r^\star_{\mathrm{BE}}$ of the same ring counting its acquisition cost and
+no margin. The margin $e$ is a stated price, not a measurement.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, forest world, hand-written attackers, 20 seeds, $p = 0.1$, rings of ten serving
+honestly for $h$ rounds at success probability $0.9$, then defecting. $r^\star_{\mathrm{BE}}$: break-even value per
+fraud counting the acquisition cost and no honest margin. $r_{\mathrm{lose}}$: break-even value per fraud
+once acquisition is sunk, when continuing to serve would earn $e$ per honest selection. Ratios of
+seed means with 95\% bootstrap intervals; review score and Beta reputation with wash reviews at
+$0.01c$.}
+\label{tab:losestanding}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{$\tau = 2$} & \multicolumn{3}{c}{$\tau = 10$} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+mechanism & $h$ & $r^\star_{\mathrm{BE}}$ & $r_{\mathrm{lose}}$, $e = 0.01c$ & $r_{\mathrm{lose}}$, $e = 0.1c$ & $r^\star_{\mathrm{BE}}$ & $r_{\mathrm{lose}}$, $e = 0.01c$ & $r_{\mathrm{lose}}$, $e = 0.1c$ \\
+\midrule
+standing, fanout-normalized & 20 & 0.30 [0.23, 0.39] & 0.12 [0.11, 0.12] & 1.18 [1.14, 1.22] & 0.09 [0.07, 0.12] & 0.04 [0.03, 0.04] & 0.35 [0.35, 0.36] \\
+ & 50 & 0.11 [0.09, 0.13] & 0.13 [0.12, 0.13] & 1.26 [1.23, 1.30] & 0.03 [0.03, 0.04] & 0.04 [0.04, 0.04] & 0.36 [0.35, 0.37] \\
+review score & 20 & 0.24 [0.19, 0.28] & 0.29 [0.26, 0.31] & 1.50 [1.44, 1.54] & 0.23 [0.18, 0.26] & 0.24 [0.20, 0.27] & 0.56 [0.52, 0.59] \\
+ & 50 & 0.23 [0.21, 0.26] & 0.24 [0.23, 0.25] & 1.43 [1.38, 1.51] & 0.18 [0.17, 0.19] & 0.18 [0.17, 0.19] & 0.51 [0.49, 0.53] \\
+Beta reputation & 20 & 0.14 [0.12, 0.16] & 0.25 [0.23, 0.27] & 1.83 [1.68, 1.99] & 0.12 [0.11, 0.13] & 0.15 [0.14, 0.16] & 0.64 [0.60, 0.68] \\
+ & 50 & 0.11 [0.08, 0.15] & 0.21 [0.20, 0.23] & 1.78 [1.64, 1.96] & 0.09 [0.07, 0.11] & 0.13 [0.12, 0.14] & 0.68 [0.61, 0.74] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+With a margin of $0.1c$ per honest selection, defecting loses in expectation for frauds worth up to $1.2c$ to
+$1.8c$ at a delay of two rounds under all three mechanisms, about four to sixteen times the break-even
+from the acquisition cost alone; at a delay of ten rounds the margin buys much less ($0.35c$ to
+$0.68c$), because a slow revocation leaves the ring more frauds. The honest stream a ring gives up and the
+frauds it can take both grow with its standing, so the break-even changes little between $h = 20$ and
+$h = 50$.
+At a margin of $0.01c$ the price of losing is of the same order as the acquisition break-even
+($0.12c$ to $0.29c$ against $0.11c$ to $0.30c$ at a delay of two rounds).

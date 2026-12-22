@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{xr-hyper}
+\input{preamble}
+\providecommand{\xref}[1]{\ref{#1}}
+% References into the paper: a label not defined here resolves to the same label in the arXiv version
+% (liquid-reputation-main.pdf, prefix M-).
+\externaldocument[M-]{liquid-reputation-main}
+\makeatletter
+\AtBeginDocument{%
+  \NewCommandCopy\supp@origref\ref
+  \RenewDocumentCommand{\ref}{s m}{\@ifundefined{r@#2}{\supp@origref{M-#2}}{\supp@origref{#2}}}}
+\makeatother
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\hypersetup{
+  pdftitle={Technical Report: \papertitle: \papersubtitle},
+  pdfauthor={Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov}
+}
+
+\title{Technical Report:\\[2pt] \papertitle:\\[2pt] \papersubtitle}
+\author{Max Choly$^{1}$ \and Denis Dubynin$^{1}$ \and Michal Valko$^{2}$ \and Carina Sadova$^{1}$ \and Vasily Sumanov$^{3}$\\[4pt]
+  \normalsize $^{1}$\affilREP\qquad $^{2}$\affilValko\qquad $^{3}$\affilSumanov}
+\date{\paperdate}
+
+\begin{document}
+\maketitle
+
+\noindent This document holds the full text of the results of the paper, with every table, sweep and
+figure. Its sections, tables and figures are numbered S1, S2, and so on; the paper cites them by
+those numbers. A reference to a section, table, rule or result without the prefix S is to the paper.
+
+\input{sections/benchmark}
+\input{sections/q2}
+\input{sections/q1}
+\input{sections/q4}
+\input{sections/q3}
+\input{sections/bandits}
+\input{sections/model}
+\input{sections/related}
+\input{sections-main/app_scorecards}
+\input{sections/app_proofs}
+\input{sections/app_further}
+\input{sections/app_spectral}
+\input{sections/app_figures}
+\input{sections/app_moved}
+\input{sections/telegram}
+\input{sections/public_b1}
+\input{sections/walletb1}
+\input{sections/lose_standing}
+\input{sections/profit_menu}
+\input{sections/r1_standing}
+\input{sections/joint}
+\input{sections/probation}
+\input{sections/freshstart}
+\input{sections/runa}
+\input{sections/honesty}
+\input{sections/signal_supply}
+\input{sections/erc8004}
+\input{sections/validity}
+\input{sections/llm_market}
+\input{sections/algorithms}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

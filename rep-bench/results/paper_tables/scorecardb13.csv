@@ -1,0 +1,13 @@
+mechanism,"AUC, logged",AUC gain,"AUC, uniform",shortlisted,newcomer regret share
+"standing, conserved transport",0.530,"+0.023 [0.014, 0.034]",0.672,0,0.070
+"standing, two-hop cut",0.532,"+0.024 [0.014, 0.033]",0.672,0,0.070
+"standing, geometric inheritance",0.587,"+0.016 [0.008, 0.024]",0.670,0,0.076
+raw PageRank,0.520,baseline,0.655,0,0.072
+"TrustRank, fixed trusted set",0.561,"+0.019 [0.007, 0.032]",0.656,0,0.081
+"TrustRank, seeds: mass >= 1",0.526,"0.000 [-0.001, 0.001]",0.670,0,0.072
+"TrustRank, seeds: mass >= 2",0.525,"0.000 [-0.001, 0.002]",0.666,0,0.072
+"EigenTrust, fixed trusted set",0.557,"+0.018 [0.008, 0.027]",0.656,0,0.084
+"SybilRank filter, then standing",0.552,"+0.002 [-0.002, 0.006]",0.586^,0,0.066
+"review score, c_w = 1",0.818^++,"+0.002 [0.002, 0.003]",0.668,0,0.145
+"stake S = 100, rank by standing",0.530^,"+0.023 [0.014, 0.034]^",0.672^,0^,0.070^
+rank by stake,0.587,"+0.015 [0.012, 0.018]",0.661,0,0.083

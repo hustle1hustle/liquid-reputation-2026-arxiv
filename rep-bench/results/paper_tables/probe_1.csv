@@ -1,0 +1,8 @@
+,,,,structural,,observable
+candidate set,n,ring,chance,accuracy,purest set,accuracy
+late principals,"10,290","5,145",0.500,0.507,0.500,1.000
+late sub-agent nodes,"10,290","5,145",0.500,0.508,0.500,0.853
+all principals,"610,290","5,145",0.992,0.992,0.500,0.995
+"late principals, forest","8,232","4,116",0.500,0.524,0.500,1.000
+"late sub-agent nodes, forest","8,232","4,116",0.500,0.504,0.500,0.853
+"all principals, forest","1,735,800","4,116",0.998,0.998,0.500,0.999

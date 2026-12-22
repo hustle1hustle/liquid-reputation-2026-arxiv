@@ -1,0 +1,12 @@
+mechanism,"AUC, logged","AUC gain, logged","AUC, uniform exposure","AUC gain, uniform exposure"
+"standing, conserved transport",0.565,"+0.028 [0.018, 0.037]",0.730,"+0.008 [0.007, 0.009]"
+"standing, two-hop cut",0.567,"+0.025 [0.015, 0.036]",0.730,"+0.009 [0.008, 0.010]"
+"standing, geometric inheritance",0.607,"+0.019 [0.013, 0.026]",0.728,"+0.009 [0.008, 0.010]"
+raw PageRank,0.555,baseline,0.720,baseline
+"TrustRank, fixed trusted set",0.579,"+0.027 [0.021, 0.033]",0.724,"+0.007 [0.007, 0.008]"
+"TrustRank, seeds: mass >= 1",0.550,"+0.003 [0.002, 0.004]",0.735,"+0.007 [0.006, 0.007]"
+"TrustRank, seeds: mass >= 2",0.550,"+0.002 [0.000, 0.003]",0.731,"+0.005 [0.005, 0.005]"
+"EigenTrust, fixed trusted set",0.582,"+0.031 [0.024, 0.037]",0.724,"+0.009 [0.008, 0.009]"
+"SybilRank filter, then standing",0.572,"+0.006 [0.002, 0.011]",0.623,"+0.001 [0.000, 0.001]"
+"review score, c_w = 1",0.875,"+0.004 [0.003, 0.005]",0.753,"+0.038 [0.038, 0.039]"
+rank by stake,0.585,"+0.016 [0.013, 0.019]",0.702,"+0.013 [0.012, 0.013]"

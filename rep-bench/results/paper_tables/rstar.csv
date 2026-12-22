@@ -1,0 +1,15 @@
+,tau = 0,tau = 2,tau = 10
+"standing, conserved transport","2.03 [1.32, 2.72]","0.84 [0.55, 1.10]","0.30 [0.18, 0.44]"
+with a stake of 10c,"3.07 [2.37, 3.80]","1.26 [1.00, 1.53]","0.45 [0.33, 0.62]"
+with a stake of 100c,"12.4 [10.1, 14.6]","5.08 [4.14, 6.02]","1.81 [1.39, 2.33]"
+"TrustRank, seeds: mass >= 1","0.61 [0.52, 0.74]","0.33 [0.28, 0.42]","0.14 [0.12, 0.19]"
+"TrustRank, seeds: mass >= 2","5.76 [5.00, 6.60]","3.11 [2.63, 3.84]","1.25 [1.03, 1.68]"
+"review score, wash review at 0.1c","0.17 [0.12, 0.28]","1.70 [1.27, 1.94]","2.10 [1.55, 2.44]"
+"Beta reputation, wash review at 0.1c","0.14 [0.10, 0.25]","1.24 [1.08, 1.35]","1.36 [1.19, 1.47]"
+"rank by stake, unit 10c","1.36 [1.00, 1.93]","0.46 [0.33, 0.65]","0.13 [0.09, 0.18]"
+raw PageRank; fixed trusted sets,0,0,0
+"SybilRank filter, then standing",never,never,never
+"conserved, defects on entry (separate run)","1.68 [1.42, 1.98]","0.66 [0.55, 0.79]","0.22 [0.19, 0.27]"
+"conserved, builds 20 rounds, free","0.82 [0.64, 1.07]","0.30 [0.23, 0.39]","0.09 [0.07, 0.12]"
+"conserved, builds 50 rounds, free","0.32 [0.26, 0.39]","0.11 [0.09, 0.13]","0.03 [0.03, 0.04]"
+"conserved, builds 50 rounds, costly","2.89 [2.73, 3.07]","0.97 [0.92, 1.03]","0.28 [0.26, 0.29]"

@@ -1,0 +1,58 @@
+% sections/public_b1.tex: B1 on public rating networks. Input by the supplement and by Appendix D of the main builds.
+\subsection{B1 on public rating networks}\label{sec:publicb1}
+
+The plan was written in \texttt{PROTOCOL.md} on 2026-11-24, before either dataset was downloaded,
+and was run as written. The Bitcoin OTC and Bitcoin Alpha networks \citep{kumar2016} hold timestamped signed
+trust ratings from $-10$ to $+10$ between accounts, each with a timestamp: 35{,}592 ratings among 5{,}881
+accounts and 24{,}186 among 3{,}783, from 2010-11 to 2016-01. For each network the cut-off $T$ is
+taken at the 50th, 60th, 70th and 80th percentiles of rating time, and the outcome window is the
+180 days after $T$. The population is the accounts rated by $T$ and rated again in the window (391
+to 645 per cut-off); outcomes are observed only for accounts rated again, a selection that rating
+history drives, so the result holds for that selected population. The primary outcome is a negative rating received in the window, and the
+secondary is a rating of $-5$ or lower. A negative rating records one account's stated distrust of
+another and is not an adjudicated fraud label, so the test asks whether standing predicts later
+distrust. The baseline is the account's own rating history up to
+$T$: ratings given and received, weeks with a rating, days since the first rating, the mean rating
+received and the share of negative ratings received (base AUC 0.57 to 0.77). Standing enters as
+weighted PageRank on the positive ratings up to $T$, and as the same with teleport restricted to
+accounts rated positively by at least three distinct raters, a rating-threshold analogue of R1's admission rule,
+with no price (914 to 1{,}822 seeds). The statistic and rule are those of \S\xref{sec:q2plan}: ten stratified
+50/50 splits, the paired AUC lift with a 95\% corrected resampled $t$ interval, logistic regression
+and gradient-boosted trees.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Public data. Lift in AUC of a standing feature over the account's own rating history,
+pooled over four cut-offs by inverse variance (the cut-offs share accounts, so this interval is too
+narrow), and the verdict of the pre-specified rule: refuted if the pooled upper bound is below
+0.01, supported if the lower bound at a cut-off exceeds 0.01 with a positive AP lift at three of
+four cut-offs. No cut-off had a detection, before or after a Holm correction. LR: logistic
+regression; GBT: gradient-boosted trees.}
+\label{tab:publicb1}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+network, outcome & model & PageRank & verdict & seeded PageRank & verdict \\
+\midrule
+OTC, negative rating & LR & $+0.003$ $[-0.004, +0.010]$ & inconclusive & $-0.001$ $[-0.006, +0.004]$ & refuted \\
+ & GBT & $-0.007$ $[-0.021, +0.008]$ & refuted & $-0.003$ $[-0.021, +0.016]$ & inconclusive \\
+OTC, $-5$ or lower & LR & $-0.000$ $[-0.007, +0.006]$ & refuted & $-0.000$ $[-0.006, +0.006]$ & refuted \\
+ & GBT & $-0.009$ $[-0.030, +0.012]$ & inconclusive & $+0.004$ $[-0.018, +0.026]$ & inconclusive \\
+Alpha, negative rating & LR & $+0.006$ $[-0.005, +0.017]$ & inconclusive & $+0.001$ $[-0.004, +0.007]$ & refuted \\
+ & GBT & $+0.000$ $[-0.022, +0.023]$ & inconclusive & $-0.007$ $[-0.026, +0.011]$ & inconclusive \\
+Alpha, $-5$ or lower & LR & $-0.002$ $[-0.007, +0.004]$ & refuted & $-0.003$ $[-0.011, +0.005]$ & refuted \\
+ & GBT & $-0.003$ $[-0.028, +0.023]$ & inconclusive & $+0.005$ $[-0.024, +0.034]$ & inconclusive \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+All 64 per-cut-off intervals contain zero; the lifts run from $-0.023$ to $+0.020$ and the minimum
+detectable lift from 0.011 to 0.081 with logistic regression and 0.037 to 0.172 with trees. Forward
+chaining (fit at the 50th, test at the 70th percentile; fit at the 60th, test at the 80th) shows no
+consistent direction. The pre-specified rule calls 7 of the 16 cells refuted and none supported. Its pooled
+interval is anti-conservative because cut-offs share accounts, so the per-cell reading, no detected
+lift in any of the 64 intervals, is reported beside it; that reading was added after the results were seen. The plan is
+self-registered and carries no external timestamp. On public data with
+a dated outcome, PageRank on the rating graph adds nothing detectable to an account's own history,
+and seeding it on well-rated accounts does not change that.

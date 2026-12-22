@@ -1,0 +1,276 @@
+% intro.tex: Section 1, introduction.
+
+\section{Introduction}\label{sec:intro}
+
+Software agents increasingly act for people \citep{wooldridge2009,park2023}: they hire other
+agents, extend credit, grant access to data. Each such decision needs context about the
+counterparty, and the context that matters often belongs to the person an agent acts for and to
+the chain of agents through which a task was delegated. Today that context stays where it was
+produced. A platform's score stays on its platform, and raw history has to be read and judged
+again by every consumer. Our thesis is that agents need context that is \emph{portable} and
+\emph{attested}: facts about a principal's history that an identifiable party stands behind, that
+travel with the principal across platforms, and that each evaluator weighs by its own rules.
+
+The question has become practical. Agents have begun to choose sellers and to pay on a person's
+behalf, and one forecast puts the global consumer commerce that agents could orchestrate by 2030
+at \$3 to \$5 trillion \citep{mckinsey2025agentic}; on Stripe's agent wallet, daily spend in mid-November
+2026 was nearly 80 times its level at the start of September, with no dollar volumes published, and over 40\% of one week's volume went to airfare, travel and lodging
+\citep{tedeschi2026agentic}. Over the Black Friday weekend of 2026 one commerce platform reported
+orders from AI channels at 6.6 times their 2025 level, in unaudited figures with no base given
+\citep{shopify2026bfcm}, and in a survey of 2{,}065 US consumers in May 2026, 72\% had used an AI
+assistant and 23\% trusted generative AI to handle payment transactions on their behalf
+\citep{visa2026trust}. In tests of four consumer shopping agents, the
+agents chose mainly on price and reviews and recommended a more trusted seller over a cheaper one
+in 72\% of 275 comparisons \citep{moore2026b2a}, so a seller's standing already decides where an
+agent sends money. Cheap signals are already inflated: of the \$135.7M settled through the x402
+agent-payment protocol by April 2026, \$15.0M remains once identified wash and test activity is
+removed \citep{visa2026agentic}. None of our results depends on these figures; they say why the
+cost of faking a standing is worth measuring now.
+
+Several of our observed samples are read from public ledgers: the wallet histories behind part of the
+attestations, an agent registry and an agent-payment protocol. The reason is access. The purchases
+that motivate the paper are made by personal agents on card rails and checkout protocols, and for
+those we know of no public transaction-level data; what has been published is aggregate, like the
+index above. Registrations and payments on a public ledger are recorded one by one, with times,
+counterparties and amounts that any reader can read again, so a test can be declared in advance and
+rerun. Nothing in the model or in the mechanisms uses settlement on a ledger, and the commerce tests
+use marketplace data.
+
+We call such context \emph{liquid} when it meets three conditions. It is \emph{portable}: the
+facts keep their meaning when carried into another evaluator's graph. It is \emph{verifiable}:
+checking a fact is cheap and does not grow with the history behind it. It is \emph{priceable}: a
+counterparty can put a price on relying on it. This paper is about the third. A score by itself holds none of the quantities a price is built from. The
+price of trusting a standing is set by the \emph{cost of attack}: what it costs to fake that
+standing, set against what faking it pays. We measure both sides, the least cost $C_{\mathrm{att}}$
+of reaching a goal (\S\ref{sec:q1}) and the expected profit $\Pi$ of the whole attack
+(\S\ref{sec:q4}) for the plans we evaluate; a mechanism deters a plan at given settings where its
+mean $\Pi$ is at most zero. The title names what the design requires: signals that are costly to
+obtain, delegation whose amplification is bounded, and the cost of attack as the quantity to
+measure. The measurements show that the
+signals in today's data are cheap, which is why the first of these is a requirement on the
+evaluator and the first rule below.
+
+Two limits of the evidence should be clear from the start. The real data are accounts of a
+deployed platform and the invite hops between them; they contain no agents and no delegation, so
+agents are the motivation of this paper and the subject of its simulations, and the invite forest
+is a proxy. And the attested facts in the real data are rows that the platform computed and stored
+without a signature (\S\ref{sec:forest}): the data test what such facts are worth, and say nothing
+about how they would be verified.
+
+\paragraph{Liquid reputation.} An \emph{attested fact} is a statement about a principal's history
+issued by an identifiable party, for example a platform's record that the principal paid fees from
+its own wallet. Each fact gives its holder seed mass (the terms are collected in
+\S\ref{sec:glossary}). Under \emph{fanout-normalized delegation} a delegator passes a share $w < 1$ of its
+transported mass to its delegates and splits that share among them, so one fact confers at most
+$w/(1-w)$ units of seed mass on the other agents of any delegation tree, whatever the fanout or
+depth (Lemma~\ref{rule:conserved}). The \emph{liquid reputation} of an agent is its
+\emph{standing}: the fixed point of a personalized PageRank walk on the graph of claims, seeded by
+the transported mass (Definition~\ref{def:liquid}). The facts are carried between contexts, and
+each evaluator recomputes standing from them with its own admissibility and weights. Against the
+baselines we test, this design differs in two ways. It needs no curated trusted set, where
+TrustRank and EigenTrust start from one. And a newcomer is admitted by the facts it holds, where a
+fixed set or a trust filter admits it only through its position in the graph. A third property it
+shares with the sybil-resistant referral rules: what one fact can confer along delegation is
+bounded per fact, by $w/(1-w)$. The benchmark shows what these properties buy and what they leave
+open.
+
+\paragraph{How we test it.} A mechanism of this kind is easy to propose and has to pass
+three tests, which we fix as a benchmark with a protocol, baselines and a headline metric for
+each (\S\ref{sec:benchmark}), and run on the data of one deployed attestation platform and on
+simulations seeded by them.
+\begin{enumerate}[label=B\arabic*., ref=B\arabic*, leftmargin=*]
+  \item\label{q:b1} \emph{Does standing predict future quality?} With scores fitted on data before
+    a cut-off week $T$ and outcomes observed after $T$, do attested facts and the standing computed
+    from them predict quality outcomes beyond activity, engagement and graph baselines?
+  \item\label{q:b2} \emph{Does attacking it pay?} What is the expected profit of an attacker who
+    acquires standing, exploits it and exits, under collusion, wash trading, bought or recycled
+    signals and delayed revocation, and how does it compare with existing trust mechanisms? Each
+    attacker we test buys the least-cost standing it finds over an enumerated purchase family for a
+    given ring shape and goal; ring shapes are
+    swept over a grid, re-entry and serve-then-defect attackers are written by hand, and none adapts
+    online to detection.
+  \item\label{q:b3} \emph{How fast are better newcomers discovered?} When selection by standing
+    decides which outcomes are observed, does incumbent advantage reinforce itself, and what does
+    exploration cost?
+\end{enumerate}
+
+\paragraph{What the measurements say: three design rules.} Two rules raise the cost of an attack
+against what it pays, and the third keeps that defence from closing the system to newcomers. Each
+is given with one number; the limits follow in one list. Values of a fraud are in units of the
+price of the cheapest admitted fact.
+
+\begin{framed}
+\noindent\textbf{Three design rules.}
+\begin{enumerate}[label=R\arabic*., ref=R\arabic*, leftmargin=*, itemsep=2pt, topsep=3pt]
+  \item\label{r:admit} \emph{Admit only facts that are costly to obtain.} For a ranker whose seeds are the
+    providers holding admitted facts (TrustRank with an admission rule), admitting only facts of
+    twice the mass raises the value a fraud must have for a ring to profit from $0.33$ to $3.11$
+    facts.
+  \item\label{r:bind} \emph{Bind identity to a person per context, mark along the funding path,
+    and price the person.} With the mark on the persons who funded it, a ring that re-enters after
+    being caught loses under immediate revocation when a fraud is worth one fact.
+  \item\label{r:explore} \emph{Keep exploring, on a few arms, with arrivals among them.} Thompson
+    sampling on 200 providers that include the arrivals shortlists a better newcomer in 20 of 20
+    seeds; with no exploration, no ranker does in any of 10.
+\end{enumerate}
+\smallskip
+\noindent\textbf{Limits.}
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item The numbers above are from a simulation seeded by the real forest, with attackers written
+    by hand, at detection probability $0.1$ and a revocation delay of two rounds unless stated,
+    for a ring of ten with ten free attack edges. Agents appear only in simulation, and the forest
+    is not public.
+  \item No rule stops the first attack. Under standing it pays once a fraud is worth more than
+    $0.84$ facts ($0.64$ facts with the black-box attacker of the plug-in scorecards, and $0.16$
+    facts for the cheapest of sixteen ring shapes of 1 to 30 identities). An attacker that serves
+    honestly first does better still.
+  \item R1 was tested on that seed rule, not on standing. It reverses on the synthetic graph with
+    the black-box attacker ($0.33$ to $0.14$ facts; in the forest world that attacker gives $0.29$ to
+    $2.46$): entry costs more, but so few honest providers still hold a seed that the ring is
+    selected far more often. The cheapest admitted fact in the data costs under 100 USD, and with a
+    hundred free attack edges entry costs nothing.
+  \item R2: at a delay of ten rounds re-entry pays unless a person costs more than 13 facts (it
+    loses at 15 and 20), and
+    when a fraud is worth ten facts it pays under every variant. The mark also bars persons who
+    funded a caught identity without being caught, it needs a trusted issuer of personhood
+    credentials, and facts that are portable across contexts sit uneasily with pseudonyms that
+    must not be linked across them.
+  \item R3: the policy must know who has just arrived, a label a returning identity can claim,
+    and the arrivals in these runs are better than every incumbent.
+  \item Tested together in one simulated system, R2 and R3 conflict (\S\ref{sec:joint}).
+\end{itemize}
+\end{framed}
+
+\noindent\textbf{What stays open.} \ref{q:b1} is not answered. The data hold no label of quality, and on
+the behaviour they do date, attested facts and standing add no detectable lift over activity and
+engagement (\S\ref{sec:q2}). Whether attested context predicts who serves counterparties well is
+the question the next data must settle, and \S\ref{sec:q2plan} fixes how we will ask it.
+
+\paragraph{Data and scope.} The real data are the invite forest of a deployed platform that issues
+attestations (REP Web): 35{,}991 pseudonymized accounts and 30{,}808 invite edges, with bucketed
+payment and attestation levels, and attestation weeks for 8{,}791 accounts (\S\ref{sec:benchmark}).
+Each account is brought in by at most one inviter and later acquires facts of its own, so an invite
+hop has the structure of a delegation hop: it is created by the delegator and carries no attested
+fact of its own. We use invite hops as a proxy for delegation hops; no logs of delegation between
+agents were measured. The data contain no label of quality: the platform records no task outcomes
+or ratings, and it has never charged or banned a user, so no refunds, disputes or bans exist. It dates invitations and the week in which the platform recorded each
+attestation, from which two weak behavioural proxies can be built, a repeat payment and a return to
+the platform. Task success and fraud enter only through simulation, and we say so with every such
+result. The second kind of evidence is an agent-based simulation with two seed worlds,
+one seeded by the real forest and its signals, and one synthetic graph of 10{,}000 accounts with
+signals on eleven platforms and known match quality. The attestations in the real data are computed by the platform from public ledgers,
+exchange APIs and platform APIs; \S\ref{sec:forest} gives the provenance of each family.
+Table~\ref{tab:evidence} gives each answer with its evidence and its place in the paper.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{}p{0.11\textwidth} p{0.71\textwidth} p{0.12\textwidth}@{}}
+\caption{Answers at a glance: each benchmark question, the kind of evidence, the headline answer
+and where it is in the paper. Negative results are marked ($-$).}
+\label{tab:evidence}\label{tab:glance}\label{tab:evidence2}\\
+\toprule
+evidence & headline answer & where \\
+\midrule
+\endfirsthead
+\toprule
+evidence & headline answer & where \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{B1 does standing predict future quality?}} \\
+real data & ($-$) no label of quality exists: no task outcomes or ratings are recorded, and the platform has never charged or banned a user; attestation weeks record when the platform computed a fact & \S\ref{sec:q2outcomes} \\
+real data & ($-$) on inviting, a fee level-up and a new connection after week $T$, neither the attested profile nor standing adds a detectable lift over activity and engagement (minimum detectable lift 0.02 to 0.08 AUC), under random splits and forward chaining & \S\ref{sec:q2own}, \S\ref{sec:q2quality} \\
+planned & analysis plan fixed on four later cut-offs before their outcome data exist; not externally registered & \S\ref{sec:q2plan} \\
+simulation & standing adds $0.023$ AUC over activity, degree and PageRank for interaction success ($0.028$ with the weaker quality--payment link, $0.006$ with quality drawn independently of payment); measured on a log biased by selection, and comparable for a fixed trusted set and for ranking by stake & \S\ref{sec:q2sim} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{B2 does attacking it pay? (least-cost acquisition; defection on entry or after honest service)}} \\
+real data & one batch pattern of 31.5\% of invites, flagged by a composition test (no ground truth) & \S\ref{sec:q1real} \\
+real, simulation & ($-$) standing in the top 1\% costs $1.45c$ with 10 free attack edges, $c$ the price of the cheapest seed-bearing fact; the data bound $c$ below 100 USD, so less than 145 USD & \S\ref{sec:q1sim} \\
+simulation & admitting as seeds only facts of mass two or more (TrustRank with an admission rule) raises the break-even ratio at $p = 0.1$, $\tau = 2$ from $0.33$ to $3.11$ facts (hand-written attacker; black-box $0.29$ to $2.46$); on the synthetic graph it falls from $0.33$ to $0.14$ (black-box) & \S\ref{sec:q4profit}, Table~\ref{tab:scorecardpublic} \\
+simulation & fanout-normalized delegation holds the gain from 1{,}110 spawned sub-agents to $1.74\times$, as the sybil-resistant referral rules do & \S\ref{sec:q1sim} \\
+simulation & ($-$) under fanout-normalized delegation acquire, exploit, exit has positive mean profit in 0, 32 and 42 of the 42 settings of detection probability $p$ and revocation delay $\tau$ at extraction $x = 1$, $10$ and $100$ price units per fraud ($0.1$, $1$ and $10$ facts); at $x = 10$ with three quarters of the spend recovered, in all 42 & \S\ref{sec:q4profit} \\
+simulation & ($-$) an attacker that serves honestly for 50 rounds before defecting reaches rank 1, takes 103 fraudulent selections per round against 13.9, and is not deterred by a stake that deters defection on entry; fixed trusted sets and the SybilRank filter keep it out, as they keep out an honest newcomer & \S\ref{sec:q4profit} \\
+simulation & ($-$) if only the detected identity is revoked, re-entry is profitable at every delay tested; binding one identity to a person bounds the total and closes re-entry only when the mark also reaches the persons whose facts funded the caught identity, and then only for fast revocation & \S\ref{sec:q4profit} \\
+simulation & no mechanism of nine deters everywhere at no cost to honest participants: a stake sized to the extraction deters at every delay (466 price units at $\tau = 10$, $x = 10$), a SybilRank filter keeps a ring of ten unlisted at ten attack edges (a clique of three gets through in 13 of 20 seeds) and delists 31\% of honest providers, and a fixed trusted set keeps it off the shortlist; in the synthetic world two rows change sign with the hand-written attackers (ranking by stake loses, the review score pays; the black-box attacker profits under ranking by stake) & \S\ref{sec:q4profit} \\
+theory & break-even in closed form, whole-round form $x\beta(1/p_{\mathrm{r}} + \tau) = C$; agrees in sign with simulation in 17 of 22 cells near break-even (equal purchase per identity, no reuse after revocation) & \S\ref{sec:q4closed}, \S\ref{sec:q4sim} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{B3 how fast are better newcomers discovered?}} \\
+simulation & ($-$) with no exploration, standing and every other ranker setting shortlist a strictly better newcomer in 0 of 10 seeds in the forest world (on the synthetic graph the review score does in 9 of 10); under standing 35 of 10{,}461 eligible providers are ever selected & \S\ref{sec:q3sim}, \S\ref{sec:q3loop} \\
+simulation & at equal quality a randomized head start of 400 interactions raises the chance of a top-20 place at round 200 by $0.57$ and, under standing, earns $1{,}284$ further selections against none & \S\ref{sec:q3loop} \\
+simulation & a reserved share of 20\% shortlists the best newcomer in 19 of 20 seeds at no loss of matching quality while newcomers stay in the exploration pool, 10\% in 9 of 20; ($-$) with a fresh window of five interactions no share up to 20\% does so in any of 20 seeds; Thompson sampling over all providers does in 14 of 20 under either window, at $-0.11$ matching quality; on a subsample of 200 that includes the arrivals, in 20 of 20 at $+0.13$ (forest world) & \S\ref{sec:q3loop} \\
+simulation & logged data misstate the validity of standing by $-0.42$ (forest world) and $+0.20$ (synthetic) in rank correlation & \S\ref{sec:q3loop} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Graph bandits (\S\ref{sec:bandits})}} \\
+real data & payment is smoother on the invite graph than a degree-matched null ($z = -28.6$, 44\% of its energy in the 50 smoothest eigenvectors); for future inviting (78 to 171 positives) the test has little power, and a planted-rate control shows the data neither confirm nor exclude comparable smoothness & \S\ref{sec:smoothness} \\
+real data; hypothetical edges & effective dimension $d \ge 543$ against $\sqrt{T} = 100$; claim edges among siblings leave $d = 575$, ten hypothetical cross edges per node would give $d = 89$ & \S\ref{sec:effdim} \\
+\end{longtable}
+}
+
+\paragraph{Contributions.} (i) A benchmark (\S\ref{sec:benchmark}): three questions, each with a
+fixed protocol, baselines and a headline metric; the REP Web invite forest with the provenance of
+each attestation family and an inventory of the quality outcomes it does and does not carry; a
+synthetic multi-platform graph with planted ground truth; and a simulation harness for transport
+rules, interactions, attackers, detection, revocation and exploration. The real data may be shared
+with researchers under a data use agreement, if a legal review made for each recipient finds a basis for sharing (\S\ref{sec:forest}); the harness and the synthetic graph are described below. (ii) Results on the three questions
+(\S\ref{sec:q2} to \S\ref{sec:q3}, Table~\ref{tab:evidence}), from real data where the data allow
+it and from simulation otherwise, with the negative results stated as such. (iii) An open direction (\S\ref{sec:bandits}): exposure
+for newcomers when smoothness on the graph can be established only for dense signals, the effective dimension
+of an invite forest is far above $\sqrt{T}$, and outcomes are released only as
+$k$-anonymous cohort averages, which trade regret against the privacy of individual outcomes. (iv) The mechanism under
+test (\S\ref{sec:model}): one ranking operator whose fixed point is a personalized PageRank vector,
+liquid reputation, which adds per-fanout splitting and a per-fact bound to damped delegation
+(\S\ref{sec:related}), and a counterexample showing that signed claim weights do not define a
+Markov transition.
+
+\paragraph{Behind the rules.} The three paragraphs below give the evidence behind each rule in brief.
+
+\noindent\emph{Behind R1.} The direct test is the admission rule of TrustRank with open seeds: with
+seeds restricted to facts of mass two or more the break-even ratio at a delay of two rounds rises
+from $0.33$ to $3.11$ in the forest world with the hand-written attacker (Table~\ref{tab:rstar}), and
+from $0.29$ to $2.46$ with the black-box attacker (Table~\ref{tab:scorecardforestbb}). On the
+synthetic graph it falls, from $0.33$ to $0.14$ (Table~\ref{tab:scorecardpublic}): entry costs more,
+but few honest providers still hold a seed, so the ranking concentrates on those who do and the
+ring is selected far more often. On standing itself the same rule raises the break-even from $0.64$ to $0.91$ in the forest world and lowers it from $0.22$ to $0.06$ on the synthetic graph (\S\ref{sec:r1standing}). A costly admission rule helps only while enough
+honest providers pass it. We have not modelled the further condition that a cost should fall
+more lightly on an honest holder than on one who acquires the fact only to be ranked; in the
+harness both pay the same, and such a cost pulls against R3. The cost of $1.45$ facts for a place
+in the top 1\% is the cost of a rank near 100, which earns no selections; the shortlist of 20
+costs more (\S\ref{sec:q1}). Standing rests on its seed, and the seed is as strong as the cheapest
+fact an evaluator admits. The data price such a fact below 100 USD, so with ten free attack edges
+the top 1\% costs under 145 USD (\S\ref{sec:q1}). Fanout-normalized delegation holds the gain from $1{,}110$ spawned sub-agents to $1.74$ times, which is
+what the sybil-resistant referral rules achieve; it sets a price of entry, and the admission
+rule sets how high that price is.
+
+\noindent\emph{Behind R2.} Once standing is bought, profit is decided by how fast and how far
+revocation reaches (\S\ref{sec:q4}). If only the caught identity is revoked, a ring re-enters at a
+profit at every delay tested. Binding one identity to a person bounds what a ring can take.
+Extending the mark to the persons whose facts funded the caught identity, with no history
+destroyed, makes the repeated attack lose when revocation is immediate and leaves the sign open at a delay
+of two rounds; beyond that it needs a cost per person. None of this touches the first attack while the ring's first persons are free; if every person
+costs $c_{\mathrm{person}}$ the first attack costs that much more per member (\S\ref{sec:q4}). The intent matters as well: the ratio at a delay of two rounds is about $0.1$ in
+small intents and about $1$ in large ones. With free persons, standing deters the first attack only while a fraud is worth less than $1.6$ to $2.0$ facts under immediate
+revocation for a ring of ten (about one fact for a ring of three, and less for a ring that only
+enters the shortlist) and less than a fifth to a third of a fact at a delay of ten rounds. A stake sized to the value at risk deters an attacker who defects on entry. An
+attacker that serves honestly for fifty rounds earns rank 1, then takes seven times the
+selections, and a stake that deters the first attacker does not deter this one.
+
+\noindent\emph{Behind R3.} The ten newcomers are equally good, and each is better than every
+incumbent. Under standing alone 35 of 10{,}461 eligible providers are ever selected, and at equal quality a randomized head start decides who is shortlisted
+(\S\ref{sec:q3}). Logged data misstate the validity of the score, by $-0.42$ in one world and
+$+0.20$ in the other. A reserved share of 20\% of selections finds a newcomer in 19 of 20
+seeds at no loss of matching quality, but only while a newcomer keeps its place in the exploration
+pool. Thompson sampling over all providers finds it in 14 of 20 seeds under either window, at a
+cost of $0.11$ in matching quality in the forest world; that cost comes from the number of arms.
+On a subsample of 200 providers that always includes the arrivals it finds one in 20 of 20 seeds
+and matches better than standing alone, provided the mechanism knows who has just arrived.
+
+\S\ref{sec:related} reviews related work, \S\ref{sec:model} defines the mechanism,
+\S\ref{sec:benchmark} the benchmark, \S\ref{sec:q2} answers \ref{q:b1}, \S\ref{sec:q1} and
+\S\ref{sec:q4} answer \ref{q:b2}, \S\ref{sec:q3} answers \ref{q:b3}, \S\ref{sec:bandits} states
+the open direction, and \S\ref{sec:conclusion} states limitations and concludes. Proofs are in
+Appendix~\ref{app:proofs}, the claim hypergraph and computational statements in
+Appendix~\ref{app:further}, further spectral computations in Appendix~\ref{app:spectral}, and
+supplementary tables, figures and the cell accounting of \S\ref{sec:q4sim} in
+Appendix~\ref{app:figures}.

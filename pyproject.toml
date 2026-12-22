@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rep-graphs"
+version = "0.1.0"
+description = "Loaders and task helpers for rep-synth, a SYNTHETIC verified-context graph (untested on real data)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+notebook = ["nbformat>=5.9", "nbconvert>=7.16", "ipykernel>=6.29"]
+pyg = ["torch", "torch_geometric"]
+
+[project.urls]
+Repository = "https://github.com/hustle1hustle/liquid-reputation-2026-arxiv"
+Issues = "https://github.com/hustle1hustle/liquid-reputation-2026-arxiv/issues"
+
+[tool.setuptools]
+package-dir = { "" = "graphs" }
+packages = ["rep_graphs"]

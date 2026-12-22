@@ -1,0 +1,12 @@
+mechanism,entry,"cost, top 20","cost, top 1%",selections,cells,p^*,unrankable,quality
+"standing, conserved transport (hub ring)",100%,266 (100%),15.0 (100%),15.0 / 6.4,0 / 32 / 42,0.025 / none / none,1.7%,0.707
+"standing, conserved transport (clique ring)",65%,585 (65%),290 (100%),35.5 / 20.4,2 / 36 / 42,0.014 / none / none,1.7%,0.706
+raw PageRank,100%,0 (100%),0 (100%),414.5 / 398.0,42 / 42 / 42,none / none / none,0.0%,0.641
+"TrustRank, fixed trusted set",0%,-,0 (5%),0.1 / 0.0,42 / 42 / 42,none / none / none,2.2%,0.751
+"TrustRank, seeds: mass >= 1",65%,55.4 (65%),17.0 (100%),2.8 / 0.8,6 / 40 / 42,0.25 / none / none,2.2%,0.687
+"TrustRank, seeds: mass >= 2",75%,460 (75%),135 (100%),3.7 / 1.2,0 / 10 / 40,0.0079 / 0.01 / 0.028,2.2%,0.690
+EigenTrust,0%,-,-,0.0 / 0.0,42 / 42 / 42,none / none / none,2.2%,0.750
+"SybilRank filter, then standing",0%,40.0 (100%),13.5 (100%),0 / 0,0 / 0 / 0,never / never / never,31.3%,0.725
+"review score, c_w = 1",100%,0,0,141.2 / 138.2,0 / 7 / 42,none / never / never,0.0%,0.919
+"stake S = 100, rank by standing",100%,266 (100%),15.0 (100%),15.0 / 6.4,0 / 25 / 42,0.016 / 0.035 / none,1.7%,0.707
+"rank by stake, unit 100",100%,0,0,233.1 / 233.8,7 / 35 / 42,0.0063 / none / none,0.0%,0.753

@@ -1,0 +1,79 @@
+% sections-app/d_results.tex: Appendix D, main result tables with protocol notes.
+\section{Main result tables}\label{sec:m-tables}
+
+Every table here is reproduced from the full text in the technical report \citep{supp}, which
+also gives further tables, sweeps and figures. Labels: \emph{real data}; \emph{simulation seeded
+by real data} (the forest world); \emph{synthetic}.
+
+\subsection{B1 on human platform records: the prediction audit}\label{sec:m-tab-b1}
+
+\ifdefined\icmltitlerunning\else\input{sections-main/b1audit}\fi
+
+Table~\ref{tab:outcomes} lists the outcomes that would measure the quality of a reputation mechanism and
+what the export carries; Table~\ref{tab:quality} gives every outcome after week $T$, including the
+two that mostly record when the platform computed a fact and therefore show lifts that are not
+evidence about users.
+
+\input{sections-app/_g_outcomes}
+
+\input{sections-app/_g_quality}
+
+\input{sections/signal_supply}
+\input{sections/public_b1}
+
+\input{sections/lose_standing}
+
+\input{sections/profit_menu}
+
+\input{sections/r1_standing}
+\input{sections/joint}
+\input{sections/probation}
+\input{sections/freshstart}
+\input{sections/runa}
+\ifdefined\icmltitlerunning\else\input{sections/honesty}\fi
+\input{sections/llm_market}
+
+\ifdefined\icmltitlerunning\else\input{sections-main/fig_breakeven}\fi
+
+\subsection{B2: minimum spend, break-even, profit and re-entry}\label{sec:q4profit}
+
+\paragraph{Minimum spend.} \label{sec:q1sim}Table~\ref{tab:q1sim} gives the least spend that puts a
+target in the top 1\% and in the top 20, with and without spawned sub-agents, on the graph at round
+0.
+
+\input{sections-app/_g_q1sim}
+
+\paragraph{Break-even in closed form, and the incumbent's decision.}\label{sec:q4closed}
+
+\input{sections-app/_g_closedform}
+
+\paragraph{Check against simulation.} For interactions that arrive in rounds with revocation at a
+round boundary the whole-round form is $x\beta(1/p_{\mathrm{r}} + \tau) = C$; it agrees in sign with
+simulation in 17 of 22 cells near break-even, for an attacker that buys equal mass per identity and
+does not reuse an identity after revocation (Section~\xref{sec:q4sim} of the technical
+results). The agreement checks an approximation against the simulator and calibrates nothing to
+real fraud.
+
+\paragraph{Profit across mechanisms and re-entry.} Table~\ref{tab:profitref} gives expected profit
+under each mechanism for one evaluated plan, the least-cost purchase to rank 3 (Table~\ref{tab:profitmenu}
+compares four goals on profit), Table~\ref{tab:rstar} the break-even ratio on the axis $r = x/c$ for the
+attacker that defects on entry and for one that builds first, and Table~\ref{tab:reentrymain} the
+repeated attack with re-entry under the revocation rules of R2.
+
+\input{sections-app/_g_profitref}
+
+\input{sections-app/_g_rstar}
+
+\input{sections-app/_g_reentrymain}
+
+\subsection{B3: lock-in, fresh window and the many-armed regime}\label{sec:q3loop}
+
+Table~\ref{tab:lockin} gives lock-in and discovery under standing and the exploration policies,
+Table~\ref{tab:freshwindow} discovery by the length of the fresh window; the subsample policies and the
+repaired spectral learners are in technical report Table~\ref{S-tab:spectralmanyarm}.
+
+\input{sections-app/_g_lockin}
+
+\input{sections-app/_g_freshwindow}
+
+% spectral learners and subsamples table: supplement only (moved 2026-12-04).

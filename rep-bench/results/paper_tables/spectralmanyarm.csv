@@ -1,0 +1,20 @@
+,simulation seeded by real data,,,synthetic,,
+policy,shortlisted,rounds,Delta quality,shortlisted,rounds,Delta quality
+standing alone,"0/10 [0.00, 0.28]",-,0,"0/10 [0.00, 0.28]",-,0
+Thompson sampling,"6/10 [0.31, 0.83]",119.5,-0.117,"10/10 [0.72, 1.00]",57,+0.026
+UCB,"0/10 [0.00, 0.28]",-,-0.090,"10/10 [0.72, 1.00]",149.5,+0.004
+"SpectralUCB, k = 50","0/10 [0.00, 0.28]",-,-0.067,"1/10 [0.02, 0.40]",-,+0.048
+"spectral Thompson, k = 50","0/10 [0.00, 0.28]",-,-0.096,"2/10 [0.06, 0.51]",-,+0.049
+"SpectralUCB, k = 50 + newcomer indicators","10/10 [0.72, 1.00]",8,-0.041,"10/10 [0.72, 1.00]",5,+0.092
+"spectral Thompson, k = 50 + newcomer indicators","10/10 [0.72, 1.00]",8,-0.064,"10/10 [0.72, 1.00]",5,+0.092
+"SpectralUCB, k = 50 + fresh coordinate","0/3 [0.00, 0.56]",-,-0.129,"1/10 [0.02, 0.40]",-,+0.063
+"spectral Thompson, k = 50 + fresh coordinate","0/3 [0.00, 0.56]",-,-0.119,"2/10 [0.06, 0.51]",-,+0.050
+"SpectralUCB, k = 200","0/3 [0.00, 0.56]",-,-0.052,-,-,-
+"spectral Thompson, k = 200","0/3 [0.00, 0.56]",-,-0.013,-,-,-
+"subsample s = 50, uniform, Thompson","1/10 [0.02, 0.40]",-,-0.013,"4/10 [0.17, 0.69]",-,+0.068
+"subsample s = 200, uniform, Thompson","2/10 [0.06, 0.51]",-,+0.113,-,-,-
+"subsample s = 20, arrivals included, Thompson","10/10 [0.72, 1.00]",7,-0.058,"10/10 [0.72, 1.00]",4,+0.061
+"subsample s = 50, arrivals included, Thompson","10/10 [0.72, 1.00]",7,+0.010,"10/10 [0.72, 1.00]",6,+0.107
+"subsample s = 200, arrivals included, Thompson","20/20 [0.84, 1.00]",12,+0.127,"10/10 [0.72, 1.00]",11,+0.114
+"subsample s = 50, uniform, UCB",-,-,-,"4/10 [0.17, 0.69]",-,+0.055
+"subsample s = 50, arrivals included, UCB","10/10 [0.72, 1.00]",9,+0.004,"10/10 [0.72, 1.00]",6.5,+0.095

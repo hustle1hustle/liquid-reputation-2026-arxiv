@@ -1,0 +1,77 @@
+{
+  "name": "rep-synth",
+  "version": "0.1.0",
+  "label": "SYNTHETIC",
+  "source": "artifact/graph/graph_export.json (seeded generator, seed 0x524550000001). All 10,000 profiles are synthetic. Replaying the seeded generator reproduces every profile, including node 0 and its published numeric sample, with no personal profile as input.",
+  "counts": {
+    "nodes": 10000,
+    "edges": 18992,
+    "edges_by_type": {
+      "invite": 9992,
+      "endorse": 9000
+    },
+    "room_memberships": 7684,
+    "rooms": 140
+  },
+  "ladders": {
+    "travel": {
+      "floors": [
+        0,
+        100000,
+        500000,
+        2500000,
+        10000000
+      ],
+      "unit": "cents"
+    },
+    "ai": {
+      "floors": [
+        0,
+        100000,
+        500000,
+        2500000,
+        10000000
+      ],
+      "unit": "cents"
+    },
+    "mob": {
+      "floors": [
+        0,
+        50,
+        500,
+        2000,
+        0
+      ],
+      "unit": "trips"
+    },
+    "gam": {
+      "floors": [
+        0,
+        100,
+        1000,
+        5000,
+        0
+      ],
+      "unit": "hours"
+    }
+  },
+  "scenes": [
+    "electronic",
+    "experimental",
+    "hyperpop",
+    "rap",
+    "classical",
+    "rock",
+    "ambient",
+    "pop"
+  ],
+  "archetypes": [
+    "power-user",
+    "builder",
+    "nomad",
+    "music-head",
+    "luxury",
+    "student",
+    "normie"
+  ]
+}

@@ -1,0 +1,477 @@
+% bandits.tex: Section 9, exposure as a graph bandit: assumptions, obstructions and an open direction.
+
+\section{Exposure as a graph bandit: what the data support, and an open direction}\label{sec:bandits}
+
+Exposure for newcomers (B3) is a bandit on a graph. Spectral bandits \citep{valko2014,kocak2014}
+and their cheap variant with group-average observations \citep{hanawal2015} are the natural tools,
+and their guarantees rest on two conditions: the reward is smooth on the graph, and the effective
+dimension is small against $\sqrt{T}$. A third condition comes from the release rule, under which
+outcomes leave the platform only as cohort aggregates. This section tests the first two on the
+real forest, signal by signal, corrects the observation model for the third, and states what
+remains as an open direction. Proofs are in Appendix~\ref{app:proofs}, further computations in
+Appendix~\ref{app:spectral}.
+
+\subsection{The smoothness assumption, signal by signal}\label{sec:smoothness}
+
+SpectralUCB assumes $\mu^{\top} L \mu$ small. \citet{valko2014} model the mean reward in the full
+Laplacian eigenbasis of a known graph, with a regularization that grows with frequency, and also
+discuss and evaluate reduced bases as a computational approximation. The cutoff of $50$ modes in our
+learners is our choice, and the effective dimension $d$ of \S\ref{sec:effdim} is a property of the
+spectrum, not the number $k$ of retained modes. We test each signal the export carries on the largest tree with sibling leaves
+pooled ($3{,}280$ nodes): the Rayleigh ratio $y^{\top} L y / y^{\top} y$ of the centred signal
+against 500 permutations within degree bins, and the share of the signal's energy in the 50
+eigenvectors of smallest eigenvalue. Outcomes after week $T$ are evaluated on the graph as of $T$,
+so that the edges an outcome creates are not in the Laplacian (Table~\ref{tab:smoothness}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Real data. Smoothness per signal on the sibling-pooled largest tree of the invite forest:
+Rayleigh ratio of the centred signal against 500 permutations within degree bins ($z < 0$: smoother
+than the degree profile implies). $z_{\mathrm{tree}}$: the same test on the unpooled tree.
+Low-frequency share: part of the signal's energy in the 50 Laplacian eigenvectors of smallest
+eigenvalue, with its mean under the same permutations in parentheses.}
+\label{tab:smoothness}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+signal & $n$ & Rayleigh & null mean & $z$ & $z_{\mathrm{tree}}$ & low-freq.\ share (null) \\
+\midrule
+payment (any fee paid) & 2{,}845 & 0.461 & 1.442 & $-28.6$ & $-57.1$ & 0.444 (0.036) \\
+trading volume level & 2{,}961 & 0.620 & 1.453 & $-26.6$ & $-24.9$ & 0.390 (0.045) \\
+on-chain attestation level & 3{,}274 & 0.615 & 1.770 & $-31.7$ & $-1.4$ & 0.529 (0.060) \\
+social attestation level & 3{,}267 & 1.015 & 1.535 & $-19.3$ & $+11.1$ & 0.218 (0.014) \\
+\addlinespace
+invites someone after W38 & 2{,}949 & 6.798 & 7.280 & $-4.0$ & $+1.2$ & 0.045 (0.016) \\
+invites someone after W39 & 3{,}105 & 8.462 & 8.949 & $-3.2$ & $-1.0$ & 0.040 (0.014) \\
+invites someone after W40 & 3{,}126 & 9.631 & 9.826 & $-0.5$ & $-0.5$ & 0.021 (0.013) \\
+number of invitees after W39 & 3{,}105 & 30.28 & 29.57 & $+0.1$ & $0.0$ & 0.013 (0.008) \\
+new attestation after W39 (dated users) & 1{,}324 & 0.937 & 1.020 & $-2.0$ & $-3.3$ & 0.035 (0.009) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The assumption concerns the mean reward of each node; the test sees one realized label per node,
+so it can detect smoothness and cannot rule it out. Payment and trading volume are smoother than
+their degree profile on both graphs, with about 40\% of their energy in the 50 smoothest
+eigenvectors. That share is computed for the centred observed signal (unobserved nodes set to zero
+after centring) on the pooled tree with its combinatorial Laplacian, where $\lambda_{50}$ is simple
+and the share stays between $0.43$ and $0.45$ for cutoffs from 45 to 60; it is not the energy of a mean
+service quality, which the export does not contain, and it is not an estimate of regret. For a mean
+vector $\mu$ and orthonormal $U_k$, the residual $e_k = \mu - U_k U_k^{\top} \mu$ is fixed for a
+fixed graph and target and does not grow with $T$. A learner that acts greedily on the exact
+projected means loses at most $2\|e_k\|_\infty$ per decision; that bound allows regret linear in $T$
+in the worst case, but it is not a lower bound, and a residual can leave the best arm unchanged.
+What truncation costs depends on where the best arm lies: on a 100-node tree with known means,
+learners keeping up to 41 modes never play a best arm placed outside those modes in the last 500 of
+3{,}000 rounds, and the full basis plays it in 99\% of them (Appendix~\ref{sec:fullbasis}). The test is
+also relative to a null, while the regret bound uses the absolute norm $\mu^{\top} L \mu$, which we
+do not report. The attestation levels are
+smooth on the pooled tree only. For future invitations the indicator is smoother than its degree
+profile at two of three cut-offs on the pooled tree ($z = -4.0$, $-3.2$, $-0.5$) and not on the
+unpooled tree, and on the whole forest its Dirichlet ratio is $29.42$ against a degree-binned null
+of $29.32$ ($z = +0.46$). At most 4.5\% of its energy lies in the subspace SpectralUCB with $k =
+50$ uses, and the number of future invitees shows nothing beyond chance. The degree-binned null
+matters here: inviting is tied to degree, and under an unrestricted permutation the indicator
+looks far rougher than chance ($z$ up to $+32$), a statement about hubs and not about the outcome.
+
+\paragraph{A planted-rate control.} The inviting indicator has 78 to 171 positives in the tree,
+and a sparse binary label is rough even when its rate is smooth. To see what the test can detect
+at that sparsity we planted smooth rates with the observed mean on the same graphs, drew Bernoulli
+labels from them 200 times each and ran the same test (Table~\ref{tab:smoothness-control},
+Appendix~\ref{app:spectral}). The test keeps its size ($0.04$ to $0.05$ under a rate that depends
+on degree only) and has little power. Labels drawn from a rate with exactly the spatial pattern of
+payment are detected in 20\%, 11\% and 10\% of draws at the three cut-offs, and rates confined to
+the 5 to 50 lowest Laplacian eigenvectors with a 10 to 1 contrast in at most 42\%, 23\% and 14\%;
+power $0.8$ needs the inviters confined to about 40\%, 30\% and 25\% of the pooled nodes. The
+low-frequency share of such labels is $0.02$ to $0.07$ even when the rate lies entirely in the
+low-frequency subspace, so the observed $0.02$ to $0.045$ does not separate a rough rate from a
+smooth one. We therefore do not claim that future inviting lacks the smoothness of payment. The
+observed $z$ of $-4.0$ and $-3.2$ is at least what a payment-patterned rate would produce, the
+value at the third cut-off ($-0.5$, 78 inviters) is uninformative, and the data exclude only a
+strong confinement of inviters to a quarter of the tree or less.
+
+The spectral claim of this paper is therefore limited in a different way than a simple reading of
+Table~\ref{tab:smoothness} suggests: payment-like signals are measurably smooth, and for sparse
+outcomes such as inviting this graph and this sample size cannot say. Whether the outcome that matters, the success of an interaction, is smooth on a claim graph
+cannot be tested without an outcome per interaction, which the export does not carry.
+
+\subsection{The effective dimension of an invite forest}\label{sec:effdim}
+
+For the eigenvalues $\lambda_1 \le \dots \le \lambda_n$ of $L + \gamma I$, with combinatorial
+Laplacian $L$, regularizer $\gamma > 0$ and $B_T = T/\log(1 + T/\gamma)$, the effective dimension
+is $d = \max\{i : (i-1)\lambda_i \le B_T\}$, and SpectralUCB has regret
+$\widetilde{O}(d\sqrt{T})$, informative only where $d < \sqrt{T}$ up to constants and logarithms.
+On the real forest $d$ is far above $\sqrt{T}$, for two structural reasons. The observation below
+combines one zero eigenvalue per component with the bound of \citet{faria1985} on the multiplicity
+of eigenvalue $1$; its weight is in the exact check on the real forest that follows it.
+
+\begin{observation}[Components and pendant vertices]\label{lem:obstruction}
+Let an unweighted graph with combinatorial Laplacian $L$ have $n_{\mathrm{c}}$ connected components,
+$n_{\mathrm{p}}$ pendant vertices and $n_{\mathrm{a}}$ vertices adjacent to a pendant vertex. Then
+at least $n_{\mathrm{c}}$ eigenvalues of $L + \gamma I$ equal $\gamma$ and at least $n_{\mathrm{p}} -
+n_{\mathrm{a}}$ equal $1 + \gamma$, and
+\[
+  d \;\geq\; \min\Bigl(n_{\mathrm{c}} + n_{\mathrm{p}} - n_{\mathrm{a}},\ 1 + \Bigl\lfloor \frac{B_T}{1 + \gamma} \Bigr\rfloor\Bigr).
+\]
+\end{observation}
+
+Both ingredients are checkable on the forest. Its $5{,}183$ components give $5{,}183$ zero
+eigenvalues of $L$. On the largest tree $n_{\mathrm{p}} - n_{\mathrm{a}} = 17{,}120$, and the exact
+multiplicity of eigenvalue $1$, by a Sylvester-inertia count, is $17{,}129$, so the
+pendant count accounts for all but $9$ of them. At $T = 10^4$ and $\gamma = 1$, $B_T = 1{,}085.7$,
+and the observation gives $d \ge 543$ on the largest tree against $\sqrt{T} = 100$. Pooling sibling
+leaves removes the $17{,}120$ pendant copies, and $d$ still exceeds $\sqrt{T}$ by a factor of at
+least $3$ at every horizon computed (Table~\ref{tab:effdim}). The $\widetilde{O}(d\sqrt{T})$
+bound of SpectralUCB is vacuous on the forest and weak on the pooled tree. The threshold
+$\sqrt{T}$ belongs to that bound only. The elimination variant of \citet{valko2014} scales as
+$\sqrt{dT}$, which is also the order of the lower bound of \citet{hanawal2015}, and there the
+comparison is of $d$ with $T$ and with the number of arms: on the pooled tree $d = 786$ against
+$N = 3{,}280$ arms, so a spectral learner can still gain over independent arms, and on a graded
+instance on that tree it does: SpectralUCB on 50 eigenvectors of the combinatorial Laplacian, with
+its regularization and width tuned on held-out seeds, has pseudo-regret $827$ against $4{,}562$ for
+UCB1 (Table~\xref{tab:replay2}). What the
+figures rule out is a guarantee from the $d\sqrt{T}$ bound, not a gain. The two figures used below differ in
+kind: $543$ is the lower bound of the observation on the unpooled largest tree, and $786$ is the
+exact $d$ of the pooled tree at the same $T$ and $\gamma$, after pooling has removed the pendant
+copies (Table~\ref{tab:effstruct}). These figures are for the combinatorial Laplacian with unit
+edge weights, and $d$ depends on that scale: rescaling the weights lowers $d$ while it raises
+$\mu^{\top}L\mu$. The learners of \S\ref{sec:q3} use the normalized Laplacian, whose eigenvalues
+are at most $2$, so there $d \ge \min(N, 1 + \lfloor B_T/(2+\gamma) \rfloor) = 362$ at $T = 10^4$
+and $\gamma = 1$ on every graph, above $\sqrt{T}$ whatever the structure.
+
+
+
+\paragraph{What structure would make $d$ small.} $d < \sqrt{T}$ holds exactly when the
+$\sqrt{T}$-th smallest Laplacian eigenvalue exceeds $B_T/(\sqrt{T}-1) - \gamma$, which is $9.97$ at
+$T = 10^4$ and $\gamma = 1$: the graph may have fewer than 100 eigenvalues below about 10. Every
+node of low degree behind a thin cut contributes one. On the pooled tree $3{,}243$ of $3{,}280$
+eigenvalues lie below that threshold. We added hypothetical edges to the real tree to see what
+would change this (Table~\ref{tab:effstruct}). Claim
+edges among the delegates of one principal, the structure \S\ref{sec:model} suggests, do not help:
+with every sibling pair joined $d = 575$, and $685$ under the pair weight $1/\text{size}$ of the
+claim Laplacian. Expansion does: about ten cross edges per node spread over the tree bring $d$ to
+$89$, as do a similarity graph on attested attributes with 20 neighbours ($d = 92$) and a block
+model with dense blocks, provided there are fewer than $\sqrt{T}$ blocks. The requirement grows
+with the horizon, since the threshold scales as $\sqrt{T}/\log T$: the tree with ten random edges
+per node has $d = 547$ at $T = 10^5$ against $\sqrt{T} = 316$. A small $d$ thus needs every agent
+tied to ten or more others across lineages; whether real claim edges look like that is a
+measurement the export does not allow.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Effective dimension at $T = 10^4$ ($\sqrt{T} = 100$), $\gamma = 1$. First row: real data,
+the sibling-pooled largest tree. Other rows: hypothetical graphs on the same $3{,}280$ nodes; means
+over 5 seeds.}
+\label{tab:effstruct}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+graph & mean degree & $d$ & eigenvalues $< 9.97$ \\
+\midrule
+pooled largest tree (real) & 2.0 & 786 & 3{,}243 \\
+tree $+$ all sibling pairs, unit weight & 15.0 & 575 & 2{,}450 \\
+tree $+$ all sibling pairs, weight $1/\text{size}$ & 15.0 & 685 & 3{,}242 \\
+tree $+$ random pairs, 4 per node & 10.0 & 216 & 1{,}813 \\
+tree $+$ random pairs, 10 per node & 21.9 & 89 & 24 \\
+block model, 20 blocks, dense & 22.5 & 87 & 31 \\
+block model, 100 blocks, dense & 28.4 & 100 & 100 \\
+nearest neighbours on attested attributes, 20 & 27.1 & 92 & 84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A simulated bandit on the real graph.} On graded and rare-target reward instances built
+on the pooled tree, SpectralUCB with $50$ eigenvectors reaches pseudo-regret $827$ and $456$ at
+$T = 10^4$, against $2{,}397$ and $4{,}000$ for LinUCB on structural features and $4{,}562$ and
+$3{,}981$ for UCB1 (Table~\ref{tab:replay2}, Appendix~\ref{sec:q3replay}). The rewards of both
+instances are smooth on the graph by construction, so this shows what a graph learner gains when
+the assumption holds; \S\ref{sec:smoothness} can neither confirm nor exclude it for future inviting.
+
+\subsection{How a cohort average is observed after one agent is selected}\label{sec:cohortobs}
+
+Suppose individual outcomes may not be released, only statistics of cohorts of at least $k$ agents
+\citep{sweeney2002}. It is natural to model the feedback after exposing agent
+$a_t$ as $Y_t = \bar h_{\varphi(a_t)}^{\top}\mu + \xi_t$, the mean of the cohort containing $a_t$.
+That quantity is not what selecting one agent produces. When one agent is exposed, one outcome
+occurs. Two models have to be kept apart.
+
+\emph{Background model.} Every member of the cohort produces a fresh outcome in the round, from
+activity the learner does not route, and the release is their average. This is close to the
+group-average observation of \citet{hanawal2015}, with two differences: the groups are fixed by a
+privacy rule where they are chosen there to save cost, and the reward here is the individual
+outcome, which is never observed, which makes the problem one of partial monitoring. The released
+value does not depend on the exposed agent's outcome. We take its noise to be Gaussian with a law that
+does not depend on $\mu$, which the dichotomy below needs. With Bernoulli outcomes that fails: the
+law of a released sum then depends on the members' means beyond their average, and repeated
+releases reveal the multiset of member means, a further leak in this model.
+
+\emph{Exposure model.} The platform holds, per cohort $j$, the running sum $U_j$ and count $n_j$
+of the outcomes of its members' exposures, and publishes the mean $\bar y_j = U_j/n_j$ and the
+count. In this section $m$ is the number of exposures between two publications and $D$ the delay
+before a publication is visible; $m$ is unrelated to the number of claims of \S\ref{sec:model}. After the
+exposure of $a_t$ with outcome $x_t$ the statistics of every cohort containing $a_t$ change by
+$(x_t, 1)$. The released mean is an exposure-weighted mean $\sum_i (n_i/n_j)\mu_i$, set by the
+learner's policy, and not the cohort average.
+
+In the exposure model three leaks follow.
+\begin{itemize}
+  \item \emph{Differencing in time.} $n_j(t)\,\bar y_j(t) - n_j(t-1)\,\bar y_j(t-1) = x_t$. Whoever
+    sees a cohort's mean and count before and after one exposure has that outcome exactly. The
+    learner knows $a_t$, so it holds individual bandit feedback for every family that covers every
+    agent, whatever $k$ is and even when the cohorts are disjoint. The floor $k$ bounds the number
+    of agents in a cohort, not the number of outcomes between two releases. Refreshing only every
+    $m$ exposures can protect an outcome only if the batch covers several distinct agents of the
+    cohort in proportions the observer does not know; a release rule that enforces $k$ distinct
+    agents per refresh is the natural candidate; \S\ref{sec:cohortproblem} simulates it.
+  \item \emph{Differencing across cohorts.} With incidence matrix $H$, cumulative sums and counts
+    are $Hs$ and $Hc$ for the per-agent sums $s$ and counts $c$. If $e_i$ lies in the row space of
+    $H$, agent $i$'s running mean is released exactly (the condition is sufficient and not necessary: at
+    $m = 1$ an agent whose column of $H$ is unique is identified from the count increments alone); cohorts $R \cup \{a\}$ and $R \cup \{b\}$
+    release the difference of $a$ and $b$ \citep{dinur2003}. For random families of size-$k$
+    cohorts over $N$ agents the share of identifiable agents switches from none to nearly all as
+    the number of cohorts $J$ passes $N$: at most 11\% up to $J = 0.9N$, and above 99\% from $J =
+    1.25N$, for $N \in \{30, 100, 300\}$ and $k \in \{3, 5, 10\}$. The criterion is binary over a
+    quantity that degrades gradually: at $J = 0.9N$ a least-norm estimate from $10^4$ noisy
+    releases already has error $0.158$ against $0.259$ for a partition ($N = 100$, $k = 5$; the
+    prior alone gives $0.289$).
+  \item \emph{Exposure concentration.} Since the released mean is exposure-weighted, a learner
+    that concentrates exposure makes a cohort's mean converge to that of its most exposed member.
+\end{itemize}
+On the real pseudonymized node table, release families built from platform class, fee bucket, join
+period and attestation levels identify no user by differencing across families; this holds by
+construction for cohorts built from fully observed cells, since the table is suppressed on the full attribute tuple; a family that includes a ``missing'' level, or marginals over different subsets of attributes, could still be differenced, and it says nothing
+about differencing in time.
+
+\subsection{Open direction: regret, privacy and delayed feedback}\label{sec:cohortproblem}
+
+The question in one line: \emph{when a platform publishes outcomes only as cohort sums, each
+covering at least $k_d$ distinct agents, what is the least regret a learner can have while a
+third party who sees only the publications cannot estimate any individual agent's mean to better
+than a given error?} Problem~\ref{prob:cohort} states it in full; the variants (a background model
+in which the whole cohort reports, the graph term, delay) follow it.
+
+\begin{problem}[OP2: exposure on a graph under $k$-anonymous cohort feedback]\label{prob:cohort}
+Fix an intent. Arms are $N$ agents with unknown quality $\mu \in [0,1]^N$ satisfying
+$\mu^{\top}(L_\nu + \gamma I)\mu \le C_\mu^2$, where $L_\nu$ is the Laplacian of the claim graph
+(Appendix~\ref{sec:problems}). A family of cohorts $S_1, \dots, S_J$ with $\lvert S_j \rvert \ge
+k$ and incidence matrix $H$ is declared in advance. At round $t$ the learner exposes $a_t$ and an
+outcome $x_t$ of mean $\mu_{a_t}$ occurs, which the learner does not see. \emph{(a) Exposure
+model.} The platform publishes the sum and count of the outcomes of a cohort's exposures only
+when the publication covers at least $k_d \le k$ distinct agents of the cohort and at least $m$
+exposures,
+and the publication is visible $D$ rounds later; the released mean is weighted by exposures.
+\emph{(b) Background model.} The learner observes $Y_t = \bar h_{\varphi(a_t)}^{\top}\mu + \xi_t$,
+the unweighted average $\bar h_j = \mathbf{1}_{S_j}/\lvert S_j\rvert$ of fresh outcomes of all
+members of a declared cohort $\varphi(a_t) \ni a_t$, with Gaussian noise whose law does not
+depend on $\mu$. In the dynamic
+version agents arrive, a newcomer being an arm not yet played. Characterize the minimax regret
+$R_T(\eta)$ as a function of $T$, $d$, $k$, $k_d$, $m$, $D$ and the geometry of the cohort family
+(in the background model, the constant $\kappa$ of Proposition~\ref{prop:twothirds}), for a stated prior, with a separate newcomer term in
+the dynamic version, over the class $\Pi_\eta$ of policies that satisfy a privacy constraint: for a stated prior on the
+admissible $\mu$, every estimator of $\max_i \mu_i$ that a third party who knows the policy computes
+from the publications alone has root mean squared error at least $\eta$ (the infimum over
+estimators, so the error of any one estimator bounds the constraint from above only). So $R_T(\eta) = \inf_{\pi \in
+\Pi_\eta} \sup_{\mu} \mathbb{E}[\mathrm{Reg}_T]$: the regret is worst case, and the constraint is an
+average over the prior, which is a weaker protection than the regret is a guarantee. In
+(b) the third party sees the same stream $Y_t$ with the cohort labels and not the exposures.
+\end{problem}
+
+Two things could be protected and should be kept apart. One is the single outcome of one
+interaction, which a cohort mean should not reveal (\S\ref{sec:cohortobs} shows when it does). The
+release rule counts distinct providers and exposures, not distinct requesters, so nothing in the
+problem as posed protects a requester whose interactions fill a publication; a floor on distinct
+requesters would be needed for that and is not in the statement.
+The floor $\eta$ concerns the provider's mean quality, which a reputation system exists to
+estimate; the question is how much of it a party outside the evaluation learns from the
+publications. The floor is an average-case statement under a prior and gives no worst-case
+guarantee, and the differential-privacy variant below protects single outcomes and not means.
+
+The problem is posed in the effective dimension $d$ although \S\ref{sec:effdim} finds $d$ small on
+no graph we have; question (iv) below is the measurement that would say whether the graph term
+matters at all. Without the release rule the answer is the known one, since \S\ref{sec:cohortobs}
+shows that the learner then has individual feedback at any $k$. With it, the learner receives
+feedback in batches, as in batched bandits \citep{perchet2016,gao2019}, with the batch tied to
+cohort composition. We use $k$-anonymity because it is the rule the suppression of the platform's export follows (\S\ref{sec:forest}); the platform publishes no cohort averages today. It gives no guarantee
+under repeated release, and the natural analogue replaces the error floor $\eta$ by event-level
+differential privacy of the publication stream under continual observation
+\citep{dwork2010,chan2011}, with regret then a function of the privacy budget
+\citep{shariff2018}; we pose that variant and have not studied it. Delay is
+part of the statement because releases are periodic in practice, and in our simulator it has no
+measurable effect, which is consistent with an additive delay term \citep{joulani2013}.
+
+\paragraph{What is known, background model.} With individual feedback SpectralUCB attains
+$\widetilde{O}(d\sqrt{T})$ \citep{valko2014}, spectral Thompson sampling a bound of the same form
+\citep{kocak2014,kocak2020}, and \citet{hanawal2015} prove a lower bound of order $\sqrt{dT}$. With
+cohort feedback over the box $[0,1]^N$, with the smoothness constraint dropped, elementary linear
+algebra gives a dichotomy; it is a statement about the box and not about spectral bandits. Let
+$H_\varphi$ consist of the rows of $H$ for the cohorts that $\varphi$ uses, and call the family
+\emph{differencing-safe in the background model} if no $e_i$ lies in the row space of $H_\varphi$;
+the name refers to that model only, and \S\ref{sec:cohortobs} shows that it gives no safety in
+the exposure model.
+\begin{itemize}
+  \item If some difference $e_a - e_b$ lies outside the row space, every algorithm has regret
+    $\Omega(T)$ on some instance.
+  \item If every difference lies inside, the row space is all of $\mathbb{R}^N$ and the family is
+    not differencing-safe: the population means of the released cohorts determine every
+    individual mean. This is identifiability, not a guarantee that a policy with finitely many
+    observations reconstructs them.
+\end{itemize}
+In the background model on the box sublinear regret therefore costs differencing safety
+(Appendix~\ref{sec:problems}, proofs in Appendix~\ref{app:cohortproofs}); the first statement
+needs the law of the noise to be free of $\mu$, and with a smoothness constraint it applies only
+if the two perturbed instances of its proof are admissible. The proofs use only the box and the row space; neither statement involves the graph. When every
+difference lies inside, an explicit rate follows from exploring the cohorts and committing.
+
+\begin{proposition}[Baseline upper bound for explore-then-commit, background model]\label{prop:twothirds}
+Let there be $N$ arms with means $\mu \in [0,1]^N$ and no further constraint, and let the learner,
+on playing $a$, observe $\bar h_{\varphi(a)}^{\top}\mu + \xi$ with independent $\varsigma$-sub-Gaussian
+noise. Let $J_\varphi$ be the number of distinct cohorts $\varphi(a)$, and suppose that every
+difference $e_a - e_b$ lies in the row space of $H_\varphi$, written $e_a - e_b = y_{ab}^{\top}
+\bar H_\varphi$ with least Euclidean norm $\kappa_{ab} = \lVert y_{ab} \rVert_2 \le \kappa$. Then
+explore-then-commit has, for $T \ge J_\varphi$,
+\[
+  R_T \;\le\; 3\,\bigl(4\, J_\varphi\, \varsigma^2 \kappa^2 \log(NT)\bigr)^{1/3}\, T^{2/3} + J_\varphi + 1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Play, for each of the $J_\varphi$ cohorts, an arm that maps to it $n$ times, and let $\bar Y_j$
+be the mean of the $n$ observations of cohort $j$, so that $\bar Y - \bar H_\varphi \mu$ has
+independent $\varsigma/\sqrt{n}$-sub-Gaussian coordinates. For a pair of arms,
+$\widehat{\Delta}_{ab} = y_{ab}^{\top}\bar Y$ estimates $\mu_a - \mu_b$ with
+$\varsigma\kappa_{ab}/\sqrt{n}$-sub-Gaussian error. Fix a reference arm $b_0$ and commit to
+$\hat a = \arg\max_a \widehat{\Delta}_{a b_0}$. By a union bound over the $N$ arms, with probability
+at least $1 - 1/T$ every $\lvert \widehat{\Delta}_{a b_0} - (\mu_a - \mu_{b_0}) \rvert \le \epsilon =
+\varsigma\kappa\sqrt{2\log(2NT)/n}$, and then $\mu_{\hat a} \ge \max_a \mu_a - 2\epsilon$. Rewards
+lie in $[0,1]$, so $R_T \le J_\varphi n + 2\epsilon T + 1$. Taking $n = \lceil (\varsigma\kappa T
+\sqrt{2\log(2NT)}/J_\varphi)^{2/3} \rceil$ and $\log(2NT) \le 2\log(NT)$ gives the bound. If
+$J_\varphi n > T$ the exploration does not finish, but the first term of the bound is at least
+$J_\varphi(n - 1)$ when $NT \ge 2$, so the bound is at least $J_\varphi n + 1 > T \ge R_T$.
+\end{proof}
+
+This is a baseline: explore-then-commit is the simplest learner, and a matching lower bound on
+the box would need instances of the partial-monitoring lower bound that satisfy $0 \le \mu \le 1$.
+The hypothesis forces the row space of $H_\varphi$ to be all of $\mathbb{R}^N$ (Remark~1 of
+Appendix~\ref{sec:problems}, proof in Appendix~\ref{app:cohortproofs}), hence $J_\varphi = N$: every arm has a cohort of its own. The family
+then enters the bound only through $\kappa$. For cohorts of size $k$ it satisfies $\kappa_{ab}
+\ge 2k/\sqrt{c_a + c_b}$, with $c_a$ the number of cohorts that contain $a$; with $N$ cohorts of
+size $k$ the $c_a$ average $k$, so $\kappa \ge \sqrt{2k}$ for some pair and the bound grows at
+least as $k^{1/3}$ at fixed noise $\varsigma$. If the release averages $k$ fresh outcomes,
+$\varsigma^2$ falls as $1/k$ and this lower limit on the bound is flat in $k$. Three limits belong with it. It is an upper bound for one simple learner. Whether
+$T^{2/3}$ is the minimax rate on the box is open: the protocol is a finite linear
+partial-monitoring game that is globally and not locally observable (Appendix~\ref{app:proofs};
+the argument there needs only that cohorts have at least two members), and for such games
+the classification of \citet{kirschner2020} gives a $\widetilde{O}(T^{2/3})$ upper bound on the box
+after rescaling. The matching lower bound is known over the unit ball. On the box it is expected
+from the standard local construction around a point with two maximal means, since the box has
+nonempty interior, but we have not written that proof: the lower bound on the box is conjecture
+(iii) below, and nothing else about the rate is claimed. The bound is vacuous unless
+$J_\varphi \kappa^2 \log(NT)$ is small against $T$. And it uses no smoothness, so it says nothing
+about the effective dimension. A simulator with $N = 30$ arms (Table~\ref{tab:op3}) illustrates
+the dichotomy and is no evidence for a rate, since explore-then-commit has slope $2/3$ by design:
+on releases from $2N$ random cohorts it follows the same schedule as with individual feedback
+(slopes $0.64$ to $0.67$ against $0.63$), and on disjoint blocks it cannot (slope
+$0.97$).
+
+\paragraph{What changes in the exposure model.} The dichotomy does not carry over. On a partition,
+where no $e_i$ is in the row space, a learner that knows its own exposures has individual feedback
+at $m = 1$ and individual batch sums when it holds one agent per refresh, and it attains the regret
+of the individual-feedback learner: in a synthetic simulator ($N \in \{30, 100, 300\}$, $k \in \{3,
+5, 10\}$, $m \in \{1, 5, 20\}$, $D \in \{0, 10, 100\}$, $T$ up to $10^5$, 20 seeds) its regret on
+the partition equals its regret on a full-rank overlapping family in every configuration, with
+log--log slopes $0.22$ to $0.56$. A differencing-safe family with sublinear individual-level regret, which the dichotomy excludes
+in the background model, exists in this one. What
+survives in both models is narrower: privacy against an observer who knows the exposures is not
+available at $m = 1$, and privacy against a third party who sees only the releases is a property
+of the cohort family and of how concentrated the exposure is, not of $k$. The term
+differencing-safe is itself too generous in the exposure model, where count increments can
+identify an agent that the row-space test does not.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Synthetic simulator, exposure model: $N = 100$ agents, cohorts of size $k = 5$, $T =
+10^5$, delay $D = 0$, 20 seeds. Cohort sums and counts are refreshed every $m$ exposures. Regret:
+mean over seeds on a full-rank overlapping family and on a partition. RMSE: error on individual
+means of a third party who sees only the releases, over all agents; the prior alone gives $0.289$.
+Delays of 10 and 100 rounds change no entry beyond seed noise.}
+\label{tab:leak}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{regret} & \multicolumn{2}{c}{third-party RMSE} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+learner & $m$ & overlap & partition & overlap & partition \\
+\midrule
+explore-then-commit & 1 & 5{,}168 & 5{,}168 & 0.039 & 0.273 \\
+ & 20 & 5{,}168 & 6{,}653 & 0.039 & 0.272 \\
+UCB & 1 & 2{,}040 & 2{,}040 & 0.093 & 0.396 \\
+ & 5 & 2{,}042 & 2{,}258 & 0.087 & 0.393 \\
+ & 20 & 2{,}063 & 25{,}716 & 0.088 & 0.290 \\
+UCB, one agent per refresh & 5 & 2{,}165 & 2{,}165 & 0.083 & 0.392 \\
+ & 20 & 2{,}561 & 2{,}561 & 0.069 & 0.383 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Evidence on the tradeoff.} Table~\ref{tab:leak}. On the overlapping family, for
+learners that do not hold an agent across a refresh, batching up to $m = 20$ and delay up to $D =
+100$ move neither regret nor a third party's reconstruction beyond seed noise. On the partition delay still has no measurable effect, and batching costs a learner
+that mixes agents of one cohort inside a refresh: explore-then-commit loses 29\% at $m = 20$, UCB
+5\% to 19\% at $m = 5$ (over $k$ and $D$), and at $m = 20$ the UCB rule equalizes the exposure of cohort members,
+never observes their difference, and has regret that grows linearly over the run ($25{,}716$ against $2{,}040$). Holding one agent per refresh avoids this at a cost of 6\% ($m =
+5$) to 26\% ($m = 20$) in regret from lost adaptivity. The tradeoff between regret and
+reconstruction is set by the cohort family and by the learner. Its sign depends on which agents
+are asked about: across configurations lower regret goes with a worse reconstruction of the
+average agent (rank correlation $-0.55$ to $-0.90$), because a good learner stops exposing poor
+agents, and with a better reconstruction of the top tenth ($+0.64$ to $+0.82$). On a partition a
+third party stays near the prior for the leaders under explore-then-commit (error $0.29$ to
+$0.39$) and comes within $0.024$ to $0.058$ under UCB with one agent per refresh, through exposure
+concentration. These errors are those of fixed estimators, so a small one shows that the
+releases reveal the means, while a large one does not show that they hide them. The simulator has
+Bernoulli outcomes, uniform means and global refreshes.
+
+\paragraph{The release rule of Problem~\ref{prob:cohort}.} We then simulated the rule the problem
+states: a cohort's sum and count are republished only when at least $k_d$ distinct members and at
+least $m$ exposures have accrued since its last publication ($N \in \{30, 100\}$, $k \in \{3, 5,
+10\}$, $k_d$ from 1 to $k$, 20 seeds; Table~\ref{tab:kdistinct} and Figure~\ref{fig:kdistinct},
+Appendix~\ref{app:spectral}). Three things follow. First, the rule does not take individual
+feedback away from a learner that designs its publication windows. Holding one focus agent for a
+window whose length grows geometrically and filling the remaining $k_d - 1$ places cyclically
+makes the windows full rank, so individual means are identified even on a partition at $k_d = k$;
+the regret of that learner at $N = 100$, $k = 5$, $T = 10^5$ is $1.4$ to $1.5$ times the
+individual-feedback regret at $k_d = 2$, $1.8$ to $2.6$ times at $k_d = 5$ and $2.7$ to $4.1$
+times at $k_d = 10$, roughly $1 + 0.35\,(k_d - 1)$. Second, learners that do not design their
+windows fail: UCB on the partition has regret that grows linearly over the run from $k_d = 2$ on ($25{,}857$ against
+$2{,}041$), and with per-cohort windows it does so at $m = 5$ even with $k_d = 1$, where the
+global refresh of Table~\ref{tab:leak} hid the effect. Third, the rule buys little protection. An
+observer who knows the exposures still has every mean (error $0.04$ to $0.09$), and under the
+designed learner a third party who sees only the publications has an error of $0.007$ to $0.12$
+on the top tenth of agents, against $0.45$ from the prior. Regret and the third party's error on
+the leaders rise together, and no setting has near-individual regret with that error near the
+prior; the closest, explore-then-commit on the partition at $k_d = 2$, has $3.5$ times the regret
+at an error of $0.38$. The third party here runs two fixed estimators and could do better, so an
+error near the prior does not show that the publications protect the leaders.
+
+\paragraph{Open questions.} (i) Problem~\ref{prob:cohort} in the exposure model: the frontier
+between regret and the third party's error $\eta$, in $T$, $d$, $k$, $k_d$, $m$ and $D$. Aggregated,
+anonymous and delayed feedback is studied without a graph by \citet{pikeburke2018}; here the
+aggregation is over arms that a Laplacian relates. (ii) Leader privacy. An observer who knows the
+exposures needs no conjecture: a uniformly good learner exposes each suboptimal arm of gap
+$\Delta_i$ at least on the order of $\log T / \Delta_i^2$ times \citep{lai1985}. For a third party
+who sees only publications from a partition, one case is immediate. The published mean of the
+cohort that contains the best arm is exposure-weighted, so in expectation it lies within $R_T / n_j$ of the
+best mean, where $n_j$ is the cohort's exposure count, with sampling noise of order
+$1/\sqrt{n_j}$ on top: low regret reveals the leader's mean at
+rate $1/\sqrt{T}$ and hides only which member it is. In the simulator a third party's error on the
+top tenth of agents is $0.024$ to $0.058$ under UCB with one agent per refresh, against $0.29$ to
+$0.39$ under explore-then-commit. So the value of the best mean cannot be hidden from a low-regret learner's publications. What
+stays open is the frontier at fixed $T$ between regret and that error, and whether a release rule
+can hide which member of the cohort is the leader.
+(iii) For the background model we conjecture a lower bound of order $T^{2/3}$ on the box for
+every cohort family with full row space and cohorts of at least two members, which with
+Proposition~\ref{prop:twothirds} would make $T^{2/3}$ the minimax rate there. \emph{Falsifier:} a
+learner with regret $o(T^{2/3})$ uniformly on the box for one such family. The two-cohort design
+$R \cup \{a\}$, $R \cup \{b\}$ does not qualify, since its row space is not full. (iv) A measurement and not
+a conjecture: on a claim graph with $d < \sqrt{T}$, among the structures of
+Table~\ref{tab:effstruct}, are interaction outcomes smoother than a degree-matched null? If they
+are not, the graph term buys nothing over independent arms.

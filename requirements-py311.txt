@@ -1,0 +1,14 @@
+# Python 3.11 versions, resolved from the pyproject.toml floors. `make reproduce` with these on
+# Python 3.11.15 produced results.json files byte-identical to the committed ones (2026-10-31).
+#   pip install -r requirements-py311.txt && pip install -e .
+networkx==3.6.1
+numpy==2.4.6
+pandas==3.1.0
+pyarrow==26.0.0
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+# notebook
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0

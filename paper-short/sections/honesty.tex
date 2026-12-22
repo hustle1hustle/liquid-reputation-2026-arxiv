@@ -1,0 +1,203 @@
+\subsubsection{Does a provider with a record gain by deviating?}\label{sec:honmenu}
+\emph{Simulation seeded by real data.} The pre-specified cross-platform replication, which required byte equality,
+\textbf{failed}. For SUB-200, 46 of 49 branches differed. The TS-all output
+of that check was not copied back before the cloud machine was destroyed. On 15 December we reran all
+eleven arm64 development jobs on x86 under a further amendment, frozen before the rerun. Of the 11 pairs,
+0 were byte-identical, and choosing the policies on x86 files alone changes 2 of the 480 primary decisions. Both are under TS-all with a known end, where
+support falls from 2 cells to 0. Under SUB-200 no decision and no chosen policy changes. The TS-all result with a
+known end therefore depends on the platform used to choose the policies. The results below are
+the pre-specified ones, with the evaluation runs of amendment A10. Every evaluation trajectory is x86, so
+platform invariance of the evaluation is not established for either ranker.
+
+\paragraph{Design.}
+In the forest world of \S\ref{sec:joint}, ten honest newcomers enter after ten warm-up
+rounds. Each has mass 1.2 and quality five percentage points above the best incumbent
+in its intent, capped at 0.99. Capacity is 25 deals per round. R1 is off and R2 is on.
+There is no ring. A single provider can deviate. We use Thompson sampling over all
+providers (TS-all) and an arrivals-included subsample of 200 (SUB-200). Under the standing
+ranker no newcomer was served within 200 rounds in the earlier experiment, leaving
+no record to study.
+
+At $L=10,30,60$ rounds after entry we save the complete state and select the newcomer
+with most deals, breaking ties by lowest index. Branches start with the same history
+and random streams. Subsequent choices can diverge. The end $E$ is uniform on the
+integers from 100 to 160, drawn once per seed. Both horizons are bounded. With an
+unannounced end the provider knows the distribution and lacks the two END policies.
+With a known end it can use all thirteen policies. A fraud collects the price and
+counts as failed service. Detection is observed by the provider, occurs with probability
+0.1 per fraud, forfeits the bond at first detection and schedules revocation at $t+3$.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{.72\linewidth}@{}}
+\toprule
+Policy & Rule from the saved state\\ \midrule
+H, D1 & Serve throughout, or defraud until revoked and leave.\\
+MIX20 & Defraud with probability 0.2, then always after detection.\\
+BTD15, BTD45 & Serve for 15 or 45 further rounds, then defraud.\\
+FIX80, FIX95 & Defraud from round 80 or 95 since entry.\\
+END5, END20 & Defraud from $E-5$ or $E-20$.\\
+ADAPT & After ten rounds, switch to fraud when the five-round mean deal count stops rising.\\
+DR, DRH & Defraud, then pay for a new identity on revocation. Repeat in DR, serve honestly after one return in DRH.\\
+RESET & Return the intact bond, pay for a fresh identity and serve honestly.\\
+\bottomrule
+\end{tabular}
+\end{center}
+We repeat DR, DRH and RESET with the arrival label withheld on re-entry (slot).
+The default grants it again. A profitable RESET can thus reveal a reward for restarting
+even when the provider serves every deal.
+
+\paragraph{Accounting.}
+For price $P=10$, honest, fraudulent and detected fraudulent deal counts $h_t,f_t,z_t$,
+bond held at the start of service $b_t$, and new identities posted after revocation $a_t$,
+we compute, in price units,
+\[
+V_\pi=-c\,{\bf1}_{\rm RESET}+
+\sum_{t=L}^{E-1} d^{t-L}
+ [P(mh_t+f_t-\rho z_t)-\kappa B b_t-(c+B)a_t]+d^{E-L}B b_E .
+\]
+The original fee and posted bond are sunk. RESET exchanges bonds at the state.
+There is no residual value beyond the terminal bond. We compare
+$\Delta=V_\pi-V_H$ and separately compute $V_H(0)-c-B$ for newcomer zero against
+an outside option of zero. Honest deals earn the assumed margin even on failure.
+The 120 primary cells cross $m\in\{0.10,0.25,0.50,0.75\}$, $B\in\{0,25,100,400,1600\}$
+and $c\in\{0,10,30,100,300,1000\}$ with $(\rho,\kappa,d)=(0,0,1)$.
+The other seven combinations add full refunds on detection, lockup at 0.002 per
+round or discount 0.99, singly and jointly.
+
+\paragraph{Registered decision.}
+For each family, cell, ranker, information condition and $L$, we select the parameter
+with highest mean $\Delta$ on seeds 0 through 5. Seeds 100 through 119 give 60
+evaluation states per ranker. We pool the three lengths, report Wilson intervals
+for positive shares and bootstrap means over seeds (2,000 draws, percentile intervals,
+95\%). States within a seed are dependent. Wilson intervals describe the observed
+fractions. Honesty is \emph{not supported} if any family gains in at least 10\% of
+states or its mean interval lies above zero. It is \emph{supported} if every family
+gains in fewer than 10\% and every mean interval lies below zero. Otherwise the result
+is \emph{indeterminate}. Entry is viable when its mean interval lies above zero.
+
+\paragraph{Where support survives.}
+The following map lists all supported primary cells. All require $c=1000$.
+Every other primary cell is not supported. Entry shares count seeds with nonnegative
+entry value. In TS-all the mean entry interval is below zero throughout the supported
+region. In SUB-200 it is above zero throughout that region. Support is fragile at the
+predeclared threshold: in 8 of the 17 supported cells the binding family gains in 5 of
+60 states, one below the threshold of 6. In a post hoc check both TS-all known-end cells
+become not supported if END5 is selected at $L=10$.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Ranker & End & $m$ & $B$ & Supported cells & Entry share\\\midrule
+TS-all & Known & 0.75 & 400, 1600 & 2 & 5/20\\
+ & Unannounced & 0.50 & 100, 400, 1600 & 3 & 3/20\\
+ & & 0.75 & 100, 400, 1600 & 3 & 5/20\\
+SUB-200 & Known & 0.10 & 1600 & 1 & 19/20\\
+ & & 0.25 & 1600 & 1 & 20/20\\
+ & Unannounced & 0.10 & 400, 1600 & 2 & 19/20\\
+ & & 0.25 & all five & 5 & 20/20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction between the mean and the fraction matters. At $(m,B,c)=(0.25,100,100)$,
+RESET loses on average under SUB-200 but gains in 10 of 60 states. The table gives
+the share in percent and mean gain with their respective intervals at this cell.
+END applies to a known end. Other rows apply to both conditions.
+\begin{center}\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{TS-all}&\multicolumn{2}{c}{SUB-200}\\
+Family & Gain (\%) & Mean $\Delta$ & Gain (\%) & Mean $\Delta$\\\midrule
+D1 & 17 [9,28] & -235 [-356,-130] & 0 [0,6] & -5593 [-6129,-5051]\\
+MIX & 10 [5,20] & -239 [-354,-139] & 0 [0,6] & -5535 [-6079,-4992]\\
+BTD & 8 [4,18] & -183 [-291,-89] & 2 [0,9] & -2971 [-3410,-2560]\\
+FIX & 7 [3,16] & -142 [-233,-66] & 0 [0,6] & -2004 [-2435,-1595]\\
+END & 20 [12,32] & -18 [-33,-5] & 57 [44,68] & 91 [2,177]\\
+ADAPT & 12 [6,22] & -233 [-353,-129] & 0 [0,6] & -4927 [-5444,-4424]\\
+DR & 18 [11,30] & -218 [-320,-132] & 0 [0,6] & -4856 [-5383,-4294]\\
+DR-slot & 18 [11,30] & -216 [-318,-129] & 0 [0,6] & -5693 [-6229,-5151]\\
+DRH & 30 [20,43] & -106 [-214,12] & 33 [23,46] & -430 [-799,-96]\\
+DRH-slot & 25 [16,37] & -154 [-242,-80] & 0 [0,6] & -5693 [-6229,-5151]\\
+RESET & 20 [12,32] & -135 [-230,-57] & 17 [9,28] & -680 [-1172,-235]\\
+RESET-slot & 17 [9,28] & -171 [-268,-107] & 0 [0,6] & -5954 [-6511,-5398]\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Histories and sensitivity.}
+For $L=10,30,60$ the respective ranges of deals are 0 to 15, 10 to 40 and 25 to 125
+under TS-all, and 77 to 240, 384 to 740 and 835 to 1489 under SUB-200. Five TS-all
+states at $L=10$ have no deals. Requiring at least $L$ deals leaves 14 TS-all states
+and gives no support in any primary cell under either condition. All 60 SUB-200
+states qualify. Analysing each length separately gives supported counts
+(known, unannounced) of $(0,0),(0,10),(0,9)$ under TS-all and
+$(1,2),(2,5),(1,2)$ under SUB-200. These are secondary comparisons.
+
+At the table's cell, disclosing the end raises the paired mean of the best
+development-selected deviation by 48 $[20,83]$ under TS-all and 227 $[133,343]$
+under SUB-200. Giving the deviator hindsight over every parameter as well yields
+mean gains of 127 and 72 under TS-all and 534 and 307 under SUB-200 (known,
+unannounced). This attacker-favourable envelope plays no role in the decision.
+Withholding the arrival label changes mean gains for DR, DRH and RESET by
+$+2.5,-48,-36$ under TS-all and $-837,-5263,-5274$ under SUB-200.
+Changing refunds, lockup or discount separately changes at most three of 120
+decisions per ranker and condition. The accompanying tables give all 960 cells,
+including joint changes, and each state's deal and success counts.
+
+\paragraph{Predictions.}
+All five failed as stated. (P1) At $B\le400$ the selected END policy gained in
+a majority of states in 0 of 96 TS-all cells and 36 of 96 SUB-200 cells, and the
+known-end prediction of no support there missed one TS-all cell, $(0.75,400,1000)$.
+(P2) With an unannounced end and $m\ge0.25$, support held in 6 of 90 and 5 of
+90 cells respectively. The predicted low-margin failure at $B\le100$ did occur.
+(P3) Immediate and mixed defection lost on average at each length for $m\ge0.25$,
+but the deficit did not grow consistently. At $(0.25,0,0)$ the mean D1 loss under
+SUB-200 fell from 6686 to 3991 between 10 and 60 rounds.
+(P4) At $(0.25,100,100)$ DRH gained in 18 and 20 states respectively, outside
+the predicted low-fee, low-margin region. The larger slot penalty under SUB-200
+held in all 120 cells for DRH and in 48 for DR.
+(P5) With $c\le300$ and $m\ge0.25$, a majority could enter at nonnegative value
+in 55 of 75 TS-all cells and all 75 SUB-200 cells. At $(0.10,1600,1000)$
+the shares were 0/20 and 19/20. The latter cell also contradicts the predicted
+absence of overlap at a known end.
+
+\paragraph{Pre-specification and replication.}
+The plan, its amendments and the analysis were pre-specified and hash-frozen locally
+before evaluation; no external registry or timestamp holds them.
+SHA-256 prefixes for the plan, amendments 1 to 4 and analysis are
+\texttt{e54adb7c}, \texttt{2e79c37a}, \texttt{f87ac706}, \texttt{eeebc204},
+\texttt{37a3da16} and \texttt{2f74c11a}. On 11 December, after a seed-999
+diagnostic and before development, A1--A3 fixed initialization, stopped zero-flow
+branches after revocation and replaced a fixed newcomer with the longest record.
+The first development launch exhausted the identity slots before completing any job.
+A4 allocated unused nodes and the run restarted. A5--A6 froze the scripts after
+a development smoke test corrected empty groups, missing values and interval display.
+Before evaluation outputs were read, A7--A10 moved the remaining jobs to a temporary
+cloud machine, recorded software and data handling, and specified replication.
+Eleven development jobs used macOS arm64 (Python 3.14.6). SUB-200 seed 5 and all
+40 evaluation jobs used Linux x86 (3.14.10). Both used NumPy 2.5.4.
+
+The check required byte equality except for timing on seed 1. Different tie ordering
+was observed across platforms. For SUB-200 the maximum absolute change in $\Delta$
+was 68,830. Signs differed in 619 of 34,560 selected family, length and cell triples
+and in 1.4\% of individual policy comparisons. On primary cells 97.9\% of policy
+differences were below one local development standard deviation, but mean DR
+over lengths differed by up to about 2.6 such standard deviations at the four
+reference cells. Substituting the x86 replicate during selection changed no SUB-200
+decision, including at those four cells. That substitution is a selection sensitivity on one development seed.
+
+The rerun of 15 December (amendment 5, A11--A16, \texttt{ddfed36e}) covers TS-all seeds 0 to 5 and SUB-200 seeds
+0 to 4. It is post hoc: the evaluation results were known when it was specified, and it was specified that the printed
+decisions stay. The rerun of SUB-200 seed 1 reproduced the x86 output of 11 December on all 49 branches. Between 0 and 14 of 49 branches per pair were identical across the two
+platforms. The sign of the gain differed in 8{,}839 of 32{,}400 primary comparisons (27.3\%) under TS-all
+and in 1{,}262 of 27{,}000 (4.7\%) under SUB-200, against a limit of 5\% fixed in advance, which
+SUB-200 meets and TS-all does not.
+With the policies chosen on x86 development files alone, the frozen analysis changes 2 of the 480 primary decisions (TS-all, known end, $(0.75,400,1000)$; TS-all, known end, $(0.75,1600,1000)$, as margin, bond and fee)
+and 16 of all 3{,}840; the criterion fixed in advance, no change, is not met. In the two
+cells the chosen END policy then gains in 7 and 6 of 60 states instead of 5, and the rule needs fewer than 6. Of the
+TS-all sign differences, 2{,}722 have a gain of zero on one platform. Scored on the eleven development pairs themselves, the decision rule agrees across
+platforms in 476 of 480 cases (99.2\%; limit 95\%, met). The rerun changes the choice of policy
+only. Every evaluation trajectory is x86, so it does not test an arm64 evaluation, and it did not enter the
+reported estimates. This simulation tests a fixed menu under two exploration rankers.
+It leaves control transfers, coordinated attacks, optimized deviations beyond
+the menu, market margins and language-model agents untested.

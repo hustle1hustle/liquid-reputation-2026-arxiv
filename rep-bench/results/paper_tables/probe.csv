@@ -1,0 +1,5 @@
+,,,,"structural, after",,observable,"structural, before"
+candidate set,n,ring,chance,accuracy,purest set,accuracy,purest set
+late principals,"2,910","1,455",0.500,0.500,0.500,0.955,one class
+late sub-agent nodes,"2,910","1,455",0.500,0.500,0.500,0.485,one class
+all principals,"152,910","1,455",0.990,0.990,0.500,0.996,1.000

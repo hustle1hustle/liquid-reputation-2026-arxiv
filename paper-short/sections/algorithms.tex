@@ -1,0 +1,72 @@
+% sections/algorithms.tex (2026-12-04): pseudo-code of the mechanism, the arrivals-included subsample, the
+% black-box attacker and one round of the joint simulator. Input by the supplement and Appendix A.
+\subsection{Pseudo-code}\label{sec:algorithms}
+
+\begin{algorithm}[tbp]
+\caption{Liquid reputation for one evaluator and one context.}\label{alg:liquid}
+\small
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item Input: attested facts with masses, the evaluator's admission rule and weights, the delegation
+    forest, damping $\alpha$, delegation share $w < 1$, tolerance $\epsilon$.
+  \item Seed: $s(v) \leftarrow$ total mass of the facts of $v$ that the evaluator admits.
+  \item Delegation, from the roots down: $\tilde s(v) \leftarrow s(v) + w\,\tilde s(u)/F_u$ for each delegate $v$
+    of $u$, where $F_u$ is the number of delegates of $u$; a delegator keeps its own $\tilde s(u)$.
+  \item Perspective: $q \leftarrow \tilde s / \lVert \tilde s \rVert_1$.
+  \item Walk: $\rho \leftarrow q$; repeat $\rho \leftarrow (1-\alpha)\,q + \alpha P^{\top}\rho$ until the change is
+    below $\epsilon$, where $P$ is the claim walk of Definition~\xref{def:uiw} (in the harness, the
+    row-normalized weighted adjacency, with dangling agents dropping their mass).
+  \item Output: standing $\rho$, recomputed by each evaluator from the facts.
+\end{enumerate}
+\end{algorithm}
+
+\begin{algorithm}[tbp]
+\caption{Thompson sampling on a subsample that always includes the arrivals (SUB-200), one intent.}\label{alg:sub}
+\small
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item At entry: $A \leftarrow$ the identities registered in the last round (the arrival label); draw the
+    rest of a subsample of size 200 uniformly from the eligible incumbents; keep it fixed.
+  \item Prior: each provider in the subsample starts from a Beta prior; fresh providers get prior mean
+    $0.9$.
+  \item Each request: for every provider in the subsample with capacity left this round (at most 25
+    selections), draw $\theta_i$ from its Beta posterior; select $\arg\max_i \theta_i$.
+  \item Observe the outcome of the selection (success or failure) and update that provider's posterior;
+    the policy sees only its own selections and outcomes.
+\end{enumerate}
+\end{algorithm}
+
+\begin{algorithm}[tbp]
+\caption{Black-box attacker, one ring and one goal.}\label{alg:blackbox}
+\small
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item Input: the read-only view, the ring's own identities (hub or clique of $M$, $g$ attack edges), a
+    target rank, a budget of 200 evaluations of the mechanism.
+  \item Instruments: fact bundles, a stake, wash interactions among the ring's identities. Drop the
+    instruments the mechanism does not respond to, by querying the score and the admission rule on
+    hypothetical views.
+  \item Search: bisect on the stake and on the number of wash interactions; for facts, try one bundle for
+    the best member and one for $n$ supporters, bisecting on $n$; stop at the cheapest plan that puts the
+    best member strictly above the honest provider at the target rank, or at the best of ranks 5, 10 and
+    20 it can reach.
+  \item Output: a feasible plan, so its cost is an upper bound on the least cost to the goal.
+\end{enumerate}
+\end{algorithm}
+
+\begin{algorithm}[tbp]
+\caption{One round of the joint simulator (\S\ref{sec:joint}).}\label{alg:joint}
+\small
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item Apply revocations whose delay has run out; under R2, mark the persons whose share of a caught
+    identity's standing is at least $\theta$, and refill the ring's vacated slots with newly registered
+    identities.
+  \item Recompute standing from the current facts and edges (Algorithm~\ref{alg:liquid}; under R1 only facts
+    of mass two or more seed).
+  \item Draw the round's requests from the people, with their intents, using random numbers shared across
+    conditions.
+  \item For each intent, select providers by the condition's rule (standing, Thompson sampling over all
+    providers, or SUB-200), under capacity.
+  \item Draw outcomes: an honest provider succeeds with its true probability; a ring identity defrauds;
+    each fraud is detected with probability $p$, and a detection schedules revocation $\tau$ rounds later.
+  \item Update the learners' counts and log aggregates; ring membership and quality are read only in
+    evaluation.
+\end{enumerate}
+\end{algorithm}

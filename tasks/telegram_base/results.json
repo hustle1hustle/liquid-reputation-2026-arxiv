@@ -1,0 +1,237 @@
+{
+ "users": 3411658,
+ "as_of": "2025-10-09",
+ "k_min": 5,
+ "columns": {
+  "rank": {
+   "1": {
+    "users": 16861,
+    "share": 0.0049
+   },
+   "2": {
+    "users": 50898,
+    "share": 0.0149
+   },
+   "3": {
+    "users": 102166,
+    "share": 0.0299
+   },
+   "4": {
+    "users": 341045,
+    "share": 0.1
+   },
+   "5": {
+    "users": 682206,
+    "share": 0.2
+   },
+   "6": {
+    "users": 1023436,
+    "share": 0.3
+   },
+   "7": {
+    "users": 1194088,
+    "share": 0.35
+   },
+   "suppressed": {
+    "users": 958,
+    "share": 0.0003
+   }
+  },
+  "rep_pctl": {
+   "p00_50": {
+    "users": 1707120,
+    "share": 0.5004
+   },
+   "p50_80": {
+    "users": 1030782,
+    "share": 0.3021
+   },
+   "p80_95": {
+    "users": 502856,
+    "share": 0.1474
+   },
+   "p95_99": {
+    "users": 136034,
+    "share": 0.0399
+   },
+   "p99_100": {
+    "users": 33568,
+    "share": 0.0098
+   },
+   "suppressed": {
+    "users": 1298,
+    "share": 0.0004
+   }
+  },
+  "facts": {
+   "0": {
+    "users": 1103473,
+    "share": 0.3234
+   },
+   "10_19": {
+    "users": 50859,
+    "share": 0.0149
+   },
+   "1_4": {
+    "users": 1854500,
+    "share": 0.5436
+   },
+   "5_9": {
+    "users": 400536,
+    "share": 0.1174
+   },
+   "gte_20": {
+    "users": 1525,
+    "share": 0.0004
+   },
+   "suppressed": {
+    "users": 765,
+    "share": 0.0002
+   }
+  },
+  "stars_paid": {
+   "no": {
+    "users": 3309977,
+    "share": 0.9702
+   },
+   "suppressed": {
+    "users": 543,
+    "share": 0.0002
+   },
+   "yes": {
+    "users": 101138,
+    "share": 0.0296
+   }
+  },
+  "gifts_level": {
+   "0": {
+    "users": 3382904,
+    "share": 0.9916
+   },
+   "1": {
+    "users": 1496,
+    "share": 0.0004
+   },
+   "2": {
+    "users": 23550,
+    "share": 0.0069
+   },
+   "3": {
+    "users": 990,
+    "share": 0.0003
+   },
+   "4+": {
+    "users": 1742,
+    "share": 0.0005
+   },
+   "suppressed": {
+    "users": 976,
+    "share": 0.0003
+   }
+  },
+  "flag_verified_asset": {
+   "no": {
+    "users": 2975665,
+    "share": 0.8722
+   },
+   "suppressed": {
+    "users": 391,
+    "share": 0.0001
+   },
+   "yes": {
+    "users": 435602,
+    "share": 0.1277
+   }
+  },
+  "flag_financial_protocol": {
+   "no": {
+    "users": 3312579,
+    "share": 0.971
+   },
+   "suppressed": {
+    "users": 492,
+    "share": 0.0001
+   },
+   "yes": {
+    "users": 98587,
+    "share": 0.0289
+   }
+  },
+  "flag_identity_credential": {
+   "no": {
+    "users": 3161647,
+    "share": 0.9267
+   },
+   "suppressed": {
+    "users": 413,
+    "share": 0.0001
+   },
+   "yes": {
+    "users": 249598,
+    "share": 0.0732
+   }
+  },
+  "has_wallet": {
+   "no": {
+    "users": 2018038,
+    "share": 0.5915
+   },
+   "suppressed": {
+    "users": 22,
+    "share": 0.0
+   },
+   "yes": {
+    "users": 1393598,
+    "share": 0.4085
+   }
+  },
+  "invite_fanout": {
+   "0": {
+    "users": 3378237,
+    "share": 0.9902
+   },
+   "1": {
+    "users": 16172,
+    "share": 0.0047
+   },
+   "10_49": {
+    "users": 1468,
+    "share": 0.0004
+   },
+   "2_4": {
+    "users": 10596,
+    "share": 0.0031
+   },
+   "5_9": {
+    "users": 2672,
+    "share": 0.0008
+   },
+   "gte_50": {
+    "users": 109,
+    "share": 0.0
+   },
+   "suppressed": {
+    "users": 2404,
+    "share": 0.0007
+   }
+  },
+  "blacklisted_wallet": {
+   "no": {
+    "users": 3411634,
+    "share": 1.0
+   },
+   "suppressed": {
+    "users": 24,
+    "share": 0.0
+   }
+  }
+ },
+ "acq_source": {
+  "campaigns_with_ge5_users": 12,
+  "users_in_campaigns": 3103984,
+  "none": 288627,
+  "multi": 15399,
+  "suppressed": 3648,
+  "largest_campaign_share": 0.8987
+ }
+}

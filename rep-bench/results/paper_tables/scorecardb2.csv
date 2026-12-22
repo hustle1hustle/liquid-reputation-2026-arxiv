@@ -1,0 +1,13 @@
+mechanism,"cost, top 1%",ring enters,cells,"p^*, tau = 2",delisted,quality
+"standing, conserved transport",15.0,100%,32,none,1.7%,0.707
+"standing, two-hop cut",n.r.,n.r.,n.r.,n.r.,n.r.,n.r.
+"standing, geometric inheritance",n.r.,n.r.,n.r.,n.r.,n.r.,n.r.
+raw PageRank,0,100%,42,none,0%,0.641
+"TrustRank, fixed trusted set",-,0%,42^+,-,2.2%,0.751
+"TrustRank, seeds: mass >= 1",17.0,65%,40,none,2.2%,0.687
+"TrustRank, seeds: mass >= 2",135,75%,10,0.010,2.2%,0.690
+"EigenTrust, fixed trusted set",-,0%,42^+,-,2.2%,0.750
+"SybilRank filter, then standing",-,0%,0,never pays,31.3%,0.725
+"review score, c_w = 1",0,100%,7,never pays,0%,0.919^++
+"stake S = 100, rank by standing",15.0,100%,25,0.035,1.7%,0.707
+rank by stake,0,100%,35,none,0%,0.753

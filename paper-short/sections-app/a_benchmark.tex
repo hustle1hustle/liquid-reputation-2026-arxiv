@@ -1,0 +1,26 @@
+% sections-app/a_benchmark.tex: Appendix A, benchmark protocol, worlds and harness.
+\section{Benchmark protocol, worlds and harness}\label{sec:benchmark}
+
+\ifdefined\icmltitlerunning\else\input{sections-main/_protocol}\fi
+
+\ifdefined\icmltitlerunning\else\input{sections-main/findings_table}\fi
+
+The protocol card is Table~\xref{tab:m-protocol}. Per question: B1 fixes features at a
+cut-off week $T$ and observes outcomes after it, with ten stratified 50/50 splits and a
+forward-chaining design, and reports the paired lift in AUC over activity and engagement with the
+minimum detectable effect; B2 lets the attacker choose its least-cost purchase, ring shape
+and re-entry against the mechanism, then defect, over a grid of detection probability $p$,
+revocation delay $\tau$ and extraction $x$, and reports expected profit and the break-even
+boundary; B3 enters ten newcomers better than every incumbent under capacity and reports
+the share of seeds in which a newcomer reaches the shortlist, with discovery time against matching
+quality. The two worlds are described in Appendix~\ref{sec:m-data}; the harness follows.
+
+\subsection{The simulation harness}\label{sec:harness}
+
+\input{sections-app/_g_harness}
+
+\subsection{What the benchmark contains and lacks}\label{sec:contains}
+
+\input{sections-app/_g_contains}
+\input{sections/validity}
+\input{sections/algorithms}

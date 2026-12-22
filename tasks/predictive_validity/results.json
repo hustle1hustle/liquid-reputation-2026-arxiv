@@ -1,0 +1,929 @@
+{
+  "label": "SYNTHETIC; harness check, untested on real data",
+  "dataset": "rep-synth v0.1.0",
+  "status": "synthetic, untested on real data",
+  "setup": {
+    "holdout_fraction_A": 0.15,
+    "positives_B": 6000,
+    "sigmas": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "rhos": [
+      0.0,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "seeds": 10,
+    "default": {
+      "sigma": 1.0,
+      "rho": 0.1
+    },
+    "misreporting": "uniform",
+    "simple_baselines": [
+      "common_neighbors",
+      "adamic_adar",
+      "pref_attachment",
+      "topology_logreg",
+      "profile_logreg",
+      "declared_logreg"
+    ],
+    "oracle_note": "sigma=0 tiers are drawn from the latent archetype that also biases rooms; circular by construction"
+  },
+  "part_A_leakage_check": {
+    "common_neighbors": {
+      "mean": 0.4999,
+      "lo": 0.4995,
+      "hi": 0.5002,
+      "n": 10
+    },
+    "adamic_adar": {
+      "mean": 0.4999,
+      "lo": 0.4995,
+      "hi": 0.5002,
+      "n": 10
+    },
+    "pref_attachment": {
+      "mean": 0.4949,
+      "lo": 0.4857,
+      "hi": 0.5041,
+      "n": 10
+    },
+    "verified_logreg": {
+      "mean": 0.498,
+      "lo": 0.4913,
+      "hi": 0.5048,
+      "n": 10
+    },
+    "range_all_scorers_all_seeds": [
+      0.4793,
+      0.5119
+    ]
+  },
+  "part_B_shared_room": {
+    "sigma=0.0,rho=0.0": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6582,
+        "lo": 0.6534,
+        "hi": 0.663,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6582,
+        "lo": 0.6534,
+        "hi": 0.663,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "declared_logreg": 10
+      }
+    },
+    "sigma=0.0,rho=0.1": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6538,
+        "lo": 0.6489,
+        "hi": 0.6587,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6582,
+        "lo": 0.6534,
+        "hi": 0.663,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0042,
+        "lo": 0.0025,
+        "hi": 0.0059,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 1,
+        "declared_logreg": 9
+      }
+    },
+    "sigma=0.0,rho=0.3": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6471,
+        "lo": 0.6408,
+        "hi": 0.6534,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6582,
+        "lo": 0.6534,
+        "hi": 0.663,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.01,
+        "lo": 0.0069,
+        "hi": 0.0132,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 2,
+        "declared_logreg": 8
+      }
+    },
+    "sigma=0.0,rho=0.5": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6452,
+        "lo": 0.6395,
+        "hi": 0.6508,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6582,
+        "lo": 0.6534,
+        "hi": 0.663,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0111,
+        "lo": 0.0076,
+        "hi": 0.0146,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 7,
+        "declared_logreg": 3
+      }
+    },
+    "sigma=0.5,rho=0.0": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6554,
+        "lo": 0.65,
+        "hi": 0.6608,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6549,
+        "lo": 0.6495,
+        "hi": 0.6602,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": -0.0007,
+        "lo": -0.0034,
+        "hi": 0.0021,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 1,
+        "declared_logreg": 9
+      }
+    },
+    "sigma=0.5,rho=0.1": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6506,
+        "lo": 0.645,
+        "hi": 0.6562,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6549,
+        "lo": 0.6495,
+        "hi": 0.6602,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0041,
+        "lo": 0.0013,
+        "hi": 0.0069,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 1,
+        "declared_logreg": 9
+      }
+    },
+    "sigma=0.5,rho=0.3": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6476,
+        "lo": 0.6406,
+        "hi": 0.6546,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6549,
+        "lo": 0.6495,
+        "hi": 0.6602,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0065,
+        "lo": 0.003,
+        "hi": 0.01,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 4,
+        "declared_logreg": 6
+      }
+    },
+    "sigma=0.5,rho=0.5": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.644,
+        "lo": 0.6367,
+        "hi": 0.6513,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6549,
+        "lo": 0.6495,
+        "hi": 0.6602,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0085,
+        "lo": 0.0047,
+        "hi": 0.0124,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 9,
+        "declared_logreg": 1
+      }
+    },
+    "sigma=1.0,rho=0.0": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6507,
+        "lo": 0.6451,
+        "hi": 0.6563,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6516,
+        "lo": 0.6459,
+        "hi": 0.6573,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0005,
+        "lo": -0.0017,
+        "hi": 0.0026,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 1,
+        "declared_logreg": 9
+      }
+    },
+    "sigma=1.0,rho=0.1": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6479,
+        "lo": 0.642,
+        "hi": 0.6538,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6516,
+        "lo": 0.6459,
+        "hi": 0.6573,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.003,
+        "lo": 0.0005,
+        "hi": 0.0055,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 3,
+        "declared_logreg": 7
+      }
+    },
+    "sigma=1.0,rho=0.3": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6463,
+        "lo": 0.6395,
+        "hi": 0.6531,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6516,
+        "lo": 0.6459,
+        "hi": 0.6573,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0044,
+        "lo": 0.0018,
+        "hi": 0.0069,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 5,
+        "declared_logreg": 5
+      }
+    },
+    "sigma=1.0,rho=0.5": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6432,
+        "lo": 0.6365,
+        "hi": 0.65,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6516,
+        "lo": 0.6459,
+        "hi": 0.6573,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": 0.0054,
+        "lo": 0.0026,
+        "hi": 0.0081,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 10
+      }
+    },
+    "sigma=2.0,rho=0.0": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6455,
+        "lo": 0.6395,
+        "hi": 0.6514,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6455,
+        "lo": 0.6399,
+        "hi": 0.6512,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": -0.0011,
+        "lo": -0.003,
+        "hi": 0.0008,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 7,
+        "declared_logreg": 3
+      }
+    },
+    "sigma=2.0,rho=0.1": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6444,
+        "lo": 0.6381,
+        "hi": 0.6507,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6455,
+        "lo": 0.6399,
+        "hi": 0.6512,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": -0.001,
+        "lo": -0.0031,
+        "hi": 0.0012,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 7,
+        "declared_logreg": 3
+      }
+    },
+    "sigma=2.0,rho=0.3": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6445,
+        "lo": 0.6372,
+        "hi": 0.6518,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6455,
+        "lo": 0.6399,
+        "hi": 0.6512,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": -0.0011,
+        "lo": -0.0036,
+        "hi": 0.0015,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 8,
+        "declared_logreg": 2
+      }
+    },
+    "sigma=2.0,rho=0.5": {
+      "common_neighbors": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "adamic_adar": {
+        "mean": 0.5001,
+        "lo": 0.4997,
+        "hi": 0.5005,
+        "n": 10
+      },
+      "pref_attachment": {
+        "mean": 0.5048,
+        "lo": 0.5013,
+        "hi": 0.5083,
+        "n": 10
+      },
+      "topology_logreg": {
+        "mean": 0.5039,
+        "lo": 0.4999,
+        "hi": 0.5079,
+        "n": 10
+      },
+      "profile_logreg": {
+        "mean": 0.6462,
+        "lo": 0.6396,
+        "hi": 0.6528,
+        "n": 10
+      },
+      "declared_logreg": {
+        "mean": 0.6426,
+        "lo": 0.6361,
+        "hi": 0.6491,
+        "n": 10
+      },
+      "verified_logreg": {
+        "mean": 0.6455,
+        "lo": 0.6399,
+        "hi": 0.6512,
+        "n": 10
+      },
+      "lift_verified_over_best": {
+        "mean": -0.0007,
+        "lo": -0.003,
+        "hi": 0.0016,
+        "n": 10
+      },
+      "best_baseline_counts": {
+        "profile_logreg": 10
+      }
+    }
+  }
+}

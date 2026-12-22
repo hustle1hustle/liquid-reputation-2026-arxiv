@@ -1,0 +1,9 @@
+graph,mean degree,d,eigenvalues < 9.97
+pooled largest tree (real),2.0,786,"3,243"
+"tree + all sibling pairs, unit weight",15.0,575,"2,450"
+"tree + all sibling pairs, weight 1/size",15.0,685,"3,242"
+"tree + random pairs, 4 per node",10.0,216,"1,813"
+"tree + random pairs, 10 per node",21.9,89,24
+"block model, 20 blocks, dense",22.5,87,31
+"block model, 100 blocks, dense",28.4,100,100
+"nearest neighbours on attested attributes, 20",27.1,92,84

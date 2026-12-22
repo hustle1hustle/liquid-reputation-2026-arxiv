@@ -1,0 +1,10 @@
+ranker,top 1% with no purchase,,minimum spend to top 1%,
+,g = 10,g = 100,g = 10,g = 100
+"personalized, conserved",0%,100%,"14.5 [12.0, 17.0]",0
+"personalized, two-hop cut",0%,100%,"15.5 [13.0, 18.0]",0
+raw PageRank,100%,100%,0,0
+"TrustRank, fixed seeds",5%,100%,-,0
+"TrustRank, seeds: mass >= 1",0%,100%,"17.0 [14.0, 20.5]",0
+"TrustRank, seeds: mass >= 2",0%,100%,"155 [130, 175]",0
+"EigenTrust, all edges",5%,100%,-,0
+"EigenTrust, transaction edges",5%,100%,-,0

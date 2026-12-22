@@ -1,0 +1,7 @@
+{
+ "label": "simulation seeded by real data: published calibration of the latent correlation chi (Section 4.3 of the paper)",
+ "note": "core/calibrate.py recomputes these from the REP Web forest and writes core/out/calibration.json, which then takes precedence over this file. Only the two fitted values and their targets are stored here.",
+ "rr_target": 6.9,
+ "main": {"rr_target": 6.9, "lambda": 0.9752703843116759},
+ "timing_adjusted": {"rr_target": 1.708, "lambda": 0.6202388787269593}
+}

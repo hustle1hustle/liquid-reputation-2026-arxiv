@@ -1,0 +1,425 @@
+\begin{thebibliography}{78}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Anthropic}(2025)]{anthropic2025multiagent}
+{Anthropic}.
+\newblock How we built our multi-agent research system.
+\newblock Engineering blog, \url{https://www.anthropic.com/engineering/multi-agent-research-system}, 2025.
+
+\bibitem[Arun et~al.(2024)Arun, Setty, and Thaler]{arun2024}
+Arasu Arun, Srinath Setty, and Justin Thaler.
+\newblock Jolt: {SNARKs} for virtual machines via lookups.
+\newblock In \emph{Advances in Cryptology -- EUROCRYPT 2024}, volume 14656 of \emph{LNCS}, pages 3--33, 2024.
+
+\bibitem[Babaioff et~al.(2012)Babaioff, Dobzinski, Oren, and Zohar]{babaioff2012}
+Moshe Babaioff, Shahar Dobzinski, Sigal Oren, and Aviv Zohar.
+\newblock On {Bitcoin} and red balloons.
+\newblock In \emph{Proceedings of the 13th ACM Conference on Electronic Commerce (EC 2012)}, pages 56--73, 2012.
+\newblock \doi{10.1145/2229012.2229022}.
+
+\bibitem[Bakos(1997)]{bakos1997}
+J.~Yannis Bakos.
+\newblock Reducing buyer search costs: Implications for electronic marketplaces.
+\newblock \emph{Management Science}, 43\penalty0 (12):\penalty0 1676--1692, 1997.
+\newblock \doi{10.1287/mnsc.43.12.1676}.
+
+\bibitem[Bansal et~al.(2025)]{bansal2025}
+Gagan Bansal et~al.
+\newblock Magentic marketplace: An open-source environment for studying agentic markets.
+\newblock arXiv:2510.25779, 2025.
+
+\bibitem[Beluri et~al.(2024)Beluri, Acharya, Khodayari, Stivala, Pellegrino, and Holz]{beluri2024}
+Mario Beluri, Bhupendra Acharya, Soheil Khodayari, Giada Stivala, Giancarlo Pellegrino, and Thorsten Holz.
+\newblock Exploration of the dynamics of buy and sale of social media accounts.
+\newblock arXiv:2412.14985, 2024.
+
+\bibitem[Bianchini et~al.(2005)Bianchini, Gori, and Scarselli]{bianchini2005}
+Monica Bianchini, Marco Gori, and Franco Scarselli.
+\newblock Inside {PageRank}.
+\newblock \emph{ACM Transactions on Internet Technology}, 5\penalty0 (1):\penalty0 92--128, 2005.
+
+\bibitem[Boldi et~al.(2011)Boldi, Bonchi, Castillo, and Vigna]{boldi2011}
+Paolo Boldi, Francesco Bonchi, Carlos Castillo, and Sebastiano Vigna.
+\newblock Viscous democracy for social networks.
+\newblock \emph{Communications of the ACM}, 54\penalty0 (6):\penalty0 129--137, 2011.
+\newblock \doi{10.1145/1953122.1953154}.
+
+\bibitem[Braverman et~al.(2019)Braverman, Mao, Schneider, and Weinberg]{braverman2019}
+Mark Braverman, Jieming Mao, Jon Schneider, and S.~Matthew Weinberg.
+\newblock Multi-armed bandit problems with strategic arms.
+\newblock In \emph{Proceedings of the Thirty-Second Conference on Learning Theory (COLT)}, pages 383--416, 2019.
+
+\bibitem[Cabral and Horta{\c{c}}su(2010)]{cabral2010}
+Lu{\'\i}s Cabral and Ali Horta{\c{c}}su.
+\newblock The dynamics of seller reputation: Evidence from {eBay}.
+\newblock \emph{The Journal of Industrial Economics}, 58\penalty0 (1):\penalty0 54--78, 2010.
+\newblock \doi{10.1111/j.1467-6451.2010.00405.x}.
+
+\bibitem[Cao et~al.(2012)Cao, Sirivianos, Yang, and Pregueiro]{cao2012}
+Qiang Cao, Michael Sirivianos, Xiaowei Yang, and Tiago Pregueiro.
+\newblock Aiding the detection of fake accounts in large scale social online services.
+\newblock In \emph{Proceedings of the 9th USENIX Symposium on Networked Systems Design and Implementation (NSDI 2012)}, pages 197--210, 2012.
+
+\bibitem[Carpentier and Valko(2015)]{carpentier2015}
+Alexandra Carpentier and Michal Valko.
+\newblock Simple regret for infinitely many armed bandits.
+\newblock In \emph{Proceedings of the 32nd International Conference on Machine Learning (ICML 2015)}, volume~37 of \emph{PMLR}, pages 1133--1141, 2015.
+
+\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, Agrawal, Chopra, Tiwari, Keutzer, Parameswaran, Klein, Ramchandran, Zaharia, Gonzalez, and Stoica]{cemri2025why}
+Mert Cemri, Melissa~Z. Pan, Shuyi Yang, Lakshya~A. Agrawal, Bhavya Chopra, Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan Ramchandran, Matei Zaharia, Joseph~E. Gonzalez, and Ion Stoica.
+\newblock Why do multi-agent {LLM} systems fail?
+\newblock arXiv:2503.13657, 2025.
+
+\bibitem[Cheng and Friedman(2005)]{cheng2005}
+Alice Cheng and Eric Friedman.
+\newblock Sybilproof reputation mechanisms.
+\newblock In \emph{Proceedings of the ACM SIGCOMM Workshop on Economics of Peer-to-Peer Systems}, pages 128--132, 2005.
+
+\bibitem[Choly et~al.(2026)Choly, Dubynin, Valko, Sadova, and Sumanov]{supp}
+Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, and Vasily Sumanov.
+\newblock Technical report: Liquid reputation for a world of agents: Newcomer exploration, revocation, and the cost of re-entry, 2026.
+\newblock Technical report with additional results, protocols and checks. Directory \texttt{paper-short} of \url{https://github.com/hustle1hustle/liquid-reputation-2026-arxiv}.
+
+\bibitem[de~Montjoye et~al.(2015)de~Montjoye, Radaelli, Singh, and Pentland]{montjoye2015}
+Yves-Alexandre de~Montjoye, Laura Radaelli, Vivek~Kumar Singh, and Alex Pentland.
+\newblock Unique in the shopping mall: On the reidentifiability of credit card metadata.
+\newblock \emph{Science}, 347\penalty0 (6221):\penalty0 536--539, 2015.
+\newblock \doi{10.1126/science.1256297}.
+
+\bibitem[Douceur(2002)]{douceur2002}
+John~R. Douceur.
+\newblock The sybil attack.
+\newblock In \emph{Peer-to-Peer Systems: First International Workshop (IPTPS 2002)}, volume 2429 of \emph{LNCS}, pages 251--260. Springer, 2002.
+
+\bibitem[Emek et~al.(2011)Emek, Karidi, Tennenholtz, and Zohar]{emek2011}
+Yuval Emek, Ron Karidi, Moshe Tennenholtz, and Aviv Zohar.
+\newblock Mechanisms for multi-level marketing.
+\newblock In \emph{Proceedings of the 12th ACM Conference on Electronic Commerce (EC 2011)}, pages 209--218, 2011.
+\newblock \doi{10.1145/1993574.1993606}.
+
+\bibitem[Feldman et~al.(2004)Feldman, Lai, Stoica, and Chuang]{feldman2004}
+Michal Feldman, Kevin Lai, Ion Stoica, and John Chuang.
+\newblock Robust incentive techniques for peer-to-peer networks.
+\newblock In \emph{Proceedings of the 5th ACM Conference on Electronic Commerce (EC)}, pages 102--111, 2004.
+\newblock \doi{10.1145/988772.988788}.
+
+\bibitem[Feldman et~al.(2006)Feldman, Papadimitriou, Chuang, and Stoica]{feldman2006}
+Michal Feldman, Christos Papadimitriou, John Chuang, and Ion Stoica.
+\newblock Free-riding and whitewashing in peer-to-peer systems.
+\newblock \emph{IEEE Journal on Selected Areas in Communications}, 24\penalty0 (5):\penalty0 1010--1019, 2006.
+
+\bibitem[Friedman and Resnick(2001)]{friedman2001}
+Eric~J. Friedman and Paul Resnick.
+\newblock The social cost of cheap pseudonyms.
+\newblock \emph{Journal of Economics \& Management Strategy}, 10\penalty0 (2):\penalty0 173--199, 2001.
+
+\bibitem[Gatta et~al.(2026)Gatta, Naviglio, and Tarantelli]{gatta2026}
+Federico Gatta, Manuel Naviglio, and Francesco Tarantelli.
+\newblock Tempting the agent: The economics of reputation without persistent identity in {AI} agent markets.
+\newblock arXiv:2609.02992, 2026.
+
+\bibitem[Guy et~al.(2009)Guy, Zwerdling, Carmel, Ronen, Uziel, Yogev, and Ofek-Koifman]{guy2009}
+Ido Guy, Naama Zwerdling, David Carmel, Inbal Ronen, Erel Uziel, Sivan Yogev, and Shila Ofek-Koifman.
+\newblock Personalized recommendation of social software items based on social relations.
+\newblock In \emph{Proceedings of the Third ACM Conference on Recommender Systems (RecSys)}, pages 53--60, 2009.
+\newblock \doi{10.1145/1639714.1639725}.
+
+\bibitem[Gy{\"o}ngyi et~al.(2004)Gy{\"o}ngyi, Garcia-Molina, and Pedersen]{gyongyi2004}
+Zolt{\'a}n Gy{\"o}ngyi, Hector Garcia-Molina, and Jan Pedersen.
+\newblock Combating web spam with {TrustRank}.
+\newblock In \emph{Proceedings of the 30th International Conference on Very Large Data Bases (VLDB 2004)}, pages 576--587, 2004.
+
+\bibitem[Haber and Stornetta(1991)]{haber1991}
+Stuart Haber and W.~Scott Stornetta.
+\newblock How to time-stamp a digital document.
+\newblock \emph{Journal of Cryptology}, 3\penalty0 (2):\penalty0 99--111, 1991.
+\newblock \doi{10.1007/BF00196791}.
+
+\bibitem[Haveliwala(2002)]{haveliwala2002}
+Taher~H. Haveliwala.
+\newblock Topic-sensitive {PageRank}.
+\newblock In \emph{Proceedings of the 11th International World Wide Web Conference (WWW 2002)}, pages 517--526, 2002.
+
+\bibitem[Hay et~al.(2008)Hay, Miklau, Jensen, Towsley, and Weis]{hay2008}
+Michael Hay, Gerome Miklau, David Jensen, Don Towsley, and Philipp Weis.
+\newblock Resisting structural re-identification in anonymized social networks.
+\newblock \emph{Proceedings of the VLDB Endowment}, 1\penalty0 (1):\penalty0 102--114, 2008.
+
+\bibitem[Hayek(1945)]{hayek1945}
+Friedrich~A. Hayek.
+\newblock The use of knowledge in society.
+\newblock \emph{American Economic Review}, 35\penalty0 (4):\penalty0 519--530, 1945.
+
+\bibitem[He et~al.(2026)He, Cai, Wu, Zheng, Jiang, et~al.]{he2026recursive}
+Lixuan He, Shengqu Cai, Fang Wu, Shikang Zheng, Liwei Jiang, et~al.
+\newblock Recursive collective intelligence: Emergence on an equal-budget ladder in multi-agent {LLM} systems.
+\newblock arXiv:2611.32606, 2026.
+
+\bibitem[Hong et~al.(2024)Hong, Zhuge, Chen, Zheng, Cheng, Zhang, Wang, Wang, Yau, Lin, Zhou, Ran, Xiao, Wu, and Schmidhuber]{hong2024metagpt}
+Sirui Hong, Mingchen Zhuge, Jonathan Chen, Xiawu Zheng, Yuheng Cheng, Ceyao Zhang, Jinlin Wang, Zili Wang, Steven Ka~Shing Yau, Zijuan Lin, Liyang Zhou, Chenyu Ran, Lingfeng Xiao, Chenglin Wu, and J{\"u}rgen Schmidhuber.
+\newblock {MetaGPT}: Meta programming for a multi-agent collaborative framework.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem[Hu et~al.(2026)Hu, Rong, and Van~Kleek]{hu2026dissociative}
+Botao~Amber Hu, Helena Rong, and Max Van~Kleek.
+\newblock Dissociative identity: Language model agents lack grounding for reputation mechanisms.
+\newblock arXiv:2605.30169; ACM FAccT 2026, 2026.
+
+\bibitem[Jeh and Widom(2003)]{jeh2003}
+Glen Jeh and Jennifer Widom.
+\newblock Scaling personalized web search.
+\newblock In \emph{Proceedings of the 12th International World Wide Web Conference (WWW 2003)}, pages 271--279, 2003.
+
+\bibitem[J{\o}sang and Ismail(2002)]{josang2002}
+Audun J{\o}sang and Roslan Ismail.
+\newblock The beta reputation system.
+\newblock In \emph{Proceedings of the 15th Bled Electronic Commerce Conference}, 2002.
+
+\bibitem[Kamvar et~al.(2003)Kamvar, Schlosser, and Garcia-Molina]{kamvar2003}
+Sepandar~D. Kamvar, Mario~T. Schlosser, and Hector Garcia-Molina.
+\newblock The {EigenTrust} algorithm for reputation management in {P2P} networks.
+\newblock In \emph{Proceedings of the 12th International World Wide Web Conference (WWW '03)}, pages 640--651, 2003.
+
+\bibitem[Kaufmann et~al.(2012)Kaufmann, Korda, and Munos]{kaufmann2012}
+Emilie Kaufmann, Nathaniel Korda, and R{\'e}mi Munos.
+\newblock Thompson sampling: An asymptotically optimal finite-time analysis.
+\newblock In \emph{Algorithmic Learning Theory (ALT)}, volume 7568 of \emph{Lecture Notes in Computer Science}, pages 199--213. Springer, 2012.
+
+\bibitem[Kim et~al.(2025)Kim, Gu, Park, Park, Schmidgall, et~al.]{kim2025scaling}
+Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, Samuel Schmidgall, et~al.
+\newblock Towards a science of scaling agent systems.
+\newblock arXiv:2512.08296, 2025.
+
+\bibitem[Klein and Leffler(1981)]{kleinleffler1981}
+Benjamin Klein and Keith~B. Leffler.
+\newblock The role of market forces in assuring contractual performance.
+\newblock \emph{Journal of Political Economy}, 89\penalty0 (4):\penalty0 615--641, 1981.
+\newblock \doi{10.1086/260996}.
+
+\bibitem[Kreps and Wilson(1982)]{kreps1982}
+David~M. Kreps and Robert Wilson.
+\newblock Reputation and imperfect information.
+\newblock \emph{Journal of Economic Theory}, 27\penalty0 (2):\penalty0 253--279, 1982.
+
+\bibitem[Kumar et~al.(2016)Kumar, Spezzano, Subrahmanian, and Faloutsos]{kumar2016}
+Srijan Kumar, Francesca Spezzano, V.~S. Subrahmanian, and Christos Faloutsos.
+\newblock Edge weight prediction in weighted signed networks.
+\newblock In \emph{Proceedings of the IEEE 16th International Conference on Data Mining (ICDM 2016)}, pages 221--230, 2016.
+\newblock \doi{10.1109/ICDM.2016.0033}.
+
+\bibitem[Li et~al.(2010)Li, Chu, Langford, and Schapire]{li2010}
+Lihong Li, Wei Chu, John Langford, and Robert~E. Schapire.
+\newblock A contextual-bandit approach to personalized news article recommendation.
+\newblock In \emph{Proceedings of the 19th International World Wide Web Conference (WWW 2010)}, pages 661--670, 2010.
+
+\bibitem[Li et~al.(2011)Li, Chu, Langford, and Wang]{li2011}
+Lihong Li, Wei Chu, John Langford, and Xuanhui Wang.
+\newblock Unbiased offline evaluation of contextual-bandit-based news article recommendation algorithms.
+\newblock In \emph{Proceedings of the 4th ACM International Conference on Web Search and Data Mining (WSDM 2011)}, pages 297--306, 2011.
+
+\bibitem[Ma et~al.(2008)Ma, Yang, Lyu, and King]{ma2008}
+Hao Ma, Haixuan Yang, Michael~R. Lyu, and Irwin King.
+\newblock {SoRec}: Social recommendation using probabilistic matrix factorization.
+\newblock In \emph{Proceedings of the 17th ACM Conference on Information and Knowledge Management (CIKM)}, pages 931--940, 2008.
+\newblock \doi{10.1145/1458082.1458205}.
+
+\bibitem[Maleki et~al.(2026)Maleki, Sainz, Legarda, and Santos-Grueiro]{maleki2026}
+Homayoun Maleki, Nekane Sainz, Jon Legarda, and Igor Santos-Grueiro.
+\newblock Identity amortization: Shared resources and the cost of sybil attacks.
+\newblock arXiv:2610.32685, 2026.
+
+\bibitem[Maram et~al.(2021)Maram, Malvai, Zhang, Jean-Louis, Frolov, Kell, Lobban, Moy, Juels, and Miller]{maram2021}
+Deepak Maram, Harjasleen Malvai, Fan Zhang, Nerla Jean-Louis, Alexander Frolov, Tyler Kell, Tyrone Lobban, Christine Moy, Ari Juels, and Andrew Miller.
+\newblock {CanDID}: Can-do decentralized identity with legacy compatibility, sybil-resistance, and accountability.
+\newblock In \emph{IEEE Symposium on Security and Privacy}, 2021.
+\newblock \doi{10.1109/SP40001.2021.00038}.
+
+\bibitem[{McKinsey \& Company}(2025)]{mckinsey2025agentic}
+{McKinsey \& Company}.
+\newblock The agentic commerce opportunity: How {AI} agents are ushering in a new era for consumers and merchants.
+\newblock \url{https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants}, 2025.
+\newblock QuantumBlack, October 2025.
+
+\bibitem[Moore and Moore(2026)]{moore2026b2a}
+Olivia Moore and Justine Moore.
+\newblock Welcome to the {B2A} economy: How agents buy.
+\newblock \url{https://www.a16z.news/p/welcome-to-the-b2a-economy-how-agents}, 2026.
+\newblock a16z, 23 November 2026; tests run with The Prompting Company.
+
+\bibitem[Narayanan and Shmatikov(2008)]{narayanan2008}
+Arvind Narayanan and Vitaly Shmatikov.
+\newblock Robust de-anonymization of large sparse datasets.
+\newblock In \emph{IEEE Symposium on Security and Privacy}, pages 111--125, 2008.
+\newblock \doi{10.1109/SP.2008.33}.
+
+\bibitem[Narayanan and Shmatikov(2009)]{narayanan2009}
+Arvind Narayanan and Vitaly Shmatikov.
+\newblock De-anonymizing social networks.
+\newblock In \emph{Proceedings of the 30th IEEE Symposium on Security and Privacy (S\&P 2009)}, pages 173--187, 2009.
+
+\bibitem[Page et~al.(1999)Page, Brin, Motwani, and Winograd]{page1999}
+Lawrence Page, Sergey Brin, Rajeev Motwani, and Terry Winograd.
+\newblock The {PageRank} citation ranking: Bringing order to the web.
+\newblock Technical Report 1999-66, Stanford InfoLab, November 1999.
+
+\bibitem[Qian et~al.(2024)Qian, Liu, Liu, Chen, Dang, Li, Yang, Chen, Su, Cong, Xu, Li, Liu, and Sun]{qian2024chatdev}
+Chen Qian, Wei Liu, Hongzhang Liu, Nuo Chen, Yufan Dang, Jiahao Li, Cheng Yang, Weize Chen, Yusheng Su, Xin Cong, Juyuan Xu, Dahai Li, Zhiyuan Liu, and Maosong Sun.
+\newblock {ChatDev}: Communicative agents for software development.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 15174--15186, 2024.
+
+\bibitem[Qian et~al.(2025)Qian, Xie, Wang, Liu, Zhu, Xia, Dang, Du, et~al.]{qian2025macnet}
+Chen Qian, Zihao Xie, YiFei Wang, Wei Liu, Kunlun Zhu, Hanchen Xia, Yufan Dang, Zhuoyun Du, et~al.
+\newblock Scaling large language model-based multi-agent collaboration.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem[{REP Labs}(2025)]{rep2025manifesto}
+{REP Labs}.
+\newblock The {REP} manifesto, 2025.
+\newblock URL \url{https://replabs.si/manifesto}.
+\newblock Position statement, version 1.0.
+
+\bibitem[Resnick and Sami(2007)]{resnick2007}
+Paul Resnick and Rahul Sami.
+\newblock The influence limiter: Provably manipulation-resistant recommender systems.
+\newblock In \emph{Proceedings of the 2007 ACM Conference on Recommender Systems (RecSys '07)}, pages 25--32, 2007.
+
+\bibitem[Resnick and Sami(2009)]{resnick2009}
+Paul Resnick and Rahul Sami.
+\newblock Sybilproof transitive trust protocols.
+\newblock In \emph{Proceedings of the 10th ACM Conference on Electronic Commerce (EC '09)}, pages 345--354, 2009.
+
+\bibitem[Resnick et~al.(2006)Resnick, Zeckhauser, Swanson, and Lockwood]{resnick2006}
+Paul Resnick, Richard Zeckhauser, John Swanson, and Kate Lockwood.
+\newblock The value of reputation on {eBay}: A controlled experiment.
+\newblock \emph{Experimental Economics}, 9\penalty0 (2):\penalty0 79--101, 2006.
+\newblock \doi{10.1007/s10683-006-4309-2}.
+
+\bibitem[Seradji and Fallah(2017)]{seradji2017}
+Shabnam Seradji and Mehran~S. Fallah.
+\newblock A {B}ayesian game of whitewashing in reputation systems.
+\newblock \emph{The Computer Journal}, 60\penalty0 (8):\penalty0 1223--1237, 2017.
+\newblock \doi{10.1093/comjnl/bxx018}.
+
+\bibitem[Shahidi et~al.(2025)Shahidi, Rusak, Manning, Fradkin, and Horton]{shahidi2025}
+Peyman Shahidi, Gili Rusak, Benjamin~S. Manning, Andrey Fradkin, and John~J. Horton.
+\newblock The {C}oasean singularity? {D}emand, supply, and market design with {AI} agents.
+\newblock NBER Working Paper 34468, National Bureau of Economic Research, 2025.
+
+\bibitem[Shapiro(1983)]{shapiro1983}
+Carl Shapiro.
+\newblock Premiums for high quality products as returns to reputations.
+\newblock \emph{The Quarterly Journal of Economics}, 98\penalty0 (4):\penalty0 659--679, 1983.
+
+\bibitem[Shin et~al.(2022)Shin, Lee, and Ok]{shin2022}
+Suho Shin, Seungjoon Lee, and Jungseul Ok.
+\newblock Multi-armed bandit algorithm against strategic replication.
+\newblock In \emph{Proceedings of the 25th International Conference on Artificial Intelligence and Statistics (AISTATS)}, volume 151 of \emph{Proceedings of Machine Learning Research}, pages 403--431, 2022.
+
+\bibitem[{Shopify}(2026)]{shopify2026bfcm}
+{Shopify}.
+\newblock Entrepreneurship in action: {Shopify} merchants power \$18.1 billion in sales over {Black Friday Cyber Monday}.
+\newblock \url{https://www.shopify.com/news/bfcm-data-2026}, 2026.
+\newblock Company release, 1 December 2026; data stated to be approximate and unaudited.
+
+\bibitem[Spence(1973)]{spence1973}
+Michael Spence.
+\newblock Job market signaling.
+\newblock \emph{Quarterly Journal of Economics}, 87\penalty0 (3):\penalty0 355--374, 1973.
+
+\bibitem[Stigler(1961)]{stigler1961}
+George~J. Stigler.
+\newblock The economics of information.
+\newblock \emph{Journal of Political Economy}, 69\penalty0 (3):\penalty0 213--225, 1961.
+\newblock \doi{10.1086/258464}.
+
+\bibitem[Tadelis(1999)]{tadelis1999}
+Steven Tadelis.
+\newblock What's in a name? {R}eputation as a tradeable asset.
+\newblock \emph{American Economic Review}, 89\penalty0 (3):\penalty0 548--563, 1999.
+
+\bibitem[Tedeschi(2026)]{tedeschi2026agentic}
+Ernie Tedeschi.
+\newblock The agentic story on the eve of the 2026 holiday season.
+\newblock \url{https://x.com/ernietedeschi/status/2123852064027471901}, 2026.
+\newblock Article on X, 20 November 2026; Stripe Link data, index without dollar volumes.
+
+\bibitem[Thomas et~al.(2013)Thomas, McCoy, Grier, Kolcz, and Paxson]{thomas2013}
+Kurt Thomas, Damon McCoy, Chris Grier, Alek Kolcz, and Vern Paxson.
+\newblock Trafficking fraudulent accounts: The role of the underground market in {Twitter} spam and abuse.
+\newblock In \emph{Proceedings of the 22nd USENIX Security Symposium}, pages 195--210, 2013.
+
+\bibitem[Thomas et~al.(2014)Thomas, Iatskiv, Bursztein, Pietraszek, Grier, and McCoy]{thomas2014}
+Kurt Thomas, Dmytro Iatskiv, Elie Bursztein, Tadek Pietraszek, Chris Grier, and Damon McCoy.
+\newblock Dialing back abuse on phone verified accounts.
+\newblock In \emph{Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS)}, 2014.
+\newblock \doi{10.1145/2660267.2660321}.
+
+\bibitem[{TLSNotary contributors}(2026)]{tlsnotary}
+{TLSNotary contributors}.
+\newblock {TLSNotary}: proofs of data from any {TLS} session.
+\newblock \url{https://tlsnotary.org}, 2026.
+
+\bibitem[Todd(2016)]{todd2016}
+Peter Todd.
+\newblock {OpenTimestamps}: Scalable, trust-minimized, distributed timestamping with {Bitcoin}.
+\newblock \url{https://petertodd.org/2016/opentimestamps-announcement}, 2016.
+
+\bibitem[Toma{\v{s}}ev et~al.(2025)Toma{\v{s}}ev, Franklin, Leibo, Jacobs, Cunningham, Gabriel, and Osindero]{tomasev2025virtual}
+Nenad Toma{\v{s}}ev, Matija Franklin, Joel~Z. Leibo, Julian Jacobs, William~A. Cunningham, Iason Gabriel, and Simon Osindero.
+\newblock Virtual agent economies.
+\newblock arXiv:2509.10147, 2025.
+
+\bibitem[{Visa}(2026)]{visa2026trust}
+{Visa}.
+\newblock New {Visa} research finds consumer trust is accelerating the path to agentic commerce.
+\newblock \url{https://investor.visa.com/news/news-details/2026/New-Visa-Research-Finds-Consumer-Trust-is-Accelerating-the-Path-to-Agentic-Commerce/default.aspx}, 2026.
+\newblock Press release, 9 September 2026; Harris Poll omnibus, fielded 26 to 28 May 2026, 2,065 US consumers; the payment question was asked of 1,028 to 1,034 per brand tested.
+
+\bibitem[{Visa} and {Artemis}(2026)]{visa2026agentic}
+{Visa} and {Artemis}.
+\newblock Agentic payments from the ground up.
+\newblock \url{https://www.visa.com/en-us/thought-leadership/innovation/agentic-payments-from-the-ground-up}, 2026.
+\newblock July 2026; onchain data as of 21 April 2026.
+
+\bibitem[Wang et~al.(2008)Wang, Audibert, and Munos]{wang2008}
+Yizao Wang, Jean-Yves Audibert, and R{\'e}mi Munos.
+\newblock Algorithms for infinitely many-armed bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems 21 (NeurIPS 2008)}, pages 1729--1736, 2008.
+
+\bibitem[Xiong et~al.(2026)Xiong, Li, Wei, Wang, Knottenbelt, and Wang]{xiong2026}
+Xihan Xiong, Zelin Li, Wei Wei, Qin Wang, William Knottenbelt, and Zhipeng Wang.
+\newblock Can trustless agents be trusted? {A}n empirical study of the {ERC-8004} decentralized {AI} agent ecosystem.
+\newblock arXiv:2606.26028, 2026.
+
+\bibitem[Yang et~al.(2011)Yang, Wilson, Wang, Gao, Zhao, and Dai]{yang2011}
+Zhi Yang, Christo Wilson, Xiao Wang, Tingting Gao, Ben~Y. Zhao, and Yafei Dai.
+\newblock Uncovering social network sybils in the wild.
+\newblock In \emph{Proceedings of the ACM Internet Measurement Conference (IMC)}, pages 259--268, 2011.
+\newblock \doi{10.1145/2068816.2068841}.
+
+\bibitem[Yu et~al.(2006)Yu, Kaminsky, Gibbons, and Flaxman]{yu2006}
+Haifeng Yu, Michael Kaminsky, Phillip~B. Gibbons, and Abraham Flaxman.
+\newblock {SybilGuard}: Defending against sybil attacks via social networks.
+\newblock In \emph{Proceedings of ACM SIGCOMM 2006}, pages 267--278, 2006.
+
+\bibitem[Yu et~al.(2008)Yu, Gibbons, Kaminsky, and Xiao]{yu2008}
+Haifeng Yu, Phillip~B. Gibbons, Michael Kaminsky, and Feng Xiao.
+\newblock {SybilLimit}: A near-optimal social network defense against sybil attacks.
+\newblock In \emph{Proceedings of the 2008 IEEE Symposium on Security and Privacy}, pages 3--17, 2008.
+
+\bibitem[Zhang et~al.(2020)Zhang, Maram, Malvai, Goldfeder, and Juels]{zhang2020deco}
+Fan Zhang, Deepak Maram, Harjasleen Malvai, Steven Goldfeder, and Ari Juels.
+\newblock {DECO}: Liberating web data using decentralized oracles for {TLS}.
+\newblock In \emph{Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS)}, 2020.
+\newblock \doi{10.1145/3372297.3417239}.
+
+\bibitem[Zhou et~al.(2006)Zhou, Huang, and Sch{\"o}lkopf]{zhou2006}
+Dengyong Zhou, Jiayuan Huang, and Bernhard Sch{\"o}lkopf.
+\newblock Learning with hypergraphs: Clustering, classification, and embedding.
+\newblock In \emph{Advances in Neural Information Processing Systems 19 (NIPS 2006)}, pages 1601--1608, 2006.
+
+\end{thebibliography}

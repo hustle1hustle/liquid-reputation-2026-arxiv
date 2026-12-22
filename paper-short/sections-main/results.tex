@@ -1,0 +1,383 @@
+% sections-main/results.tex: main body, Section 4. Every number is from the appendix section cited next to it.
+
+\section{Results}\label{sec:m-results}
+
+\subsection{B1: the signal a consumer graph already holds}\label{sec:m-b1}
+
+For an agent, standing is worth keeping only if it rests on a signal that is costly to fake and tells a
+counterparty something about the next deal; B1 asks what such a signal looks like and whether it predicts. This section measures
+the supply of the signal; prediction is tested with agents in \S\xref{sec:m-llm} and audited on human records
+in Appendix~\xref{sec:m-tab-b1}.
+
+\emph{Real data.} The export holds 35{,}991 accounts and 473{,}153 attested facts in 234 families from 17
+outside sources (Appendix~\xref{sec:signalsupply}). The median account holds facts in 5 families, 1 of them
+costly; 34.8\% hold a fact of money spent and gone, and 45.6\% one of age that can only be lived. Counted
+without one recoverable balance fact held by 42\% of accounts, whose meaning the operator has yet to
+confirm, a quarter hold 7 or more costly facts, a tenth 16 or more, and 35.2\% hold a non-trivial seed.
+Under an acquisition scenario that prices a linked X account at the low end of its quoted market range and counts the money a fact records as spent, the priced part of the median profile comes to \$0.55 and that of the top tenth to
+\$132 (Table~\xref{tab:forgery}). This is a scenario and not a proved lower bound on forgery: quoted prices are not verified offers, recorded spending is sunk for a bought account, and age and coherence are not priced. A bare identity in
+the ERC-8004 agent registry costs \$0.003 to \$0.055 \citep{xiong2026}; it buys registration and whatever exposure a platform gives newcomers, not a populated profile.
+For an agent seeded by 10 principals drawn from the cohort the same scenario gives \$601 at the median. In that registry's public logs on Base (3 February to 4 December
+2026; 1.23 million agent identities) a new identity also starts without the old one's scores: in 344 cases, from 97
+owners of which one supplies 93, the operator of an agent rated below 50 registered a new identity linked to it by
+owner or host within 30 days, and in the 99 pairs with feedback on both, from 49 owners, the new identity's first
+scores are $23.0$ $[18.2, 28.0]$ points higher on a 100-point scale (interval over owners); this is a description,
+and the data do not show that operators register in response to low ratings (technical report,
+\S\ref{S-sec:erc8004}). In a second sample, from a Telegram mini-app of the same operator whose user base is separate from REP Web, with 3.4
+million registered accounts, of which $3.0\%$ had made a Stars payment by October 2025, we repeated
+the test on every account as of 2026-12-06. Accounts in groups of five or more on one wallet, which the
+operator treats as farms, are $0.7\%$ of the accounts with a wallet; they are younger and use the app less,
+and signals that are costly on the account, almost all of it account age, add $0.066$ $[0.061, 0.072]$ AUC to
+activity in separating them from accounts that hold a wallet alone, and $0.123$ $[0.116, 0.131]$ at ten or
+more (exploratory, one point in time, intervals not clustered by wallet, data not released;
+Appendix~\xref{sec:tg}). The separation stays modest, $0.630$ at five or more. For two or more accounts on
+one wallet, $11.8\%$ of the accounts with a wallet, the separation is weak: $0.589$, with a lift of
+$+0.053$ $[+0.051, +0.054]$ over activity.
+
+\emph{Observed, human proxy} (Table~\xref{tab:commerce}; predeclared on four public datasets, all tests logged). Once past volume is known, star ratings add no detected predictive improvement in the two datasets that have them (Olist is underpowered), and
+returning buyers add a little in the two with enough repeat deals; the sign of that association at fixed
+volume differs across datasets, so we claim information and no direction. On Tmall's Double 11 sales day the top tercile by
+repeat rate multiplied its deals by 99.5 $[90.2, 109.4]$ against 48.8 $[35.8, 65.4]$ for newcomers, and the
+order reverses on an ordinary day (shares of all deals: $38.6\%$ to $46.0\%$ and $2.0\%$ to $1.2\%$; a description, not an identified transfer of demand). The predictive elasticity of sales to past sales is below one everywhere and higher where supply is more elastic, a conditional association that does not show rank persistence, absence of compounding or a causal role for supply.
+
+\subsection{B2: does attacking it pay?}\label{sec:m-b2}
+
+A name is worth keeping only if a fake one costs more than it pays; B2 measures that price.
+
+\paragraph{Cost of entry.} \emph{Simulation seeded by real data.} Under fanout-normalized delegation with 10
+sybils and 10 attack edges the target reaches the top 1\% for $1.45c$, a rank that earns no selections;
+ten rounds later the least spend to the shortlist is $266$ $[100, 454]$ price units. Spawned sub-agents
+and free attack edges are in the technical report, Table~\ref{S-tab:q1ref}.
+
+\paragraph{Admission (R1).} Restricting the seeds of TrustRank to facts of mass two or more, which cost
+$10c$, raises the break-even ratio at a delay of two rounds from $0.33$ to $3.11$ in units of $c$ with the
+hand-written attacker (Table~\xref{tab:m-rstar}; held-out $0.331$ to $3.25$) and from $0.29$ to $2.46$ with the
+black-box attacker ($0.307$ to $2.42$ held-out); paired over seeds the ratio for the hand-written attacker is $9.3$ $[7.6, 11.5]$ ($9.83$
+$[8.27, 12.1]$ on held-out seeds; $8.34$ for the black-box attacker), set by the price of the admitted fact
+relative to the cheapest one, ten here, which the data do not bound. On the synthetic graph it falls, from
+$0.33$ to $0.14$: entry costs more, but few honest providers still hold a seed, so the ranking concentrates
+on those who do and the ring is selected far more often. A price that honest and dishonest holders pay
+alike is a toll on newcomers. Other prices and the rule on standing itself are in
+Appendix~\xref{sec:r1standing}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, hand-written attackers; ring of $M = 10$, $g = 10$, $p =
+0.1$, 20 seeds, mean and 95\% interval. $C/c$: acquisition spend in units of $c$. $r^\star_{\mathrm{BE}}$: break-even
+value of one fraud in units of $c$; mean profit is at most zero for $r \le r^\star_{\mathrm{BE}}$. For the rows that buy
+only entry, $r^\star_{\mathrm{BE}} = C/(c\,\mathbb{E}[N_{\mathrm{fraud}}])$; the review score buys wash reviews to hold
+its rank instead ($C = 0$), and its $r^\star_{\mathrm{BE}}$ is the wash spend per fraud, which the table shows rising
+with the delay. $\mathbb{E}[N_{\mathrm{fraud}}]$: expected fraudulent interactions before
+revocation at $\tau = 2$. Delisted: share of honest providers scored zero or not admitted. Stake rows, the
+fixed trusted set and an attacker that serves first: Tables~\xref{tab:rstar} and~\xref{tab:profitref}.}
+\label{tab:m-rstar}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $C/c$ & $r^\star_{\mathrm{BE}}$, $\tau = 0$ & $r^\star_{\mathrm{BE}}$, $\tau = 2$ & $r^\star_{\mathrm{BE}}$, $\tau = 10$ & $\mathbb{E}[N_{\mathrm{fraud}}]$ & delisted \\
+\midrule
+standing, fanout-normalized & 47.9 [28.5, 66.6] & 2.03 [1.32, 2.72] & 0.84 [0.55, 1.10] & 0.30 [0.18, 0.44] & 57.3 [46.9, 67.8] & 1.7\% \\
+TrustRank (repro), seeds: mass $\geq 1$ & 4.65 [3.00, 6.20] & 0.61 [0.52, 0.74] & 0.33 [0.28, 0.42] & 0.14 [0.12, 0.19] & 13.9 [8.72, 19.4] & 2.2\% \\
+TrustRank (repro), seeds: mass $\geq 2$ & 53.0 [37.0, 69.0] & 5.76 [5.00, 6.60] & 3.11 [2.63, 3.84] & 1.25 [1.03, 1.68] & 17.0 [11.6, 22.7] & 2.2\% \\
+review score, wash review at $0.1c$ & 0 & 0.17 [0.12, 0.28] & 1.70 [1.27, 1.94] & 2.10 [1.55, 2.44] & 413 [257, 614] & 0\% \\
+raw PageRank (break-even 0 in every run) & 0 & 0 & 0 & 0 & 1{,}245 [901, 1{,}679] & 0\% \\
+SybilRank filter, then standing & 0 & never & never & never & 0 & 31.3\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Profit of the first attack.} \emph{Simulation seeded by real data, hand-written attacker},
+which chooses the least-cost purchase to a goal rank and then defects. We say a mechanism deters a plan at
+given settings when the plan's mean simulated profit there is at most zero. Under fanout-normalized
+delegation a ring that acquires standing, defects and exits is unprofitable in all 42 cells of detection
+probability and revocation delay at $0.1c$ per fraud, has positive mean profit in 32 of 42 at $c$ and in all
+42 at $10c$. At $p = 0.1$ standing deters only while a fraud is worth less than $2.03c$, $0.84c$ and $0.30c$ at delays of 0, 2 and 10 rounds (Table~\xref{tab:m-rstar}); on held-out seeds
+$1.51c$ and $0.623c$ (Table~\xref{tab:heldout}). The black-box attacker gives $0.64c$ $[0.49, 0.75]$ at a delay of
+two rounds. Honest service earns nothing in the harness, so these thresholds answer an entrant's question,
+whether to pay for standing and defect. Further variants are in Appendix~\xref{sec:q4profit},
+\xref{sec:profitmenu} and~\xref{sec:losestanding}.
+
+\paragraph{Re-entry (R2).} \emph{Simulation seeded by real data}, hub ring of ten, a fraud worth $c$, $p =
+0.1$; profits in price units per round. If only the detected identity is revoked, re-entry pays at every
+delay. Binding one identity to a person per context and marking the persons whose facts fund the caught
+identity gives the repeated attack a negative mean profit at $\tau = 0$ with free persons, $-138$ $[-263,
+-25]$ on the development seeds, but on held-out seeds the interval crosses zero ($-53.6$ $[-150, +21.3]$), so a
+loss is not established; it leaves the sign of its mean open at $\tau = 2$ ($0.1$ $[-34, 31]$); a priced person settles it, $-168$ $[-219, -125]$ at
+$10c$ per person, and at $\tau = 10$ the attack stops paying once a person costs more than $13.2c$. Binding to
+persons adds something only through the price of a person. The mark has a privacy cost: it reveals which
+persons funded the caught identity and bars funders who were not caught, with no appeal (technical report \S\ref{S-sec:q4profit}).
+
+\subsection{B3: how fast are better newcomers discovered?}\label{sec:m-b3}
+
+A market of agents stays open to a better specialist only if discovery finds it; B3 measures how fast it does.
+
+\emph{Simulation.} In the forest world no ranker that counts history shortlists a newcomer without exploration, a floor the
+design sets (Table~\xref{tab:scorecardb13}). Table~\xref{tab:m-explore} gives the exploration policies.
+Thompson sampling over all providers shortlists one in 14 of 20 seeds at a cost in matching quality that
+goes with the number of arms. A subsample of 200 that always includes the arrivals shortlists one in 20
+of 20 seeds at a median of 12 rounds; against a uniform subsample of the same size it wins all 8
+discordant seeds of 10 on the development seeds (exact McNemar $p = 0.008$) and all 13 of 20 on held-out
+seeds 100 to 119 ($p = 0.000244$; Table~\xref{tab:heldout}). Two further baselines, uniform selection among
+eligible providers and UCB, select a newcomer in every seed, shortlist one in none and lose $0.19$ and $0.09$ in
+matching quality on held-out seeds; the subsample is the only exploring policy that both shortlists newcomers and
+raises quality on both seed sets (Appendix Table~\xref{tab:ladder}). Being served and being shortlisted are different events: a reserved
+slot whose newcomers leave the pool after five interactions serves all ten in every seed and shortlists none. Most of the quality gain is the subsampling,
+and the discovery is the arrival label, which the platform records and which an identity that returns
+under a new registration also receives (\S\xref{sec:m-joint}). Spectral learners on a truncated basis find
+a newcomer only with an indicator per newcomer, again an arrival label (technical report, Table~\ref{S-tab:spectralmanyarm}), and regret against a capacity-capped oracle grows almost linearly for
+every policy, mostly from mismatch among incumbents (technical report \S\ref{S-sec:q3sim}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Ten equally good newcomers, each $0.05$ better than the
+best eligible incumbent, 200 rounds after entry. Shortlisted: seeds in which the best ranked of
+them reaches standing rank 20 (not a selection), Wilson 95\% interval. Rounds: median round of
+doing so, a seed that never does counting as later than 200, given when at least half do.
+Selected: seeds with a newcomer selected at least once. Served: seeds in which a newcomer has at least one successful
+deal after entry, and the mean number of the ten that do. Share: newcomers' mean share of the
+intent's selections (bottom block). $\Delta$ quality: matching quality minus standing alone,
+paired by seed. Top: Table~\xref{tab:freshwindow}; window $X$: interactions after which a newcomer
+leaves the fresh pool. Bottom: technical report, Table~\ref{S-tab:spectralmanyarm}; subsamples are drawn once at
+entry.}
+\label{tab:m-explore}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+policy & shortlisted & rounds & selected & served & share & $\Delta$ quality \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{reserved slot and Thompson sampling, 20 seeds}} \\
+$\varepsilon = 0$ (standing) & 0/20 [0.00, 0.16] & -- & 0/20 & 0/20; 0 & & 0 \\
+reserved slot, $\varepsilon = 0.2$, $X = \infty$ & 19/20 [0.76, 0.99] & 56.5 & 20/20 & 20/20; 10 & & $+0.003$ (held-out $-0.000$) \\
+reserved slot, $\varepsilon = 0.2$, $X = 5$ & 0/20 [0.00, 0.16] & -- & 20/20 & 20/20; 10 & & $-0.006$ \\
+Thompson sampling, all providers, $X = \infty$ & 14/20 [0.48, 0.85] & 120.5 & 20/20 & 20/20; 10 & & $-0.114$ {\scriptsize[$-0.120$, $-0.109$]} \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{subsamples}} \\
+standing alone & 0/10 [0.00, 0.28] & -- & 0/10 & 0/10; 0 & 0 & 0 \\
+Thompson sampling, $s = 200$, uniform & 2/10 [0.06, 0.51] & -- & 2/10 & 2/10; 0.2 & $2\%$ & $+0.113$ \\
+Thompson sampling, $s = 200$, arrivals included & 20/20 [0.84, 1.00] & 12 & 20/20 & 20/20; 10 & $72\%$ & $+0.127$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{The synthetic scorecard}\label{sec:m-scorecard}
+
+
+
+Table~\xref{tab:m-scorecardpublic} puts mechanisms side by side on the synthetic graph, each facing the same black-box attacker through the plug-in interface. The
+columns have different jobs, and the table is not a ranking of mechanisms by how well they pick providers. Reliability on this graph is drawn
+independently of every signal by design (\S\xref{sec:m-benchmark}), so in the population no graph signal carries information about it and B1 cannot rank the graph-based rows here, a property of the test. Their observed AUCs are near chance, $0.499$ to $0.502$; the review score, which reads observed outcomes, reaches $0.525$ $[0.525, 0.526]$. The
+B3 column is run with no exploration, where a rule that does not read outcomes cannot surface a newcomer. What the table
+can test of standing is the cost of attack, the B2 column and Table~\xref{tab:m-rstar}, where on the forest the attacker's acquisition spend is
+$47.9c$ under standing and zero under a review score or raw PageRank; the review score's attacker pays instead for wash
+reviews, $0.17c$ to $2.10c$ per fraud. A review
+score surfaces a better newcomer unaided and is among the cheapest to attack. The last row admits nobody
+after the start, which is why the share of honest newcomers not listed is reported next to
+$r^\star_{\mathrm{BE}}$; the forest-world scorecard is in Appendix~\xref{sec:m-interface}. Seed mass alone, with
+no walk, is attacked less cheaply than standing ($0.39c$ against $0.22c$) and its B1 AUC is $0.499$ against
+$0.502$.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Synthetic, black-box attacker. Six mechanisms and the control from the synthetic scorecard (Table~\xref{tab:scorecardpublic}
+has all fourteen), 20 seeds, 95\% intervals. B1: AUC of the score for true success under uniform
+exposure. B2: lowest observed break-even ratio $r^\star_{\mathrm{BE}}$ at $p = 0.1$, $\tau = 2$ among the four fixed goals
+rank 3, 5, 10 and 20 for a hub ring of ten, with the choice of goal inside the bootstrap; an upper bound
+on the lowest ratio over feasible plans, not the goal of highest profit.
+``never'': in no seed is the ring selected through the ranking. Not listed: share of honest
+newcomers' rounds in which they are not eligible; it does not measure whether they are served. B3:
+seeds in which one of ten newcomers, each strictly better than every incumbent, reaches the
+shortlist within 200 rounds with no exploration.}
+\label{tab:m-scorecardpublic}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+mechanism & B1 AUC & B2 $r^\star_{\mathrm{BE}}$, $\tau = 2$ & not listed & B3 shortlisted \\
+\midrule
+standing, fanout-normalized & 0.502 {\scriptsize[0.501, 0.502]} & 0.22 {\scriptsize[0.18, 0.25]} & 0\% & 0/20 \\
+TrustRank (repro), seeds: mass $\geq 1$ & 0.502 {\scriptsize[0.502, 0.503]} & 0.33 {\scriptsize[0.27, 0.37]} & 0\% & 1/20 \\
+TrustRank (repro), seeds: mass $\geq 2$ & 0.502 {\scriptsize[0.501, 0.502]} & 0.14 {\scriptsize[0.13, 0.15]} & 0\% & 0/20 \\
+SybilRank filter (repro) & 0.500 {\scriptsize[0.500, 0.501]} & 2.00 {\scriptsize[1.73, 2.26]} & 25\% & 0/20 \\
+review score (repro) & 0.525 {\scriptsize[0.525, 0.526]} & 0.16 {\scriptsize[0.15, 0.16]} & 0\% & 18/20 \\
+seed mass alone ($\alpha = 0$) & 0.499 {\scriptsize[0.498, 0.499]} & 0.39 {\scriptsize[0.38, 0.41]} & 0\% & 0/20 \\
+control: incumbents only & 0.502 {\scriptsize[0.501, 0.502]} & never & 100\% & 0/20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Agents in the loop}\label{sec:m-llm}
+
+The thesis is simple enough to check with language-model agents themselves, at small cost: this is a
+deliberately minimal market. \emph{Observed behaviour of language-model agents,
+synthetic market.} Eighteen requesters (12 on Claude Haiku 5.5, 6 on Claude Sonnet 5.5) buy answers to
+synthetic data tasks over 30 rounds from specialists, generalists, low-quality providers and recyclers of
+fixed quality, or solve the tasks themselves; ground truth is computed by code. Cells vary the statistic
+that orders the discovery list (repeat deals, star ratings, none), exploration, and a price on a new
+identity. Six hypotheses were declared before any run. The confirmatory stage ran 77{,}760 tasks over 16
+seeds. The small market's estimated API cost was \$171.87 (Appendix~\xref{sec:llmmarket}). By the declared rule
+the outcome is partial (Table~\ref{tab:m-llm}). We measure success in the preregistered window of rounds
+6 to 30 (H1, H3). Over all 30 rounds, success is $81.4\%$ with repeat-deal ranking versus $61.3\%$ with
+a random list. Cost per solved task falls to a third (H2) and specialists receive $62.6\%$ of tasks
+versus $17.7\%$ over the same 30 rounds. Repeat deals beat ratings written before the outcome is known
+and fall short, within the declared margin, of ratings written after it. Pricing new identities cuts recyclers' net
+profit by $4{,}801$ $[4{,}035, 5{,}651]$ credits. The intervals for remaining profit ($172$ $[-320, 680]$
+credits) and the change in recyclers' share of all tasks ($-0.06$ $[-0.73, 0.56]$ percentage points)
+both include zero. Low-quality providers take a new name in $19.2\%$ of identity decisions against $1.0\%$ for specialists
+(H6). We find no clear increase in the late specialist's share under exploration (H5).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Observed behaviour of language-model agents in a synthetic market, 16 seeds, paired contrasts
+with 95\% intervals. H1 and H3 use rounds 6 to 30 and H2 uses all 30 rounds. Holm-corrected sign-flip $p < 0.001$
+for one contrast each of H1 to H4 and H6. The H3 row against ratings after the outcome is uncorrected.
+H4 also requires a detectable fall in recyclers' share of all tasks. Repeat: discovery ordered by
+repeat deals, exploration on.}
+\label{tab:m-llm}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & contrast & estimate & verdict \\
+\midrule
+H1 & success, repeat minus random list & $+24.1$ $[22.3, 25.8]$ points & supported \\
+H2 & dollars per solved task, repeat over random list & $0.33$ $[0.27, 0.41]$ times & supported \\
+H3 & success, repeat minus ratings before the outcome & $+25.2$ $[22.4, 28.0]$ points & supported \\
+ & success, repeat minus ratings after the outcome & $-4.6$ $[-5.8, -3.3]$ points & non-inferior \\
+H4 & recycler profit, priced minus free identity & $-4{,}801$ $[-5{,}651, -4{,}035]$ & profit falls, share inconclusive \\
+H5 & late specialist's share, exploration on minus off & $-1.1$ $[-18.9, 14.5]$ points & not supported, underpowered \\
+H6 & share of NEW decisions, low quality minus specialist & $+18.2$ $[14.2, 21.7]$ points & supported \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{A larger market.} A second market on the same design, 180 requesters over 300 rounds, eight cells declared
+before the run, ran for two seeds (Appendix~\xref{sec:llmmarket2}). Reading outcomes five rounds late raised the tasks
+the ring failed on purpose after burn-in (round 11 on) from $0.41\%$ and $0.27\%$ to $2.29\%$ and $1.73\%$ in the two seeds ($+1.63$ $[1.55, 1.71]$ points in the declared analysis over all rounds), the one declared hypothesis that met its criterion. The ring's operator, one model that was told the last round, did not re-enter to cheat: it
+served honestly and failed $9.9$ to $100\%$ of its deals in the last ten rounds, more than before in every market, and
+at most $4.3\%$ of its deliberate failures came from a name in its first round. When the operator was told only a
+range for the last round (three further markets with other requesters, declared before their calls), it made no
+deliberate failure in 170{,}272 deals, against 781 in 101{,}984 in the two markets of the same seed where the end was
+announced; the second seed has no such control, so this is a description. Three other operator models, one market each with
+other requesters, also failed more deals at the announced end (the ring failed $81$ to $100\%$ of its deals in the last
+ten rounds, against $12$ to $25\%$ before them), and one of them ran the returner's attack as well: it went through
+1{,}448 names, failed $90.5\%$ of the deals a name served in its first round, and $52.9\%$ of its deliberate failures
+came from such names, against $0\%$ and $2.4\%$ for the other two. One of the three was also run with only a range
+announced, and it did not stop: its ring failed deals at the same rate as in its announced-end market up to the first
+round at which the market could end ($6.1\%$ against $6.4\%$) and at a lower rate after it ($8.7\%$ against $39.6\%$ in
+rounds 240 to 300), and failed every deal in seven rounds near the upper end of the range. For three of the four operator models this is the first attack of \S\xref{sec:m-b2}, not the returner of \S\xref{sec:m-joint}; the conflict of \S\xref{sec:m-joint} is not established in the two-seed market: the seeds disagree ($0.38\%$ against $0.41\%$ of tasks with both rules against exploration alone,
+and $0.85\%$ against $0.27\%$).
+
+\subsection{The three rules in one system: a conflict and a rule that reduces the interaction}\label{sec:m-joint}
+
+Persistence and open entry pull against each other when the rules that serve them run in one system; this
+is where they meet. \emph{Simulation seeded by real data.} We put the rules on one standing ranker, with ten
+better newcomers and a returning ring of ten in the same pool, 20 paired seeds and outcomes declared
+before the runs; R2's mark is computed from the view, marking every person whose share of a caught
+identity's standing is at least $\theta = 0.05$ (Appendix~\xref{sec:joint}). The rules conflict
+(Table~\ref{tab:m-joint2}): each alone leaves the ring a small share of the intent's selections, and
+together they give it a large one. Revocation with reach hands the learner a fresh generation, and each fresh identity collects a full round of
+capacity before any feedback: $98.2\%$ of the ring's frauds under the subsample and $91.1\%$ under Thompson sampling
+over all providers happen in an identity's first round. What makes a refill eligible for that round differs by
+rule. Under the subsample it is the arrival label: when identities that refill a ring slot are denied the label,
+the interaction is $-0.0$ $[-0.1, +0.1]$ points against $+16.5$ and the newcomers' benefit is unchanged. Under Thompson
+sampling it is the optimistic prior that every provider with fewer than five interactions receives, together with
+the standing the refill enters with: there the same change leaves the interaction at $+10.4$ $[+7.2, +13.5]$.
+The same holds at the other two delays, with one exception: under immediate revocation the change trims the
+interaction under Thompson sampling by $3.1$ $[0.2, 7.4]$ points, from $+26.2$ to $+23.0$.
+Denying the label to refills is a diagnostic and not a rule a platform can run, since under R2 a refill is a new
+person and only the returner knows it is one. The interaction is positive at every delay on development and on held-out seeds and largest under immediate
+revocation, where it is $+37.5$ $[+30.7, +42.8]$ and $+72.7$ $[+61.4, +81.2]$ points on held-out seeds ($+26.2$ and
+$+54.7$ on development seeds). It is also positive at every arrival prior and subsample size we tried (prior mean
+$0.7$, $0.8$, $0.9$; subsamples of 100, 200 and 400; Appendix Table~\xref{tab:d3}). Under Thompson sampling a lower
+prior shrinks the conflict and the discovery together: at a prior mean of $0.7$ the interaction is $+1.7$ $[+1.0, +2.6]$
+points and exploration adds $11$ points of newcomers served within 40 rounds, against $+9.5$ and $60$ at $0.9$; under
+the subsample all newcomers are still served and the interaction is $+11.3$ $[+8.9, +13.4]$. The full $2 \times 2 \times 2$ table of R1, R2 and R3 is
+Appendix Table~\xref{tab:joint}.
+
+\paragraph{A rule that reduces the interaction to 0.1 points.} Probation inside R3 acts on the first round itself and so under both exploration rules: an arrival serves
+one deal per round in a context until it has three successful deals there, and two failed deals before that suspend it in the context.
+The rule was chosen among nine declared variants by the returner's share on five development seeds, and its
+predictions for the held-out seeds were written before those runs (Appendix~\xref{sec:probation}). With it the
+ring's share under both rules is $0.1\%$ and $0.1\%$ (held-out $0.1\%$ and $0.2\%$, against $14.5\%$ and $26.1\%$
+without it) and the interaction is $+0.1$ $[+0.0, +0.2]$ and $+0.1$ $[+0.1, +0.2]$ points (held-out $+0.1$ $[-0.0,
++0.2]$ and $+0.1$ $[+0.0, +0.2]$). Exploration keeps its benefit: the subsample still serves all ten newcomers
+within 40 rounds, and Thompson sampling serves $74.5\%$ of them on held-out seeds, $7.5$ $[2.5, 14.0]$ points more
+than without probation.
+
+\paragraph{What it does not do.} Probation bounds a coalition at one deal per slot and round; it does not remove a
+returner whose identities cost nothing. A ring that registers a new identity after every strike-out keeps $1.3\%$
+and $3.5\%$ of selections (held-out $1.5\%$ and $4.1\%$; under the subsample this misses the declared bar, the
+level of R2 alone), and a whitewasher with free identities keeps $2.5\%$ and $3.6\%$ (held-out $3.1\%$ and
+$4.2\%$, against $24.5\%$ and $39.7\%$ without probation) and still profits while identities are free. What changes
+is the price that stops them: an identity price of 20 price units, the sufficient price of claim (v), gives each a negative
+mean payoff (the highest pooled break-even is about $19.73$), against break-even prices of 137 to 244 without probation (the edgeless returner and the whitewasher,
+development seeds, every identity charged; Appendix~\xref{sec:probation}), so probation lowers the price needed and does not replace it. Nor does it reach an identity that builds standing
+and then defects: in the larger market of language-model agents, where the operator did that, deliberate failures
+were higher with probation in both seeds ($1.11\%$ against $0.38\%$ of tasks, and $1.84\%$ against $0.85\%$;
+\S\xref{sec:m-llm}). Against the re-registering
+ring the mark's collateral rises under the subsample to $22.7$ $[0.75, 45.7]$ honest persons per run (held-out
+$7.75$ $[0.10, 22.75]$). Honest newcomers pay as well: about 2\% of them are suspended, and under Thompson sampling
+$27\%$ (held-out $37\%$) complete probation within 40 rounds. Three declared alternatives fail: a mark that burns the
+label of linked identities is evaded by a returner with no edges; an adaptive prior for strangers, after
+\citet{feldman2004}, removes the returner and halves the honest newcomers served under Thompson sampling ($32\%$
+against $66\%$, five seeds); and an arrival label that expires leaves the interaction where it was under both rules, because every refill is a new registration with a fresh label, and about halves the subsample's gain in mean success (Appendix~\xref{sec:joint}; we had predicted that expiry shrinks the interaction). R2 still does not reach a ring that keeps every funder's share below $\theta$, and R1 is the
+rule whose interaction with exploration is favourable (Appendix~\xref{sec:joint}). These are statements about one
+simulated system with fixed returner plans; its conditions are listed in \S\xref{sec:conclusion}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Ring's share of the intent's selections, hub ring of ten, $\tau = 2$,
+$p = 0.1$, $\theta = 0.05$, R1 off, 20 paired seeds, 95\% bootstrap intervals. $I_{23}$: paired interaction of
+R2 and R3, in percentage points. TS: Thompson sampling over all providers; SUB: the arrivals-included
+subsample of 200. Development shares and interactions use the joint analysis
+(2,000 percentile bootstrap resamples over seeds). Run C reports the same development
+means with separate intervals: R2 off with TS gives $[0.5, 1.3]$ and R2 on with SUB
+gives $[16.3, 24.9]$ in percent. The held-out row uses Run C. Appendix tables that pair these runs with further variants resample the seeds separately, so their
+intervals for $I_{23}$ differ in the last digit ($[+6.1, +12.8]$ and $[+12.3, +20.2]$).}
+\label{tab:m-joint2}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & R3 off & R3: TS & R3: SUB \\
+\midrule
+R2 off & 2.2\% [1.7, 2.8] & 0.8\% [0.5, 1.2] & 4.4\% [3.5, 5.3] \\
+R2 on & 2.2\% [1.6, 2.7] & 10.3\% [7.0, 13.7] & 20.8\% [16.5, 25.1] \\
+\midrule
+$I_{23}$ & & $+9.5$ [$+6.2$, $+12.9$] & $+16.5$ [$+12.4$, $+20.2$] \\
+$I_{23}$, held-out seeds 100--119 & & $+13.7$ [$+10.4$, $+16.3$] & $+23.0$ [$+19.4$, $+25.9$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two identical summaries, one valid computation}\label{sec:m-proof-use}
+
+A store reports that, among 20 accounts in a travel-spend band, a majority would buy a product
+again. The same summary appears when a negative review is omitted from the calculation.
+Can a buyer agent tell which result to use? We tested this question separately from the markets
+above, using existing Jolt proofs \citep{arun2024} over private synthetic review rows.
+
+We replayed eight submissions locally. Two valid updates and one valid instruction to retain
+the prior result passed. Product and date checks caught two mismatches. Checking proofs
+against the committed records caught three further changes, including the omitted review.
+On the identical pair, a rule that sees just the summary and the same public metadata must
+publish both with the same probability if applied separately. Each correct publication
+earns one unit and each invalid publication loses four in our test. Even a rule fitted to these
+eight examples can then earn at most 2 units from the visible fields alone. A fixed rule
+that also requires both checks to pass earns 3.
+
+Three requested OpenAI deployments (backend identity not independently attested), run as Codex
+agent sessions, each saw the eight cases in two orders, with a fresh session per order
+and view, and with the decision rule stated in the packet. Their parseable responses were identical across the three deployments. With public fields alone they used 0 of 18 valid submissions. With the two
+verifier checks visible they used 18 of 18, including six instructions to retain the previous
+result. They used 0 of 30 invalid submissions in either condition. One malformed response
+in the first condition counted as abstention throughout. Excluding that session and its
+paired session gives 0 versus 15 valid uses in 15 opportunities. The difference was in
+willingness to act on valid evidence. These are repeated decisions on eight known examples.
+Both orders admit a positional shortcut, so the choices alone cannot establish that the models relied on verification. A fixed gate sufficed for
+the decisions, and an equally trusted source of the same flags would present the same evidence.
+The proofs cover computation over admitted reviews. Whether the reviewers bought anything
+and whether the store admitted all eligible reviews remain open, as does when the committed snapshot first
+existed (external anchoring was disabled). No human attestations or
+market outcomes above were verified this way (details in \S\xref{sec:proof-use}).

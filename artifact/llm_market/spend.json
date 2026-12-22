@@ -1,0 +1,15 @@
+{
+  "ledger_usd": {
+    "conf": "136.1321899000217",
+    "taste": "4.546857900000048",
+    "lockin": "31.185656800000253"
+  },
+  "rounded_usd": {
+    "conf": "136.13",
+    "taste": "4.55",
+    "lockin": "31.19"
+  },
+  "reported_usd": "171.87",
+  "sum_before_rounding_usd": "171.864704600022001",
+  "rounded_once_usd": "171.86"
+}

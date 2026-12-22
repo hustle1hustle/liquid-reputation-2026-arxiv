@@ -1,0 +1,17 @@
+,top-20 share,distinct,rho,shortlisted,rounds,quality,regret
+"simulation seeded by real data (mean 10,461 eligible providers in the intent)",,,,,,,
+varepsilon = 0 (standing),0.886,35,0.635,0,-,0.667,0.226
+varepsilon = 0.01,0.879,900,0.637,0,-,0.665,0.228
+varepsilon = 0.02,0.872,"1,322",0.638,0,-,0.662,0.230
+varepsilon = 0.05,0.852,"1,326",0.640,0,-,0.664,0.228
+varepsilon = 0.1,0.818,"1,340",0.640,4,-,0.666,0.226
+varepsilon = 0.2,0.769,"1,359",0.639,10,58,0.671,0.222
+Thompson sampling,0.033,"5,761",0.679,6,147,0.550,0.343
+"synthetic (mean 2,582 eligible providers in the intent)",,,,,,,
+varepsilon = 0 (standing),0.987,36,0.062,0,-,0.412,0.423
+varepsilon = 0.01,0.974,292,0.066,0,-,0.412,0.422
+varepsilon = 0.02,0.962,518,0.064,0,-,0.414,0.420
+varepsilon = 0.05,0.932,"1,043",0.077,1,-,0.416,0.418
+varepsilon = 0.1,0.880,"1,643",0.096,0,-,0.420,0.414
+varepsilon = 0.2,0.783,"1,999",0.130,4,-,0.428,0.406
+Thompson sampling,0.321,"2,445",0.282,10,57,0.438,0.397

@@ -1,0 +1,423 @@
+{
+  "label": "REAL-DERIVED (REP Web, pseudonymized). Aggregate metrics only. Exploratory, not preregistered.",
+  "dataset": "REP Web export 2026-10-30, all invite edges",
+  "attested_profile": "export snapshot 2026-10-30 (after T)",
+  "engagement": "not used",
+  "command": "python tasks/real_fanout/baseline.py --path /path/to/rep_web --T 2026-W39 --seeds 10 --outcome invites",
+  "cutoffs": {
+    "2026-W39": {
+      "setup": {
+        "T": "2026-W39",
+        "outcome_window": "after 2026-W39 to 2026-W44",
+        "seeds": 10,
+        "population": "all present at T",
+        "evaluated_users": 34634,
+        "positives": 238,
+        "positives_no_prior_invites": 84,
+        "base_rate": 0.00687,
+        "graph_users_at_T": 34634,
+        "edges_at_T": 29451
+      },
+      "scorers": {
+        "out_degree": {
+          "auc": {
+            "mean": 0.79,
+            "lo": 0.7485,
+            "hi": 0.8314,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.1733,
+            "lo": 0.1034,
+            "hi": 0.2432,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3019,
+            "lo": 0.2087,
+            "hi": 0.395,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.5,
+            "lo": 0.5,
+            "hi": 0.5,
+            "n": 10
+          }
+        },
+        "pref_attachment": {
+          "auc": {
+            "mean": 0.7149,
+            "lo": 0.6481,
+            "hi": 0.7816,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.1712,
+            "lo": 0.1022,
+            "hi": 0.2401,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3012,
+            "lo": 0.209,
+            "hi": 0.3934,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.3086,
+            "lo": 0.2535,
+            "hi": 0.3638,
+            "n": 10
+          }
+        },
+        "recency_diffusion": {
+          "auc": {
+            "mean": 0.5524,
+            "lo": 0.4853,
+            "hi": 0.6195,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.0427,
+            "lo": 0.0226,
+            "hi": 0.0627,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.087,
+            "lo": 0.0357,
+            "hi": 0.1383,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.3192,
+            "lo": 0.2516,
+            "hi": 0.3868,
+            "n": 10
+          }
+        },
+        "label_propagation": {
+          "auc": {
+            "mean": 0.5553,
+            "lo": 0.5009,
+            "hi": 0.6098,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.0089,
+            "lo": 0.0073,
+            "hi": 0.0105,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.0028,
+            "lo": 0.0,
+            "hi": 0.0126,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.417,
+            "lo": 0.3515,
+            "hi": 0.4824,
+            "n": 10
+          }
+        },
+        "ppr_attested_teleport": {
+          "auc": {
+            "mean": 0.9183,
+            "lo": 0.8995,
+            "hi": 0.937,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.2167,
+            "lo": 0.1361,
+            "hi": 0.2973,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.322,
+            "lo": 0.2306,
+            "hi": 0.4134,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.8695,
+            "lo": 0.835,
+            "hi": 0.904,
+            "n": 10
+          }
+        },
+        "deepwalk_netmf": {
+          "auc": {
+            "mean": 0.8698,
+            "lo": 0.8236,
+            "hi": 0.9159,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.2224,
+            "lo": 0.095,
+            "hi": 0.3498,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.341,
+            "lo": 0.2043,
+            "hi": 0.4777,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.7799,
+            "lo": 0.7261,
+            "hi": 0.8338,
+            "n": 10
+          }
+        },
+        "sign_mlp": {
+          "auc": {
+            "mean": 0.6018,
+            "lo": 0.0135,
+            "hi": 1.0,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.0937,
+            "lo": 0.0,
+            "hi": 0.314,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.1552,
+            "lo": 0.0,
+            "hi": 0.4809,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.5106,
+            "lo": 0.1092,
+            "hi": 0.9119,
+            "n": 10
+          }
+        },
+        "activity|logreg": {
+          "auc": {
+            "mean": 0.8559,
+            "lo": 0.8265,
+            "hi": 0.8853,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.1946,
+            "lo": 0.1152,
+            "hi": 0.2739,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3496,
+            "lo": 0.2414,
+            "hi": 0.4578,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.6914,
+            "lo": 0.6362,
+            "hi": 0.7465,
+            "n": 10
+          }
+        },
+        "activity|gbt": {
+          "auc": {
+            "mean": 0.8507,
+            "lo": 0.8053,
+            "hi": 0.8961,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.1793,
+            "lo": 0.0885,
+            "hi": 0.2701,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3241,
+            "lo": 0.2311,
+            "hi": 0.4172,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.6914,
+            "lo": 0.6362,
+            "hi": 0.7465,
+            "n": 10
+          }
+        },
+        "activity+engagement|logreg": {
+          "auc": {
+            "mean": 0.8559,
+            "lo": 0.8265,
+            "hi": 0.8853,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.1946,
+            "lo": 0.1152,
+            "hi": 0.2739,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3496,
+            "lo": 0.2422,
+            "hi": 0.4569,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.6914,
+            "lo": 0.6362,
+            "hi": 0.7465,
+            "n": 10
+          }
+        },
+        "activity+engagement|gbt": {
+          "auc": {
+            "mean": 0.8507,
+            "lo": 0.8053,
+            "hi": 0.8961,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.1793,
+            "lo": 0.0885,
+            "hi": 0.2701,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3246,
+            "lo": 0.2325,
+            "hi": 0.4166,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.6914,
+            "lo": 0.6362,
+            "hi": 0.7465,
+            "n": 10
+          }
+        },
+        "activity+engagement+att|logreg": {
+          "auc": {
+            "mean": 0.9188,
+            "lo": 0.8935,
+            "hi": 0.944,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.2046,
+            "lo": 0.123,
+            "hi": 0.2862,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.329,
+            "lo": 0.2406,
+            "hi": 0.4174,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.8574,
+            "lo": 0.8249,
+            "hi": 0.89,
+            "n": 10
+          }
+        },
+        "activity+engagement+att|gbt": {
+          "auc": {
+            "mean": 0.9222,
+            "lo": 0.9013,
+            "hi": 0.943,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.2229,
+            "lo": 0.1381,
+            "hi": 0.3077,
+            "n": 10
+          },
+          "p@100": {
+            "mean": 0.3449,
+            "lo": 0.2592,
+            "hi": 0.4306,
+            "n": 10
+          },
+          "auc_no_prior_invites": {
+            "mean": 0.8606,
+            "lo": 0.8204,
+            "hi": 0.9008,
+            "n": 10
+          }
+        }
+      },
+      "lift_att_over_engagement": {
+        "logreg": {
+          "auc": {
+            "mean": 0.0629,
+            "lo": 0.05,
+            "hi": 0.0757,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.01,
+            "lo": -0.0618,
+            "hi": 0.0818,
+            "n": 10
+          }
+        },
+        "gbt": {
+          "auc": {
+            "mean": 0.0714,
+            "lo": 0.0375,
+            "hi": 0.1054,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.0436,
+            "lo": 0.0005,
+            "hi": 0.0867,
+            "n": 10
+          }
+        }
+      },
+      "lift_att_over_best_without_att": {
+        "logreg": {
+          "auc": {
+            "mean": 0.0424,
+            "lo": 0.0082,
+            "hi": 0.0766,
+            "n": 10
+          },
+          "ap": {
+            "mean": -0.0181,
+            "lo": -0.0969,
+            "hi": 0.0607,
+            "n": 10
+          }
+        },
+        "gbt": {
+          "auc": {
+            "mean": 0.0458,
+            "lo": 0.0124,
+            "hi": 0.0792,
+            "n": 10
+          },
+          "ap": {
+            "mean": 0.0002,
+            "lo": -0.063,
+            "hi": 0.0634,
+            "n": 10
+          }
+        }
+      }
+    }
+  }
+}

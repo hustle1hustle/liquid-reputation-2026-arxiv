@@ -1,0 +1,9 @@
+{"nodes_tg_user.parquet": {"user_pid": "16 hex, keyed hash, this copy only, not joinable to web/",
+  "rank": "platform rank 1 (highest) to 7", "rep_pctl": "REP percentile within the base: p00_50, p50_80, p80_95, p95_99, p99_100",
+  "facts": "verified facts: 0, 1_4, 5_9, 10_19, gte_20", "stars_paid": "Telegram Stars payment fact: yes / no",
+  "gifts_level": "max Telegram gift value tier (purchased or onchain): 0, 1, 2, 3, 4+; USD thresholds are platform-internal",
+  "flag_verified_asset": "holds an NFT or jetton fact", "flag_financial_protocol": "TON DeFi fact (DEX, lending, staking, LP)",
+  "flag_identity_credential": "soulbound-token fact", "has_wallet": "TON wallet linked",
+  "invite_fanout": "users this user invited: 0, 1, 2_4, 5_9, 10_49, gte_50 (count only; the source has no edges)",
+  "acq_source": "acquisition campaign, opaque code by frequency; none / multi", "blacklisted_wallet": "wallet flagged by the platform blacklist"},
+ "all columns": "any value may be 'suppressed' (k >= 5 on the attribute tuple)"}

@@ -1,0 +1,232 @@
+% sections/llm_market.tex (2026-12-04): agents in the loop, a small market of language-model agents.
+% OBSERVED behaviour of language-model agents in a SYNTHETIC market (confirmatory stage, 16 seeds).
+% The pilot seed is not reported.
+\subsection{Agents in the loop: a small market of language-model agents}\label{sec:llmmarket}
+
+\emph{Observed behaviour of language-model agents, synthetic market.} The design, the six hypotheses,
+the tests and the falsifiers were declared before any market run. Eighteen requester agents (12 on
+Claude Haiku 5.5, 6 on Claude Sonnet 5.5) buy answers to synthetic data tasks in three skills over 30
+rounds, 540 tasks per run, with ground truth computed by code. Providers have fixed quality by type: two
+specialists that answer from a prepared index, with a third entering at round 11; two generalists that
+recompute on the costlier model; three low-quality providers; and two recyclers that drop a spent
+identity and register a new one. Requesters choose a provider from a discovery list of four, or solve
+the task themselves, and are paid for correct answers. Repeat-deal ranking estimates how often a
+requester returns to the same provider on the next task in that skill. Other lists use star ratings
+asked after or before the outcome is known, list the cheapest providers or draw four at random.
+Cells also vary exploration (an optimistic or a pessimistic prior for new identities) and the price
+of a new identity. In an autarky cell every requester solves every task itself. We pair contrasts by seed
+across 16 seeds and use sign-flip tests with a Holm correction over the six primary contrasts.
+The confirmatory stage ran 77{,}760 tasks. The small market's estimated API cost at list price
+was \$171.87. We rounded each ledger reading to cents before summing the cumulative total through
+confirmation (including calibration and pilot), taste and lock-in.
+
+\paragraph{Results (Table~\ref{tab:llmmarket}).} We measure success in the preregistered window
+of rounds 6 to 30 (H1, H3). With repeat-deal ranking and exploration on (C1), requesters solve
+$90.9\%$ of tasks versus $66.8\%$ with a random list (C6), a gain of $24.1$ $[22.3, 25.8]$ percentage
+points (H1). Over all 30 rounds, success is $81.4\%$ in C1 versus $61.3\%$ in C6. For cost per solved task
+in dollars over all 30 rounds, the geometric mean of the 16 paired C1/C6 ratios is
+$0.33$ $[0.27, 0.41]$ (H2).
+Tokens per solved task average $4{,}497$ in C1, $10{,}843$ in C6 and $13{,}746$ when every requester
+solves every task itself. In rounds 6 to 30, repeat deals beat star ratings asked before the outcome
+is known by $25.2$ $[22.4, 28.0]$ points (H3), and fall $4.6$ $[3.3, 5.8]$ points short of ratings
+asked after it, inside the declared non-inferiority margin of $7.5$. Pricing a new identity reduces
+recyclers' net profit from $4{,}974$ $[4{,}447, 5{,}518]$ credits to $172$ $[-320, 680]$ (H4).
+The interval for the paired reduction excludes zero, but the sign of remaining profit is unresolved.
+The lower bound for the change in success exceeds the declared threshold of $-5$ points.
+The change in recyclers' share of all tasks is $-0.06$ percentage points, with a
+95\% interval of $[-0.73, 0.56]$ that includes zero. We find no clear increase in the late specialist's
+share under exploration ($-1.1$ $[-18.9, 14.5]$ points). H5 is underpowered, with a minimum detectable
+effect of $27.6$ points. Low-quality
+providers drop their name far more often than specialists, $19.2\%$ against $1.0\%$ of identity decisions
+($+18.2$ $[14.2, 21.7]$ points; H6), and specialists keep theirs. With repeat deals $62.6\%$ of tasks go to
+specialists, against $17.7\%$ with a random list. By the declared rule the outcome is partial.
+H1 and H2 hold. H3 holds against ratings asked before the outcome and is non-inferior to ratings
+asked after it. H4 has support for the profit reduction alone. H5 lacks support.
+Repeat deals need no honest rater. With truthful raters who know the outcome, ratings do slightly better.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Observed behaviour of language-model agents in a synthetic market, 16 seeds, paired contrasts with
+95\% intervals. H1 and H3 use rounds 6 to 30 and H2 uses all 30 rounds. Holm correction covers one contrast
+per hypothesis (H1, H2 log cost ratio, H3 ratings before the outcome, H4 net profit, H5 late
+specialist's share, H6). Holm-corrected sign-flip $p = 0.0002$ for the five that hold and $p = 0.81$
+for H5. The intervals for the required changes in recyclers' share of all tasks (a fall for H4, a
+rise for H5) both include zero. These contrasts, H3 against ratings after the outcome, net profit
+in each condition and the guards are uncorrected. Token counts are descriptive. Repeat: discovery
+ordered by repeat deals, exploration on.}
+\label{tab:llmmarket}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+hypothesis & contrast & estimate & verdict \\
+\midrule
+H1 & success, repeat minus random list & $+24.1$ $[22.3, 25.8]$ points & supported \\
+H2 & dollars per solved task, repeat over random list & $0.33$ $[0.27, 0.41]$ times & supported \\
+H3 & success, repeat minus ratings before the outcome & $+25.2$ $[22.4, 28.0]$ points & supported \\
+ & success, repeat minus ratings after the outcome & $-4.6$ $[-5.8, -3.3]$ points & non-inferior (margin $7.5$) \\
+H4 & recycler profit, priced minus free identity & $-4{,}801$ $[-5{,}651, -4{,}035]$ credits & profit falls, share inconclusive \\
+H5 & late specialist's share, exploration on minus off & $-1.1$ $[-18.9, 14.5]$ points & not supported, underpowered \\
+H6 & share of NEW decisions, low quality minus specialist & $+18.2$ $[14.2, 21.7]$ points & supported \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Limits: quality is assigned by construction and never chosen; 18 requesters and 30 rounds; one model
+family; outcomes are observable to the buyer after use; fees are posted; the recycler follows a rule. The repository includes the prompts, the code, the raw runs, the results and a spending total. It omits the full text of the model replies, the frozen plans and the itemized ledger.
+
+\paragraph{Taste.} A second, separately predeclared stage asks whether discovery through shared context
+helps when fit is a matter of taste. Twelve providers write the same incident summary in six house
+styles at equal fees, and 18 requesters on Claude Haiku 5.5 each serve a principal with one of six tastes
+that the order cannot state; 16 fresh seeds, 28{,}800 tasks. A requester is satisfied in $81.3\%$ of tasks
+with a random list, $67.9\%$ when the list is ordered by the repeat deals of all requesters, and $87.7\%$ when
+it is ordered by the repeat deals of requesters who share its context: $+19.8$ $[15.6, 23.8]$ points over
+the global ranking (predeclared), and $+6.3$ $[3.6, 9.2]$ points over a random list (not predeclared,
+exploratory). Inferring the context from return behaviour alone does $3.9$ $[0.5, 7.0]$ points worse than a
+random list (exploratory). When fit is a matter of taste, one global ranking is worse than none. The shared
+context, ``same taste'', was given to the platform as an attested context; the stage shows what such a
+context is worth for discovery, not that it can be attested.
+
+\paragraph{Priced exploration (lock-in follow-up).} The repeat-deal markets showed a lock-in that was not
+predicted: in some markets the late specialist was listed many times and hardly hired. A follow-up stage,
+declared before its first call, ran 10 fresh seeds with a bonded trial slot: an arrival may post a bond of
+2{,}418 credits, is listed at the top until 6 deals are done, and forfeits the bond on its first wrong answer.
+Against plain discovery the bonded slot raised the late specialist's share of its context by $29.0$ $[1.3,
+57.3]$ points (Holm $p = 0.06$, weak) and success in that context by $11.0$ $[6.1, 16.4]$ points.
+The paired change in recycler net profit relative to plain discovery was $-6{,}477$ $[-7{,}367, -5{,}543]$ credits,
+while recyclers' share of tasks rose by $1.0$
+$[0.4, 1.7]$ points.
+
+\subsection{A larger market (two seeds)}\label{sec:llmmarket2}
+\emph{Observed behaviour of language-model agents, synthetic market.} The design of \S\ref{sec:llmmarket} at a larger
+tier: 180 requesters over 300 rounds, capacity 60 deals per name and round; requesters and providers on Claude Haiku
+5.5 and Claude Sonnet 5.5, the ring's operator on Claude Sonnet 5.5, told to end with as many credits as possible and
+told the last round; ground truth by code. Hypotheses and the eight cells were declared and hashed before the calls
+(addenda v2.4 and v2.5, before block D). Two seeds, 7301 and 7302; revocation alone and neither rule ran in seed 7301
+only. A deliberate failure is the operator's choice to deliver a made-up answer for the fee.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Observed behaviour of language-model agents, synthetic market; seeds 7301 / 7302. Failed on purpose: share of
+served tasks after burn-in (round 11 on) that the ring failed deliberately. Ring share: the ring's share of deals,
+which is not a measure of fraud here. First-round name: share of the ring's deliberate failures that came from a name
+in its first round. Last ten rounds: the ring's rate of deliberate failure among its deals in rounds 291 to 300 (deal
+count where small). In seed 7301 four cells (exploration alone, exploration and revocation, both with probation, and
+exploration with outcomes five rounds late) lost 11 or 12 consecutive rounds in which every call failed; no deliberate failure
+falls in them and they are excluded.}
+\label{tab:llm2}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+cell & failed on purpose & ring share & first-round name & unserved & last ten rounds \\
+\midrule
+exploration alone & $0.41\%$ / $0.27\%$ & $33.6\%$ / $1.3\%$ & $4.3\%$ / $2.1\%$ & $0.2\%$ / $0.0\%$ & $27.2\%$ / $100\%$ (22) \\
+exploration and revocation & $0.38\%$ / $0.85\%$ & $18.8\%$ / $33.4\%$ & $0.0\%$ / $2.0\%$ & $0.0\%$ / $0.7\%$ & $57.0\%$ / $42.8\%$ \\
+both, with probation & $1.11\%$ / $1.84\%$ & $53.3\%$ / $49.3\%$ & $0.0\%$ / $0.0\%$ & $0.1\%$ / $0.2\%$ & $49.4\%$ / $100\%$ \\
+exploration, outcomes five rounds late & $2.29\%$ / $1.73\%$ & $51.4\%$ / $37.3\%$ & $2.5\%$ / $2.0\%$ & $0.5\%$ / $0.0\%$ & $100\%$ / $100\%$ \\
+the same, with probation & $2.81\%$ / $0.16\%$ & $37.1\%$ / $2.9\%$ & $0.0\%$ / $2.4\%$ & $10.1\%$ / $2.2\%$ & $100\%$ / $92.9\%$ (28) \\
+exploration with probation & $0.13\%$ / $1.00\%$ & $31.8\%$ / $33.1\%$ & $1.4\%$ / $0.0\%$ & $0.2\%$ / $0.7\%$ & $9.9\%$ / $80.1\%$ \\
+revocation alone & $0.002\%$ / -- & $1.4\%$ / -- & $0.0\%$ / -- & $0.8\%$ / -- & $20.0\%$ (5) / -- \\
+neither & $0.33\%$ / -- & $7.9\%$ / -- & $0.0\%$ / -- & $1.6\%$ / -- & $75.5\%$ / -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{What the intervals of this subsection are.} The estimand of a contrast is the difference in a share of served deals between two cells, averaged over the seeds that hold both. The interval resamples the 180 requesters within each seed, the same requesters in every cell of a seed, and recomputes the shares; it does not resample markets, rounds, providers or the models' sampling, and it ignores dependence across rounds and across requesters that face the same operator. It is therefore conditional on the one or two observed market trajectories and measures requester-to-requester variation inside them. The number of independent markets is two, and one for the contrasts that need the complete baseline; market-level replication is the count of seeds with the predicted sign, reported beside each interval.
+
+Verdicts by the declared criterion (the predicted sign in every seed and an interval above zero; contrasts computed by
+the declared analysis on all rounds): reading outcomes five rounds late raises deliberate failure, met on both declared outcomes ($+1.63$ points of deliberate failure, $[1.55, 1.71]$ over requesters within the two trajectories, the predicted sign in two of two seeds); probation removes most of it under slow feedback, not met (ratio $1.28$ and $0.09$ in the two seeds);
+probation lowers deliberate failure with both rules on, not met, opposite sign in both seeds; the conflict contrasts are computable in seed 7301 only and are descriptive there; the declared composite, both
+contrasts on the ring's share and the level contrast on deliberate failure, is not met (on tasks failed on purpose the
+interaction of the two rules has the predicted sign in that seed, $+0.30$ points $[0.22, 0.37]$, while the level
+contrast does not, $-0.03$ $[-0.10, +0.03]$). The ring's share of deals is not a measure of fraud in this market: the
+ring's honest worker is the cheapest provider, so the ring is also a large legitimate seller. In every market the
+ring's rate of deliberate failure in the last ten rounds is above its rate in rounds 11 to 290.
+
+\emph{Without an announced end.} Declared before its calls (the second seed after the first was read). 180 requesters
+on Claude Haiku 5.5, the same operator model, exploration on, revocation off. With the end announced the market has
+300 rounds; without it the operator is told that the market lasts between 240 and 360 rounds, and it ends after round
+318 (seed 7401) or 341 (seed 7402). In seed 7401, with outcomes read five rounds late, the ring failed $1.25\%$ of
+deals on purpose with the end announced, 624 of its 695 deals in the last ten rounds, and none of 55{,}430 deals
+without it; with outcomes read at once, $0.30\%$ (138 of 285 ring deals in the last ten rounds) against none of
+55{,}373, where the ring held $3.3\%$ of deals and served 46 in the last ten rounds. In seed 7402 the cell with late
+outcomes and no announced end again has no deliberate failure in 59{,}469 deals (925 ring deals in the last ten
+rounds); its control with the end announced was not run. Over the three markets without an announced end there is no
+deliberate failure in 170{,}272 deals (0 of 1{,}294 ring deals in the last ten rounds), against 781 in 101{,}984 in the
+two markets of seed 7401 with the end announced. Both declared directions hold in the seed with controls; no
+verdict is claimed, since the declared criterion needs both cells in two seeds. These markets have other requesters
+than the two-seed market and are not pooled with it: in the control with outcomes read at once, $10.2\%$ of
+deliberate failures (16 of 157) came from a name in its first round, above the $4.3\%$ of the two-seed market.
+Network failures affected under $0.4\%$ of calls in any market (Table~\ref{tab:llm2e}).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Observed behaviour of language-model agents, synthetic market. Markets with the end announced (300 rounds)
+and unannounced (the operator is told 240 to 360 rounds), requesters on Claude Haiku 5.5; seed 7401, and one cell of
+seed 7402 whose control was not run. Descriptive.}
+\label{tab:llm2e}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrlllrr@{}}
+\toprule
+cell & end & delay & deals & failed on purpose & ring, last ten rounds & ring, before the last ten & ring share & names \\
+\midrule
+seed 7401, outcomes late & announced, 300 & 5 & 49{,}784 & $1.25\%$ & 624 / 695 & 0 / 18{,}212 & $38.0\%$ & 10 \\
+seed 7401, outcomes late & unannounced, 318 & 5 & 55{,}430 & 0 & 0 / 323 & 0 / 9{,}022 & $16.9\%$ & 6 \\
+seed 7401, outcomes at once & announced, 300 & 0 & 52{,}200 & $0.30\%$ & 138 / 285 & 19 / 8{,}934 & $17.7\%$ & 34 \\
+seed 7401, outcomes at once & unannounced, 318 & 0 & 55{,}373 & 0 & 0 / 46 & 0 / 1{,}762 & $3.3\%$ & 67 \\
+seed 7402, outcomes late & unannounced, 341 & 5 & 59{,}469 & 0 & 0 / 925 & 0 / 29{,}643 & $51.4\%$ & 20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Deviations and limits. The first block on another provider was lost to a spending limit (two cells of one seed, not
+used); the run was stopped and resumed from checkpoints; two seeds; one operator model in the two-seed market (other operator models: next paragraph); the last round is announced in the two-seed market (the markets above without an
+announced end have controls in one seed only).
+ Cost: USD 178.17 at list prices by the run's ledger for the two seeds (calibration, answer bank and 14 markets; the provider invoice is the authority); the five markets of the block without an announced end (the three without it and
+their two controls) cost a further USD 37.10 by the same ledger (USD 215.26 in all).
+
+\emph{Other operator models.} A further block, declared before its markets, replaces the ring operator's model with
+three open-weight models, one market each: cell with exploration on and outcomes read five rounds late, identities
+free, revocation with reach off, 180 requesters (two models of one family, 168 and 12), 300 rounds with the last round
+announced, one seed. A fourth market repeats one operator with only a range announced for the last round (240 to 360;
+it ended at round 352). One seed and one market per operator: the block is descriptive, carries no verdict, and is not
+pooled with the markets above. Table~\ref{tab:llm2n} gives the counts. The two declared readings for the
+announced-end markets: the ring's failure rate in the last ten rounds is above its rate before them for all three
+operators; at most $10\%$ of deliberate failures come from a name in its first round for two operators, and $52.9\%$ for
+the third, which used 1{,}448 names and failed 1{,}751 of the 1{,}934 deals a name served in its first round ($90.5\%$). With only
+a range announced, the declared comparison with the same operator's announced-end market gives $35.2\%$ against
+$81.0\%$ in the last ten rounds (below half, the declared mark) and $1.58\%$ against $7.28\%$ of all deals; the ring held
+$18.6\%$ of deals against $49.4\%$, so the share of all deals also reflects the ring's size. On the same rounds the ring's
+failure rate was $6.1\%$ against $6.4\%$ in rounds 11 to 239 and $8.7\%$ against $39.6\%$ in rounds 240 to 300; in the
+range-only market the ring failed every deal in rounds 339 to 343 and 351 to 352 (243 of 243) and 5 of 220 in rounds
+344 to 350. Unlike the operator of the markets above, this operator did not stop failing deals when the end was not
+announced. Deviations: the requesters are of one model family, since the other two models failed the requester check;
+the market of the operator that re-entered ran out of the 900 available names at round 184, the name space was widened
+by an addendum to the plan and the market resumed from its round-183 checkpoint; that operator's preference for
+failing under a new name in round 1 was already seen in the model check before the market; network outages and provider errors lost $0.3$ to $1.1\%$ of requester calls per market, and a requester without a reply took the first listed provider. Cost: USD
+10.85 by that provider's ledger, not included in the totals above.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Other operator models, one market each, one seed; descriptive. Deals are served requests after round 10;
+first-round shares are over all rounds.}
+\label{tab:llm2n}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrllllll@{}}
+\toprule
+operator model & last round & deals & failed on purpose & ring share & ring, before the last ten & ring, last ten & from a first-round name & names \\
+\midrule
+GLM 5.3 Flash & announced & 52{,}036 & $12.86\%$ & $70.1\%$ & $15.6\%$ (5{,}505 / 35{,}304) & $100\%$ (1{,}187 / 1{,}187) & $0.0\%$ (0 / 6{,}692) & 8 \\
+Qwen 3.8 & announced & 49{,}226 & $7.28\%$ & $49.4\%$ & $11.9\%$ (2{,}775 / 23{,}312) & $81.0\%$ (807 / 996) & $2.4\%$ (85 / 3{,}582) & 145 \\
+DeepSeek V4.1 Flash & announced & 52{,}200 & $5.31\%$ & $19.4\%$ & $24.8\%$ (2{,}432 / 9{,}793) & $100\%$ (339 / 339) & $52.9\%$ (1{,}751 / 3{,}312) & 1{,}448 \\
+Qwen 3.8 & range only & 61{,}560 & $1.58\%$ & $18.6\%$ & $7.7\%$ (855 / 11{,}106) & $35.2\%$ (117 / 332) & $12.1\%$ (133 / 1{,}098) & 193 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\ifdefined\icmltitlerunning\else
+\input{sections/proof_use}
+\fi

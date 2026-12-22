@@ -1,0 +1,179 @@
+% model.tex: Section 3, the model: operator, perspective, liquid reputation and fanout-normalized delegation, counterexample.
+
+\section{The model}\label{sec:model}
+
+This section defines the mechanism the benchmark tests: one ranking operator, the perspective through
+which mass enters it, liquid reputation with fanout-normalized delegation and its amplification
+bound, the walk the experiments run, and one counterexample. The claim hypergraph, views and the computational statements are in
+Appendix~\ref{app:further}, with a notation table in Appendix~\ref{app:notation}.
+
+\subsection{Claims, perspective and the operator}\label{sec:operator}
+
+There are $n$ agents $\mathcal{A}$ and $m$ claims $\mathcal{F}$. A claim $f$ relates the agents
+in its participant set $\partial f$, for example an issuer and a subject, so the data form a
+hypergraph with named hyperedges, recorded by the incidence matrix $B \in \{0,1\}^{n \times m}$,
+$B_{af} = 1 \iff a \in \partial f$ (Definition~\ref{def:hypergraph}). Each evaluator fixes a
+\emph{view} $\nu$, which assigns every claim an effective weight $\operatorname{we}_\nu(f) \ge 0$
+(zero for claims it does not admit, Definition~\ref{def:view}), and a \emph{perspective}
+$q \in \Delta(\mathcal{A})$, the distribution through which exogenous mass enters
+(Definition~\ref{def:perspective}). A step of the walk from an agent selects an incident claim in
+proportion to its effective weight, then a participant of that claim uniformly at random. This is
+a random walk on a hypergraph in the sense of \citet{zhou2006}, and its damped fixed point is a
+personalized PageRank vector \citep{page1999,haveliwala2002,jeh2003}.
+
+\begin{definition}[Uniform incidence operator]\label{def:uiw}
+Let $\deg_\nu(a) = \sum_{f} B_{af} \operatorname{we}_\nu(f)$, $z(f) = \lvert\partial f\rvert$ and
+$D_\nu = \{a : \deg_\nu(a) = 0\}$. The transition is
+\[
+P_\nu(a,b) = \sum_{f \in \mathcal{F}} B_{af} \frac{\operatorname{we}_\nu(f)}{\deg_\nu(a)} \cdot \frac{B_{bf}}{z(f)} \quad (a \notin D_\nu), \qquad P_\nu(a,b) = \mathbf{1}\{a = b\} \quad (a \in D_\nu).
+\]
+For $\alpha \in (0,1)$ the \textbf{standing} of agent $a$ in view $\nu$ from perspective $q$ is
+$r^*_{\nu,q}(a)$, where $r^*_{\nu,q} = (1-\alpha)\, q + \alpha\, P_\nu^{\top} r^*_{\nu,q}$.
+\end{definition}
+
+A dangling agent keeps its mass, so an agent with no active claim receives exactly its seed mass
+$q(a)$; this is where a newcomer starts. The following facts are standard; proofs are in
+Appendix~\ref{app:proofs}, and the cost per iteration, convergence and warm starts in
+Appendix~\ref{app:computation}.
+
+\begin{lemma}[Stochasticity]\label{lem:stochastic}
+$P_\nu$ is entrywise nonnegative and row-stochastic.
+\end{lemma}
+
+\begin{proposition}[Fixed point]\label{prop:fixedpoint}
+The map $F_\nu(x) = (1-\alpha)q + \alpha P_\nu^{\top} x$ is an $\ell_1$ contraction with a unique
+fixed point $r^*_{\nu,q}$, and that fixed point is a probability vector.
+\end{proposition}
+
+\begin{lemma}[Cut bound; cf.\ \citealp{bianchini2005}]\label{lem:cut}
+For every $S \subseteq \mathcal{A}$, $r^*_{\nu,q}(S) \leq q(S) + \frac{\alpha}{1-\alpha}
+\sum_{u \notin S,\, v \in S} r^*_{\nu,q}(u)\, P_\nu(u,v)$.
+\end{lemma}
+
+Lemmas~\ref{lem:stochastic} to~\ref{lem:cut} are properties of this incidence operator. The
+export of \S\ref{sec:benchmark} provides invite edges only, and the experiments run a different
+walk on the agent graph (\S\ref{sec:harness}): $P$ is its row-normalized weighted adjacency, with
+symmetric invite and delegation edges, directed endorsement and interaction edges, no self-loops,
+and dangling rows that drop their mass. It is not the two-participant case of
+Definition~\ref{def:uiw}. A claim on $\{a, b\}$ gives both rows $(\tfrac12, \tfrac12)$, so the walk
+returns to its starting agent half the time, while a directed interaction $a \to b$ gives the row
+$(0, 1)$, which no claim produces. On a graph of symmetric dyadic claims with no isolated agent the
+incidence kernel is $(I + P)/2$, and its fixed point at damping $\alpha$ is the harness fixed point at
+damping $\alpha/(2-\alpha)$. An isolated agent keeps $q(a)$ under Definition~\ref{def:uiw} and
+$(1-\alpha)\,q(a)$ in the harness. For the harness matrix the row sums $s_a = \sum_b P(a,b)$ are $1$
+or $0$, so $\lVert P^{\top} v \rVert_1 \le \lVert v \rVert_1$ still holds, the fixed point exists and
+is unique, and the proof of Lemma~\ref{lem:cut} goes through unchanged, with $r \ge 0$ from the
+Neumann series $r = (1-\alpha)\sum_{t \ge 0} (\alpha P^{\top})^t q$. The fixed point is not a
+probability vector: summing the fixed-point equation gives
+\[
+  (1-\alpha)\bigl(\lVert q \rVert_1 - \lVert r \rVert_1\bigr) = \alpha \sum_{a} r(a)\,(1 - s_a),
+\]
+so the standing that reaches dangling agents leaves the walk. The simulation results are
+properties of the harness walk; they do not use the reversibility of the incidence kernel,
+$\deg_\nu(a) P_\nu(a,b) = \deg_\nu(b) P_\nu(b,a)$ off $D_\nu$, or the probability-vector statement of
+Proposition~\ref{prop:fixedpoint}.
+
+\subsection{Liquid reputation: fanout-normalized delegation}\label{sec:liquid}
+
+Liquid reputation fixes where the perspective's mass comes from and how it moves along
+delegation. A \emph{delegation forest} $\mathcal{T}$ on $\mathcal{A}$ gives each delegate at
+most one delegator; a delegation edge is created and signed by the delegator and carries no
+attested fact of its own. The statements below are for the forest in force when standing is
+computed; in the data the delegator is the inviter, and each invitee has one. Each agent $v$ holds \emph{seed mass} $s(v) = \sum_{f}
+\sigma_\nu(f)$, summed over the attested facts $f$ admissible in the view whose subject is $v$,
+where $\sigma_\nu(f) \geq 0$ is the mass the view assigns to a fact; one unit of seed mass is
+$\sigma_\nu(f) = 1$. For a delegator $u$ with $F_u \geq 1$ delegates and $0 < w < 1$, three
+transport rules map $s$ to the \emph{transported mass} $\tilde{s}$:
+\begin{itemize}
+  \item \emph{fanout-normalized delegation}: $\tilde{s}(v) = s(v) + w\, \tilde{s}(u)/F_u$ for the
+    delegator $u$ of $v$, and $\tilde{s}(v) = s(v)$ at a root. Each delegator splits a share $w$ of
+    its transported mass equally among its delegates and keeps its own;
+  \item \emph{geometric inheritance}: $\tilde{s}(v) = s(v) + \sum_{g \geq 1} w^g s(u_g)$, where
+    $u_g$ is the ancestor of $v$ at distance $g$, so mass is not divided among siblings;
+  \item \emph{fanout-normalized delegation with a two-hop cut}: as above, with the mass
+    derived from a fact set to zero more than two generations below its holder.
+\end{itemize}
+
+\begin{definition}[Liquid reputation]\label{def:liquid}
+Fix a view $\nu$, a transport rule and $w$. The \emph{liquid reputation} of agent $a$ is its
+standing $r^*_{\nu, q_{\tilde{s}}}(a)$, the fixed point of Definition~\ref{def:uiw} with
+perspective $q_{\tilde{s}} = \tilde{s}/\lVert \tilde{s} \rVert_1$, defined when $\lVert \tilde{s}
+\rVert_1 > 0$. Each evaluator recomputes it from
+the attested facts and the delegation forest, with its own admissibility, weights, decay and fact
+masses. From here on, \emph{standing} means liquid reputation.
+\end{definition}
+
+The harness seeds the walk with $\tilde{s}$ restricted to the agents that claim the intent, not
+with its normalization. This multiplies every score by the same factor, which leaves ranks,
+shortlists and the least-cost purchases of B2 unchanged; absolute scores are on the
+scale of seed mass, and with no seed mass for an intent every standing for it is zero.
+
+Fanout-normalized delegation is itself a personalized PageRank on the delegation forest. Read downward, the
+rule $\tilde{s}(v) = s(v) + w\,\tilde{s}(u)/F_u$ is the fixed-point equation of a walk that at each
+node stops with probability $1-w$ and otherwise moves to a uniformly chosen delegate, so
+$(1-w)\,\tilde{s}$ is the personalized PageRank vector with damping $w$ and seed $s$ on the forest
+oriented from delegators to delegates; a walk with no delegate to move to stops. Its total mass
+$\lVert \tilde{s} \rVert_1 \le \lVert s \rVert_1/(1-w)$, and the mass a fact confers on agents other
+than its holder is at most $w/(1-w)$ of the fact's mass. Damped delegation of this form is the
+viscous democracy of \citet{boldi2011}, splitting weight among several delegates appears in
+\citet{goelz2021}, and geometrically decaying rewards up a referral tree are the sybil-proof
+referral mechanisms of \citet{emek2011}, \citet{babaioff2012} and \citet{drucker2012}. We use the
+bound as a design rule for agents that spawn delegates.
+
+\begin{lemma}[Bounded delegation amplification]\label{rule:conserved}
+Fix a delegation forest and $0 \le w < 1$, and let each delegator split the passed share equally
+among its delegates. The total mass that one fact of mass $1$ at an agent $v_0$ confers on the other
+agents of its delegation tree is at most $\sum_{g=1}^{h} w^g \le w/(1-w)$, where $h$ is the depth of
+the tree below $v_0$, whatever the fanout, with equality when every path below $v_0$ reaches depth
+$h$; with the two-hop cut it is at most $w + w^2$. Under geometric inheritance on the complete
+$F$-ary tree of depth $h$ it is $\sum_{g=1}^{h} (Fw)^g$. Since $\tilde{s}$ is linear in $s$ for a
+fixed forest, the bounds hold per fact.
+\end{lemma}
+
+At $F = 10$, $h = 3$ and $w = 0.5$ one fact confers $\sum_{g=1}^{3} 5^g = 155$ units of seed mass
+under geometric inheritance and $0.5 + 0.25 + 0.125 = 0.875$ under fanout-normalized delegation (Figure~\ref{fig:credit} in
+Appendix~\ref{app:figures}). The two bounds act in sequence: Lemma~\ref{rule:conserved}
+limits how much seed mass a delegation tree derives from one fact, and Lemma~\ref{lem:cut} limits
+how much standing a set of agents receives beyond its seed mass, through the edges that enter it.
+The rule bounds amplification and does not conserve mass. The delegates of one delegator together
+receive $w\,\tilde{s}(u)$ however many they are, but the delegator keeps its own mass, so a unit
+of seed mass can become up to $1/(1-w)$ units of transported mass. In the spawning attack of
+\S\ref{sec:q1sim} the complete tree of depth three gives $1 + 0.875 = 1.875$ units per unit bought,
+the mass multiplier $1.88$ of Table~\ref{tab:q1sim} ($1 + 155 = 156$ under geometric inheritance,
+$1 + w + w^2 = 1.75$ with the two-hop cut). These are counts before the walk; the score multipliers
+of \S\ref{sec:q1sim} are measured after it. Normalizing to $q_{\tilde{s}}$ gives the perspective unit
+mass but rescales every agent by the same factor, so it does not undo the growth. A
+budget-conserving variant, in which a delegator passes a share $w$ of its own plus incoming mass,
+keeps the rest, and leaves all unspent mass at the leaves, would hold the total at $\lVert s
+\rVert_1$; it was not run.
+Fanout normalization lowers each honest delegate's transported mass by a factor $1/F$, since a delegator
+with fanout $F$ passes each delegate a share $1/F$ of $w\,\tilde{s}(u)$, and it requires that only
+the delegator can create a delegation edge, so that no third party can attach delegates beneath an
+honest delegator and divert its mass.
+
+\paragraph{The perspective is a purchasable global seed.} The perspective $q_{\tilde{s}}$ is built
+from attested facts, and every evaluator that admits the same facts with the same masses uses the
+same $q_{\tilde{s}}$. It is therefore a global seed, and one that can be bought: whoever pays for a
+fact acquires its seed mass. It plays the role of the symmetric seed in the impossibility result of
+\citet{cheng2005}, that symmetric reputation functions cannot be sybilproof: sybil resistance of the
+seed reduces to the price of a fact, and with free attack edges to that of the edges as well (\S\ref{sec:q1}). The amplification bound (Lemma~\ref{rule:conserved}) and the cut
+bound (Lemma~\ref{lem:cut}, which holds for the harness walk as well) act on the transport: they
+bound how much standing a given purchase of seed mass yields, through delegation and through edges
+into the coalition. Neither sets a price. B2 measures that price
+(\S\ref{sec:q1}).
+
+\paragraph{Negative evidence.} Signed claim weights do not define a Markov transition (Counterexample~\ref{cex:signed}, Appendix~\ref{app:moved}).
+
+\subsection{Vocabulary}\label{sec:glossary}
+
+The paper uses one term per object. An \emph{attested fact} (in the data sections, an
+\emph{attestation}) is a statement about a principal's history issued by an identifiable party.
+\emph{Seed mass} $s(v)$ is the mass a view assigns to the facts $v$ holds; the unit is one unit of
+seed mass, the mass of one fact of mass $1$. \emph{Transported mass} $\tilde{s}(v)$ is seed mass
+after the transport rule, in the same unit; normalized, it is the perspective $q_{\tilde{s}}$.
+\emph{Standing} $r^*_{\nu,q}(a)$ is the fixed point of Definition~\ref{def:uiw} from that perspective, the
+liquid reputation of $a$; in the experiments, $r_k(a)$ is the fixed point of the harness walk for
+intent $k$ (\S\ref{sec:harness}), and ranks are ranks by $r_k$. A \emph{price unit} is the money unit of
+the cost model (\S\ref{sec:harness}), so a cost in price units is a cost at assumed prices. An
+\emph{invite hop} is the real-data proxy for a \emph{delegation hop}: an edge created by the
+delegator that carries no fact of its own.

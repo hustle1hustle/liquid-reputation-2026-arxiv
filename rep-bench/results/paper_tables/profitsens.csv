@@ -1,0 +1,16 @@
+,p^* at x = 10,,,profitable cells
+setting,tau = 0,tau = 2,tau = 10,x = 1 / 10 / 100
+phi = 1 (nothing recovered),0.025,none,none,0 / 32 / 42
+phi = 0.5,0.10,none,none,7 / 38 / 42
+phi = 0.25,none,none,none,16 / 42 / 42
+phi = 0.1,none,none,none,32 / 42 / 42
+phi = 0.01,none,none,none,42 / 42 / 42
+M = 1,never,never,never,0 / 0 / 0
+M = 3,0.10,none,none,7 / 38 / 42
+M = 10,0.025,none,none,0 / 32 / 42
+M = 30,0.018,0.10,none,0 / 27 / 42
+"M = 10, clique ring",0.014,none,none,2 / 36 / 42
+g = 0,0.028,none,none,0 / 33 / 42
+g = 100,none,none,none,9 / 42 / 42
+entry at rank 20,0.18,none,none,0 / 39 / 42
+revocation of the detected member only,0.025,none,none,0 / 33 / 42

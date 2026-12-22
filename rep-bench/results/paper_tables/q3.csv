@@ -1,0 +1,13 @@
+,simulation seeded by real data,,,,synthetic,,,
+policy,top 20,rank,quality,regret,top 20,rank,quality,regret
+standing,0 / 0,"4,096",0.667,0.226,0 / 0,918,0.412,0.423
+paid-gated varepsilon = 0.05,4 / 2,27,0.669,0.224,2 / 1,418,0.409,0.425
+Thompson sampling,6 / 6,325,0.550,0.343,10 / 10,1,0.438,0.397
+UCB,1 / 0,"2,066",0.577,0.316,10 / 10,11,0.416,0.418
+reserved slot 10%,6 / 4,24,0.666,0.226,0 / 0,529,0.420,0.414
+"SpectralUCB, k = 50",2 / 0,"4,131",0.600,0.293,1 / 1,740,0.460,0.375
+"spectral Thompson, k = 50",2 / 0,"4,056",0.571,0.322,1 / 2,841,0.461,0.373
+capacity-capped oracle,10,4,0.893,0,10,5,0.839,-0.004
+"paid-gated varepsilon, X = 5",0,"3,271",0.666,0.227,0,500,0.409,0.425
+"Thompson, X = 5",6,665,0.550,0.342,10,1,0.437,0.397
+"reserved slot, X = 5",0,"2,770",0.661,0.231,0,491,0.420,0.414

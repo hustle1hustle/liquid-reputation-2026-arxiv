@@ -1,0 +1,51 @@
+% sections-main/conclusion.tex: main body, Section 6, the last scientific section. The availability and
+% competing-interests paragraphs are extracted verbatim from sections/conclusion.tex at build time (build_main.sh).
+
+\section{Limitations and future work}\label{sec:conclusion}
+
+The platform records invitations and later activity; attack payoffs and provider selection come from
+simulation, none calibrated to an observed attack. The export holds no outcome showing how well one agent served another.
+The black-box attacker and the plug-in interface have the named limits of Table~\xref{tab:limits}, and
+the synthetic graph has a planted ground truth. Fanout normalization lets a delegator keep the mass it passes on, so total mass is not conserved; a budget-conserving variant was not run, and the attestation architecture is not evaluated here.
+
+\paragraph{Quality measured apart from payment.} On human platform records standing does not yet predict later
+activity; that population and outcome differ from the agent setting the paper studies
+(Appendix~\xref{sec:m-tab-b1}). Across the three outcomes the 95\% intervals of B1 put the lift of the profile at no more than $0.018$ to $0.041$ AUC and that of standing at no more than $0.006$ to $0.021$; the minimum detectable lifts of 0.02 to 0.08
+AUC describe the power of the design, not what the data exclude. On the Bitcoin OTC and Alpha networks the labels are signed ratings, not
+adjudicated outcomes. In the forest simulation latent quality drives both payment and success; drawing quality
+independently of payment lowers the simulated gain of standing from 0.023 to 0.006 $[0.001, 0.014]$, so most of
+that gain follows from the calibration. A prospective test would score providers before selection, log who was
+exposed, and evaluate later completion or adjudicated failure against recency, volume and payment-only
+baselines. Across 43 UTC dates of x402 payments on Base (23 October to 4 December 2026, both endpoints partial), the predeclared tests that early
+repeat payers predict a service's new payers and a newcomer's survival failed; in exploratory analysis run
+afterwards, services with early repeat payers had more later payments and were more often still being paid.
+This is consistent with repeat deals tracking retained demand and not the arrival of new buyers, so steps P1
+and P4 stay untested for agents at scale (see the technical report \citep{supp}).
+
+\paragraph{Incentives and the objective.} A sufficient price against re-entry by identities that never succeed does not show that an incumbent prefers honest continuation to every deviation. We simulated thirteen policies from matched states under two exploration rankers, since standing gave newcomers no record. We pre-specified the test and hash-froze it locally before evaluation (\S\xref{sec:honmenu} gives amendments, a failed replication check and a rerun on x86). With a known end, honest continuation was supported in 2 of 120 primary cells per ranker. With an unannounced end it was supported in 6 under TS-all and 7 under SUB-200. Every other cell was not supported. The 2 TS-all cells with a known end lose support when the policies are chosen on x86 runs instead; no SUB-200 decision changes. All support lies at the highest tested identity fee, 1000 price units, so the region above it is unexplored, and in 8 of the 17 supported cells the binding family gains in 5 of 60 states, one below the threshold. At the assumed margins, entry was viable in all supported SUB-200 cells and none under TS-all. Market margins, transfers, collusion and strategies beyond this menu remain untested. Participation, keeping a name and honesty are separate questions. Our attack plans are fixed and scored by break-even, and ranking the four goals by profit at a
+fraud worth $10c$ already changes the choice (Appendix~\xref{sec:profitmenu}). A matched evaluation would measure how often the choice between the incidence walk
+of the appendix and the harness walk changes shortlist membership.
+
+\paragraph{Re-entry and the arrival label.} The conflict of \S\xref{sec:m-joint} has one returner
+population per run with fixed plans, one detection probability, newcomers of one quality, an unlimited supply of persons, one
+horizon and an arrival label that never expires. The conflict comes from revocation with reach under end-of-round feedback.  The label variants were run on development seeds only. The simulator refills instantly
+and without limit, gives every refilled identity a free attack edge, gives feedback at the end of a round,
+and lets the honest newcomers all enter before any refill. A favourable sign for a
+rule is a statement about these simulated conditions, not general security. Probation was tested at one delay on held-out seeds, with outcomes read at the end of the round; it bounds the exposure of identities that never succeed, and an identity that graduates and then defects is outside both the bound and the returner menu. The larger markets of language-model agents show that attack with four operator models, two seeds for one and one market for each of the others (\S\xref{sec:m-llm}). When the outcome arrives only as a later repeat deal, observed frauds per identity and the returner's share grow, and the probation bound and its sufficient price grow with the lag (\S\xref{sec:m-theory-fresh}): the signal of step P1 needs no honest rater and is late. In the simulator a return is the success draw itself; real repeat buying also reflects price, switching costs and the recurrence of tasks.
+
+\paragraph{Graph learning and cohort feedback.} Our spectral learners test a truncated variant on our
+design, not spectral learning (technical report \S\ref{S-sec:fullbasis}). Discovery when outcomes leave a platform
+only as $k$-anonymous cohort aggregates, which leak the fact and time of an exposure, is an open problem
+stated in the technical report (\S\ref{S-sec:cohortproblem}), with the Telegram sample in Appendix~\xref{sec:tg}.
+
+\paragraph{Toward systems that improve by coordinating.} One proposed route to systems that improve themselves runs
+through coordination among many agents, beside the scaling of single models \citep{he2026recursive}. Where those
+agents act for independent principals, that route passes through the multiplayer setting of this paper: an
+improvement made by one principal's agent reaches the others only if they can find it, rely on it and pay for it
+across the boundary of ownership, and that needs an identity that persists. We do not test this path. It leaves
+three questions open here: whether demand is bound to an identity, so that a specialist has a reason to keep one
+name (the gross demand proxy in \S\xref{sec:m-theory-fresh} fails at short records); whether an established agent
+prefers honest continuation to every deviation, beyond the simulated menu; and whether a
+competence built in one market is reused in another under the same identity, which a proposed shared reputation layer takes as given \citep{rep2025manifesto}.
+
+\input{sections-main/_availability}

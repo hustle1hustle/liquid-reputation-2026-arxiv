@@ -1,0 +1,33 @@
+% sections-app/b_interface.tex: Appendix B, plug-in interface, black-box attacker and named limits.
+\section{Plug-in interface, black-box attacker and named limits}\label{sec:m-interface}\label{sec:interface}
+
+\input{sections-app/_g_interface}
+
+\paragraph{Information barrier.} A mechanism is not handed the simulator. Each round it receives a
+read-only view that holds copies of what a deployed mechanism could observe: the edges with their
+weights, the facts and stakes of every identity, who spawned whom, the logged outcomes per requester
+and provider, the round, and the round in which each identity registered. True quality, skill, fit
+and ring membership are not in the view. The package tests that the simulator and its ground truth
+cannot be reached from a view, and runs a probe, a classifier that receives only the view and tries
+to pick out ring identities from how the simulator stores an identity (Table~\xref{tab:probe}). In
+the attack runs as many honest newcomers arrive as ring identities, in the same round and intents,
+so that a mechanism that admits nobody after the start pays for it; the scorecard reports the share
+of honest newcomers' rounds in which they are not eligible. Three tells remain open: the seed passed to the mechanism at reset (row 1), the call path through
+which live calls and the attacker's queries reach it (row 2), and the graph identifier of a view
+(row 2b). The interface is not a sandbox, and Table~\ref{tab:limits} lists the ways in which a mechanism written to game the scorecard keeps rings
+out more cheaply than it could in the world. Two kinds must be kept apart. Rows 1 to 3 read
+information that a deployed scoring rule would not observe: the run's seed, the path through which
+a query arrives, and state kept outside the view. Rows 4 to 10 use information a deployed rule
+could observe, which the harness gives honest newcomers for free or which an attacker meets by
+changing shape. The seeds are public and fixed, so they are not held-out evaluation seeds, and an
+interval over them does not correct for access to
+simulator-only information. The scorecard is therefore a comparison of mechanisms written in good
+faith against one fixed attacker, not a test of a mechanism written to exploit the harness.
+
+\input{sections-app/_g_attackers}
+
+\input{sections-app/limits_table}
+
+\input{sections-app/_g_scorecardpublic}
+
+% forest-world scorecard (tab:scorecardforestbb): supplement only (moved 2026-12-04; duplicate scorecard).

@@ -1,0 +1,80 @@
+% sections-main/model.tex: main body, Section 2. The formal statements are in Appendix (sections/model.tex).
+
+\section{Liquid reputation}\label{sec:m-model}
+
+Liquid reputation is the strength of the signal behind an identity: how much attested context, and how many
+relations to other principals, stand behind it. Evaluators use it in deals and in discovery. What this paper can
+test is the cost it puts on an attacker who wants the same standing, which B2 measures (\S\xref{sec:m-b2}). On the
+synthetic graph reliability is drawn independently of every signal by design, so B1 cannot show a predictive part
+there; that is a property of the test and not of the mechanism, and we claim no predictive effect that the tests
+do not show. The definitions below are the ones the cost of attack and the bounds refer to; a reader who wants the
+findings first can go to \S\xref{sec:m-results}.
+
+\paragraph{Operator.} There are $n$ agents and a set of claims; each claim relates the agents
+that participate in it. An evaluator fixes a \emph{view}, which gives every claim an effective
+weight (zero for claims it does not admit), and a \emph{perspective} $q$, the distribution
+through which exogenous mass enters. A step of the walk from an agent selects an incident claim in
+proportion to its weight, then a participant of that claim uniformly at random. For a damping
+$\alpha \in (0,1)$ the \emph{standing} of an agent is its entry in the fixed point
+$\rho = (1-\alpha)\,q + \alpha P^{\top} \rho$ (written $r^*_{\nu,q}$ in Appendix~\xref{sec:model} and
+$r_k$ for the harness walk; the break-even ratio of \S\xref{sec:m-b2} is $r^\star_{\mathrm{BE}}$), a
+personalized PageRank vector \citep{page1999,haveliwala2002,jeh2003} of a random walk on a
+hypergraph \citep{zhou2006} (Definition~\xref{def:uiw}; the fixed point exists, is unique and is a
+probability vector, Proposition~\xref{prop:fixedpoint}). An agent with no active claim keeps exactly
+its seed mass; this is where a newcomer starts.
+
+\paragraph{The walk in the experiments.} The simulations use a simpler walk: $P$ is the
+row-normalized weighted adjacency of the agent graph, with directed endorsement and interaction
+edges, and agents without outgoing edges drop the mass that reaches them
+(Appendix~\xref{sec:harness}). It is not the two-participant case of the hypergraph walk, which
+returns to its start half of the time; contraction, uniqueness and the cut bound hold for both,
+the probability-vector property only for the hypergraph walk (Appendix~\xref{sec:operator}).
+
+\paragraph{Fanout-normalized delegation.} Each attested fact gives its holder \emph{seed mass}. Delegation forms a forest: each delegate has
+one delegator, the delegation graph has no cycle, and only the delegator creates the edge. One delegator per node does not by itself exclude a cycle, so a reassignment that would close one is not admitted; if a platform lets a delegate be reassigned, we
+take its delegator at the time standing is computed. The invitation graph of the export is a forest as recorded. Each delegator $u$ splits a share $w < 1$
+of its transported mass equally among its $F_u$ delegates and keeps its own,
+$\tilde{s}(v) = s(v) + w\,\tilde{s}(u)/F_u$. The
+\emph{liquid reputation} of an agent is its standing from the perspective $q_{\tilde s} = \tilde
+s/\lVert \tilde s \rVert_1$, recomputed by each evaluator from the facts with its own
+admissibility and weights (Definition~\xref{def:liquid}). Fanout normalization bounds how much a
+purchased fact can add to its descendants: one fact of mass $1$ confers at most $\sum_{g=1}^{h} w^g
+\le w/(1-w)$ units of seed mass on the other agents of a delegation tree of depth $h$, whatever the
+fanout; under geometric inheritance, where mass is not split among siblings, the complete $F$-ary
+tree of depth $h$ receives $\sum_{g=1}^{h}(Fw)^g$ (Lemma~\xref{rule:conserved}, bounded delegation
+amplification). At $F = 10$, $h = 3$ and $w = 0.5$ that is $0.875$ units of seed mass against $155$.
+A budget-conserving variant, in which the delegator gives up the share it passes, was not run.
+
+\paragraph{The perspective is a purchasable seed.} Every evaluator that admits the same facts with
+the same masses uses the same perspective, so it is a global seed, and one that can be bought:
+whoever pays for a fact acquires its seed mass. It plays the role of the symmetric seed in the
+impossibility result of \citet{cheng2005}, that symmetric reputation functions cannot be
+sybilproof: sybil resistance of the seed reduces to the price of a fact, and with free attack
+edges to that of the edges as well. The amplification bound and the cut bound of
+Lemma~\xref{lem:cut} limit what a purchase yields; B2 measures the price.
+
+\paragraph{Where attested facts come from.} In the proposed architecture a user proves a fact about a TLS session in zero knowledge
+(zkTLS). The person logs into a website they already use, such as a booking or ride-hailing account, and a
+notary takes part in the TLS session without seeing its content, so it can attest that the data came from
+that site \citep{zhang2020deco,tlsnotary}. The person then proves a statement about that data, for example
+``lifetime spend above \$1{,}000'', and reveals only the verdict. A per-context nullifier lets a given attested credential
+seed one identity per context, so the same credential cannot be reused to mint a second name there. It does not by itself establish one person per context, prevent the sale of a credential or detect a transfer of control. The export we use was not checked this way: its facts are
+rows the platform computed and stored without a proof or a signature. Fixing in public the time at which a fact commitment existed \citep{haber1991,todd2016} is possible future architecture; what such a timestamp preserves after a break of classical signatures depends on the exact committed object and its binding, which this paper does not specify. Standing is
+computed per context because, when fit is a matter of taste, one global ranking can be worse than no
+ranking (\S\xref{sec:m-econ}). The model assumes that an identity is not transferable and that a transfer resets its standing,
+since tradeable names are bought by bad types \citep{tadelis1999}; no mechanism that enforces this is specified or tested here.
+
+\paragraph{Related work.} Graph-based sybil defences bound the acceptance of a sybil region by its
+attack edges \citep{douceur2002,yu2006,yu2008,cao2012}, and the bound on the mass a community can hold
+\citep{bianchini2005} and sybilproof transitive trust \citep{resnick2007,resnick2009} are closest to B2; our
+baselines are TrustRank \citep{gyongyi2004}, EigenTrust \citep{kamvar2003}, the Beta reputation
+\citep{josang2002}, review scores and ranking by stake. ``Costly'' in R1 means an entry price that honest and
+dishonest holders pay alike, not a signal whose cost differs by type \citep{spence1973}, and damped delegation
+is the viscous democracy of \citet{boldi2011} and the sybil-proof referral rewards of
+\citet{emek2011,babaioff2012}. Against whitewashing with free identities, \citet{feldman2004} treat a stranger by the recent ratio of
+what strangers provided to what they consumed. \citet{shin2022} show that a learner
+which grants exploration to every registered arm invites an agent to replicate its arms, and budget exploration per
+agent, taking the set of agents as given. Here the identity itself is recycled after a revocation, and the rent comes
+from the platform's own exploration of arrivals (\S\xref{sec:m-theory-fresh}); probation leaves the arrival's prior
+and its place in the explored pool and stages its volume (\S\xref{sec:m-joint}). The full review is in
+Appendix~\xref{sec:related}.

@@ -1,0 +1,362 @@
+<title>REP Benchmark Graph</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="All 10,000 profiles are synthetic. Replaying the seeded generator reproduces every profile, including node 0 and its published numeric sample, with no personal profile as input. The REP benchmark includes k-anon cohort answers, BN254 Pedersen checks computed in the page, and a recorded Jolt verification.">
+<style>
+/* layout: a dark instrument panel. graph canvas left, cohort console right, evidence strips below. */
+:root {
+  --bg: #F3F4F8; --panel: #FFFFFF; --ink: #12131A; --muted: #5B5F73; --line: #D9DCE6;
+  --accent: #3B5BFF; --accent-soft: #E4E9FF; --ok: #13804B; --bad: #B4232C; --warn: #8A5A00;
+  --edge: rgba(40, 50, 90, 0.07);
+  --c0: #3B5BFF; --c1: #0E8A7E; --c2: #B5651D; --c3: #8A3FB8; --c4: #C2185B; --c5: #4F7A12; --c6: #6B7186;
+  --t0: #C9CCD8; --t1: #9FB0F5; --t2: #7088FA; --t3: #3B5BFF; --t4: #1B2FA8;
+  --display: system-ui, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A0A0F; --panel: #12131B; --ink: #E8EAF3; --muted: #8E93AB; --line: #242737;
+  --accent: #3B5BFF; --accent-soft: #171E45; --ok: #4CC38A; --bad: #FF6B6B; --warn: #E3B341;
+  --edge: rgba(140, 160, 255, 0.07);
+  --c0: #5C78FF; --c1: #2EC4B6; --c2: #F2A65A; --c3: #B784E6; --c4: #F06292; --c5: #9CCC65; --c6: #8E93AB;
+  --t0: #2A2D3D; --t1: #2C3A80; --t2: #3B5BFF; --t3: #7D93FF; --t4: #C7D1FF;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0A0A0F; --panel: #12131B; --ink: #E8EAF3; --muted: #8E93AB; --line: #242737;
+  --accent: #3B5BFF; --accent-soft: #171E45; --ok: #4CC38A; --bad: #FF6B6B; --warn: #E3B341;
+  --edge: rgba(140, 160, 255, 0.07);
+  --c0: #5C78FF; --c1: #2EC4B6; --c2: #F2A65A; --c3: #B784E6; --c4: #F06292; --c5: #9CCC65; --c6: #8E93AB;
+  --t0: #2A2D3D; --t1: #2C3A80; --t2: #3B5BFF; --t3: #7D93FF; --t4: #C7D1FF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--display); font-size: 15px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; display: flex; flex-direction: column; gap: 20px; }
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.badge { background: var(--accent); color: #FFFFFF; padding: 3px 8px; border-radius: 3px; font-weight: 600; letter-spacing: 0.1em; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; font-weight: 700; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0; font-weight: 700; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+canvas#g { width: 100%; aspect-ratio: 1 / 1; max-width: 100%; display: block; border-radius: 4px; background: var(--bg); touch-action: none; cursor: grab; }
+select, button { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.form label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.form select { width: 100%; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { font-size: 12px; padding: 4px 7px; }
+.answer { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.big { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; align-items: end; height: 112px; margin-bottom: 6px; }
+.hist div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-family: var(--mono); font-size: 11px; color: var(--muted); gap: 3px; }
+.hist b { display: block; width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 1px; }
+.supp { background: var(--accent-soft); border-radius: 4px; padding: 10px 12px; font-size: 14px; }
+.pill { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .wait { color: var(--warn); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+td.mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; max-width: 100%; }
+pre { font-family: var(--mono); font-size: 12px; line-height: 1.55; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 12px; margin: 0; overflow: auto; max-height: 460px; white-space: pre; }
+.cmd { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.cmd code { flex: 1 1 260px; min-width: 0; font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.note { font-size: 13px; color: var(--muted); max-width: 72ch; margin: 0; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar b { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+@media (prefers-reduced-motion: reduce) { .bar b { transition: none; } }
+</style>
+
+<div class="wrap">
+  <div class="banner"><span class="badge">rep-synth</span><span>10,000 synthetic profiles</span><span>real substrate</span></div>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>REP Benchmark Graph</h1>
+    <p class="lede">A benchmark of 10,000 nodes, sealed with the real REP substrate: BN254 Pedersen commitments, source-scoped nullifiers, a BLAKE3 Merkle log, and Jolt proofs. Businesses ask about cohorts and get counts, provable floors and tier histograms. Individuals are never returned, and a cohort under k = 5 returns nothing.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-graph">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="h-graph">Graph, 10,000 nodes</h2>
+        <span class="label">drag to pan, wheel or pinch to zoom</span>
+      </div>
+      <div class="row" role="group" aria-label="color nodes by">
+        <span class="label">color by</span>
+        <button id="m-arch" class="on" type="button">archetype</button>
+        <button id="m-travel" type="button">travel tier</button>
+        <button id="m-ai" type="button">ai tier</button>
+        <button id="m-mob" type="button">mobility tier</button>
+        <button id="m-gam" type="button">gaming tier</button>
+        <button id="m-reset" type="button">reset view</button>
+      </div>
+      <canvas id="g" aria-label="benchmark graph of 10,000 nodes in archetype clusters with invite edges"></canvas>
+      <div class="legend" id="legend"></div>
+      <p class="note">Clusters are archetypes, sub-clusters are cities. Faint lines are invite edges. Tiers are public bands; the values behind them stay inside commitments.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-cohort">
+      <h2 id="h-cohort">Ask for a cohort</h2>
+      <div class="presets" id="presets" aria-label="business questions sealed by the Rust aggregate"></div>
+      <div class="form">
+        <label><span class="label">context</span><select id="q-ctx"><option value="travel">travel spend</option><option value="ai">ai spend</option><option value="mob">mobility</option><option value="gam">gaming</option></select></label>
+        <label><span class="label">minimum tier</span><select id="q-tier"><option value="1">T1+</option><option value="2">T2+</option><option value="3" selected>T3+</option><option value="4">T4+</option><option value="5">T5</option></select></label>
+        <label><span class="label">city</span><select id="q-city"></select></label>
+        <label><span class="label">archetype</span><select id="q-arch"></select></label>
+      </div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-ped">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="h-ped">Commitment checks, computed in this page</h2>
+      <span id="ped-status" class="pill wait">running</span>
+    </div>
+    <p class="note">Your browser decompresses every BN254 G1 commitment, adds them, and compares the sum to the sealed sum the Rust substrate produced. It also recomputes v&middot;G + r&middot;H for the sample openings. This is real elliptic-curve arithmetic in BigInt, with no library.</p>
+    <div class="bar"><b id="ped-bar"></b></div>
+    <div class="scroll"><table id="ped-table"><thead><tr><th>check</th><th>members</th><th>sum computed here</th><th>result</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-jolt">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="h-jolt">Jolt proof, recorded verification</h2>
+      <span class="pill wait">recorded, not run in this page</span>
+    </div>
+    <p class="note">A Jolt verifier cannot run in a browser, so this is the verbatim output of the shipped verifier on the shipped proof files, captured from a run with an empty cache. The proofs show a cohort answer ("N buyer accounts with T3+ travel: X would buy again") computed over every synthetic review row in a committed daily snapshot, with no row revealed, k = 5 enforced inside the guest, and nothing deleted since the previous day. Five forged bundles are refused. Run it yourself:</p>
+    <div class="cmd"><code id="cmd">cd jolt &amp;&amp; ./verify.sh</code><button id="copy" type="button">Copy</button></div>
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+        <span class="label">proof files (sha256)</span>
+        <div class="scroll"><table id="proofs"><thead><tr><th>file</th><th>bytes</th><th>sha256</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+        <span class="label">transcript</span>
+        <pre id="transcript"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-real">
+    <h2 id="h-real">What is real, what is synthetic</h2>
+    <div class="two">
+      <div><span class="label">real</span><p class="note">Production substrate code: Pedersen commitments on BN254 G1 with a nothing-up-my-sleeve H, source-scoped nullifiers from the identity chain, ContextClaim leaves in a BLAKE3 Merkle log with an inclusion proof, the homomorphic aggregate with k = 5 suppression, and Jolt proofs with BlindFold zk under a deterministic Dory URS.</p></div>
+      <div><span class="label">data sources</span><p class="note">All 10,000 profiles are synthetic. Replaying the seeded generator reproduces every profile, including node 0 and its published numeric sample, with no personal profile as input. The generator uses seed 0x524550000001. The store, products and review rows behind the Jolt proofs are synthetic. Sources and evidence times on claims are set to unknown on purpose.</p></div>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="rep-data">__REP_DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("rep-data").textContent);
+const N = D.n, CTX = ["travel", "ai", "mob", "gam"];
+const CTXNAME = { travel: "travel spend", ai: "ai spend", mob: "mobility", gam: "gaming" };
+const LABEL2CTX = { travel: "travel", ai_spend: "ai", mobility: "mob", gaming: "gam" };
+const CTYPE2CTX = { 1: "ai", 2: "travel", 3: "mob", 4: "gam" };
+const arch = Uint8Array.from(D.arch, c => +c);
+const city = Uint8Array.from(D.city, c => parseInt(c, 36));
+const tier = {}; for (const k of CTX) tier[k] = Uint8Array.from(D.tiers[k], c => +c);
+
+/* ---------- BN254 G1 over BigInt ---------- */
+const P = 21888242871839275222246405745257275088696311157297823662689037894645226208583n;
+const md = a => { a %= P; return a < 0n ? a + P : a; };
+function pw(b, e) { let r = 1n; b = md(b); while (e > 0n) { if (e & 1n) r = r * b % P; b = b * b % P; e >>= 1n; } return r; }
+const SQ = (P + 1n) / 4n, HALF = (P - 1n) / 2n;
+function hexLE(h) { let x = 0n; for (let i = h.length - 2; i >= 0; i -= 2) x = (x << 8n) | BigInt(parseInt(h.substr(i, 2), 16)); return x; }
+function decompress(h) {
+  const last = parseInt(h.substr(62, 2), 16);
+  if (last & 0x40) return null;
+  const x = hexLE(h.substr(0, 62) + (last & 0x3f).toString(16).padStart(2, "0"));
+  const y2 = md(x * x % P * x + 3n);
+  let y = pw(y2, SQ);
+  if (y * y % P !== y2) throw new Error("point not on curve");
+  if ((y > HALF) !== ((last & 0x80) !== 0)) y = P - y;
+  return [x, y, 1n];
+}
+function compress(J) {
+  if (!J || J[2] === 0n) return "00".repeat(31) + "40";
+  const zi = pw(J[2], P - 2n), z2 = zi * zi % P, x = J[0] * z2 % P, y = J[1] * z2 % P * zi % P;
+  const s = x.toString(16).padStart(64, "0"); let out = "";
+  for (let i = 62; i >= 0; i -= 2) out += s.substr(i, 2);
+  return out.substr(0, 62) + (parseInt(out.substr(62, 2), 16) | (y > HALF ? 0x80 : 0)).toString(16).padStart(2, "0");
+}
+function dbl(A) {
+  if (!A || A[1] === 0n) return null;
+  const [X, Y, Z] = A, a = X * X % P, b = Y * Y % P, c = b * b % P;
+  const d = md(2n * (md((X + b) ** 2n) - a - c)), e = 3n * a % P, f = e * e % P, X3 = md(f - 2n * d);
+  return [X3, md(e * (d - X3) - 8n * c), md(2n * Y * Z)];
+}
+function add(A, B) {
+  if (!A) return B; if (!B) return A;
+  const [X1, Y1, Z1] = A, [X2, Y2, Z2] = B, z1 = Z1 * Z1 % P, z2 = Z2 * Z2 % P;
+  const u1 = X1 * z2 % P, u2 = X2 * z1 % P, s1 = Y1 * Z2 % P * z2 % P, s2 = Y2 * Z1 % P * z1 % P;
+  if (u1 === u2) return s1 === s2 ? dbl(A) : null;
+  const h = md(u2 - u1), i = md(4n * h * h), j = h * i % P, r = md(2n * (s2 - s1)), v = u1 * i % P, X3 = md(r * r - j - 2n * v);
+  return [X3, md(r * (v - X3) - 2n * s1 * j), md((md((Z1 + Z2) ** 2n) - z1 - z2) * h)];
+}
+function mul(A, k) { let R = null, Q = A; while (k > 0n) { if (k & 1n) R = add(R, Q); Q = dbl(Q); k >>= 1n; } return R; }
+
+/* commitments per node: index arrays into the concatenated hex */
+const commIdx = {};
+for (const k of CTX) { const a = new Int32Array(N).fill(-1); let j = 0; for (let i = 0; i < N; i++) if (tier[k][i] > 0) a[i] = j++; commIdx[k] = a; }
+const commHex = (k, i) => D.comm[k].substr(commIdx[k][i] * 64, 64);
+const pointCache = {}; for (const k of CTX) pointCache[k] = new Array(N);
+const pointOf = (k, i) => pointCache[k][i] || (pointCache[k][i] = decompress(commHex(k, i)));
+const tick = () => new Promise(r => setTimeout(r, 0));
+async function sealedSum(k, members, onProg) {
+  let S = null;
+  for (let n = 0; n < members.length; n++) { S = add(S, pointOf(k, members[n])); if (n % 250 === 249) { if (onProg) onProg((n + 1) / members.length); await tick(); } }
+  return compress(S);
+}
+
+/* ---------- cohort logic (mirrors aggregate::aggregate) ---------- */
+const K = 5;
+function members(k, minT, c, a) { const m = []; for (let i = 0; i < N; i++) if (tier[k][i] >= minT && (c < 0 || city[i] === c) && (a < 0 || arch[i] === a)) m.push(i); return m; }
+function answerOf(k, m) {
+  const fl = D.ladders[k].floors, h = [0, 0, 0, 0, 0]; let floor = 0;
+  for (const i of m) { const t = tier[k][i]; h[t - 1]++; floor += fl[t - 1]; }
+  return { count: m.length, hist: h, floor, unit: D.ladders[k].unit };
+}
+function fmtFloor(v, unit) {
+  if (unit === "cents") return "$" + Math.round(v / 100).toLocaleString("en-US");
+  return v.toLocaleString("en-US") + " " + unit;
+}
+
+/* ---------- UI: cohort console ---------- */
+const $ = id => document.getElementById(id);
+$("q-city").innerHTML = '<option value="-1">any city</option>' + D.cities.map((c, i) => `<option value="${i}">${c}</option>`).join("");
+$("q-arch").innerHTML = '<option value="-1">any archetype</option>' + D.archetypes.map((c, i) => `<option value="${i}">${c}</option>`).join("");
+let activePreset = null;
+D.cohorts.forEach((q, n) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = q.label; b.id = "p" + n;
+  b.onclick = () => { $("q-ctx").value = CTYPE2CTX[q.ctype]; $("q-tier").value = q.min_tier; $("q-city").value = q.city; $("q-arch").value = q.arch; activePreset = n; run(); };
+  $("presets").appendChild(b);
+});
+for (const id of ["q-ctx", "q-tier", "q-city", "q-arch"]) $(id).onchange = () => { activePreset = null; run(); };
+let runSeq = 0;
+function run() {
+  const seq = ++runSeq;
+  document.querySelectorAll("#presets button").forEach((b, n) => b.classList.toggle("on", n === activePreset));
+  const k = $("q-ctx").value, minT = +$("q-tier").value, c = +$("q-city").value, a = +$("q-arch").value;
+  const m = members(k, minT, c, a), ans = answerOf(k, m), el = $("answer");
+  const pre = activePreset !== null ? D.cohorts[activePreset] : null;
+  if (ans.count < K) {
+    el.innerHTML = `<div class="supp"><b>Below k = ${K}.</b> No count, no floor and no sum are published for this cohort.</div>` +
+      (pre ? `<div class="row"><span class="pill ${pre.suppressed ? "ok" : "bad"}">${pre.suppressed ? "Rust aggregate also suppressed it" : "differs from Rust aggregate"}</span></div>` : "");
+    return;
+  }
+  const max = Math.max(...ans.hist, 1);
+  el.innerHTML = `
+    <div class="row" style="align-items:baseline;gap:10px"><span class="big">${ans.count.toLocaleString("en-US")}</span><span class="label">accounts in the cohort</span></div>
+    <dl class="kv">
+      <dt>provable combined floor</dt><dd>${fmtFloor(ans.floor, ans.unit)}</dd>
+      <dt>cut</dt><dd>${CTXNAME[k]} T${minT}${minT < 5 ? "+" : ""}${c >= 0 ? ", " + D.cities[c] : ""}${a >= 0 ? ", " + D.archetypes[a] : ""}</dd>
+      <dt>sealed sum &Sigma;C</dt><dd id="sum">computing in this page</dd>
+    </dl>
+    <div><span class="label">tier histogram</span><div class="hist">${ans.hist.map((v, t) => `<div><span>${v}</span><b style="height:${(v / max * 70).toFixed(1)}px"></b><span>T${t + 1}</span></div>`).join("")}</div></div>
+    <div class="row" id="match"></div>`;
+  sealedSum(k, m).then(s => {
+    if (seq !== runSeq) return;
+    $("sum").textContent = s.slice(0, 16) + "..." + s.slice(-8);
+    if (pre) {
+      const ok = pre.count === ans.count && pre.combined_floor === ans.floor && pre.sealed_sum === s && pre.histogram.join() === ans.hist.join();
+      $("match").innerHTML = `<span class="pill ${ok ? "ok" : "bad"}">${ok ? "count, floor, histogram and &Sigma;C match the Rust aggregate" : "does not match the Rust aggregate"}</span>`;
+    } else {
+      $("match").innerHTML = `<span class="note">&Sigma;C opens to the cohort's total value only with the members' blindings, which no one here holds.</span>`;
+    }
+  });
+}
+
+/* ---------- graph canvas ---------- */
+const cv = $("g"), cx = cv.getContext("2d");
+let mode = "arch", view = { s: 1, tx: 0, ty: 0 };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw() {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = Math.max(1, Math.round(r.width * dpr));
+  if (cv.width !== W) { cv.width = W; cv.height = W; }
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, W);
+  const pad = W * 0.04, sc = (W - 2 * pad) / 4095 * view.s;
+  const X = i => pad + D.x[i] * sc + view.tx * dpr, Y = i => pad + D.y[i] * sc + view.ty * dpr;
+  cx.strokeStyle = css("--edge"); cx.lineWidth = dpr * 0.6; cx.beginPath();
+  for (let i = 0; i < N; i++) { const p = D.invite[i]; if (p >= 0) { cx.moveTo(X(p), Y(p)); cx.lineTo(X(i), Y(i)); } }
+  cx.stroke();
+  const rad = Math.max(0.9, 1.3 * Math.sqrt(view.s)) * dpr;
+  const pal = mode === "arch" ? [0, 1, 2, 3, 4, 5, 6].map(n => css("--c" + n)) : [0, 1, 2, 3, 4].map(n => css("--t" + n));
+  const groups = pal.map(() => []);
+  for (let i = 0; i < N; i++) groups[mode === "arch" ? arch[i] : tier[mode][i]].push(i);
+  groups.forEach((g, n) => { cx.fillStyle = pal[n]; cx.beginPath(); for (const i of g) { cx.moveTo(X(i) + rad, Y(i)); cx.arc(X(i), Y(i), rad, 0, 6.2832); } cx.fill(); });
+  if (mode === "arch") {
+    cx.font = `600 ${12 * dpr}px ${css("--mono")}`; cx.textAlign = "center"; cx.fillStyle = css("--ink");
+    D.archetypes.forEach((nm, a) => { let sx = 0, sy = 0, n = 0; for (let i = 0; i < N; i += 7) if (arch[i] === a) { sx += X(i); sy += Y(i); n++; } if (n) cx.fillText(nm, sx / n, sy / n - 0.11 * W * view.s); });
+  }
+  const lg = $("legend");
+  lg.innerHTML = mode === "arch" ? D.archetypes.map((nm, a) => `<span><i style="background:var(--c${a})"></i>${nm}</span>`).join("")
+    : ["no claim", "T1", "T2", "T3", "T4"].map((nm, t) => `<span><i style="background:var(--t${t})"></i>${nm}</span>`).join("");
+}
+for (const m of ["arch", ...CTX]) $("m-" + m).onclick = () => { mode = m; document.querySelectorAll('[id^="m-"]').forEach(b => b.classList.toggle("on", b.id === "m-" + m)); draw(); };
+$("m-reset").onclick = () => { view = { s: 1, tx: 0, ty: 0 }; draw(); };
+function zoomAt(f, px, py) { const s2 = Math.min(40, Math.max(0.6, view.s * f)), k = s2 / view.s; view.tx = px - (px - view.tx) * k; view.ty = py - (py - view.ty) * k; view.s = s2; draw(); }
+cv.addEventListener("wheel", e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left - r.width * 0.04, e.clientY - r.top - r.width * 0.04); }, { passive: false });
+const ptrs = new Map(); let pinch = 0;
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); });
+cv.addEventListener("pointerup", e => { ptrs.delete(e.pointerId); pinch = 0; });
+cv.addEventListener("pointercancel", e => { ptrs.delete(e.pointerId); pinch = 0; });
+cv.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); const r = cv.getBoundingClientRect(); if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = d; return; }
+  view.tx += e.clientX - prev[0]; view.ty += e.clientY - prev[1]; draw();
+});
+window.addEventListener("resize", draw);
+if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* ---------- Pedersen checks ---------- */
+async function pedersenChecks() {
+  const tb = document.querySelector("#ped-table tbody"), bar = $("ped-bar");
+  const rows = [];
+  const G = decompress(D.pedersen.G), H = decompress(D.pedersen.H);
+  let ok = 0;
+  for (const s of D.samples) if (compress(add(mul(G, BigInt(s.v)), mul(H, hexLE(s.rs)))) === s.c) ok++;
+  rows.push(`<tr><td>sample openings: C = v&middot;G + r&middot;H</td><td>${D.samples.length}</td><td class="mono">recomputed ${D.samples.length} points</td><td><span class="pill ${ok === D.samples.length ? "ok" : "bad"}">${ok} of ${D.samples.length} open</span></td></tr>`);
+  tb.innerHTML = rows.join("");
+  let all = true, done = 0; const total = D.aggregates.reduce((s, a) => s + a.count, 0);
+  for (const a of D.aggregates) {
+    const k = LABEL2CTX[a.label], m = []; for (let i = 0; i < N; i++) if (tier[k][i] > 0) m.push(i);
+    const s = await sealedSum(k, m, f => { bar.style.width = ((done + f * m.length) / total * 100).toFixed(1) + "%"; });
+    done += m.length; const match = s === a.sealed_sum; all = all && match && ok === D.samples.length;
+    rows.push(`<tr><td>&Sigma;C over every ${CTXNAME[k]} claim</td><td>${m.length.toLocaleString("en-US")}</td><td class="mono">${s}</td><td><span class="pill ${match ? "ok" : "bad"}">${match ? "equals Rust sealed_sum" : "mismatch"}</span></td></tr>`);
+    tb.innerHTML = rows.join("");
+  }
+  bar.style.width = "100%";
+  const st = $("ped-status"); st.className = "pill " + (all ? "ok" : "bad"); st.textContent = all ? "all checks pass" : "a check failed";
+}
+
+/* ---------- Jolt section ---------- */
+$("transcript").textContent = D.jolt.transcript;
+document.querySelector("#proofs tbody").innerHTML = D.jolt.proofs.map(p => `<tr><td class="mono">${p.file}</td><td class="mono">${p.bytes.toLocaleString("en-US")}</td><td class="mono">${p.sha256}</td></tr>`).join("");
+$("copy").onclick = async () => {
+  const t = $("cmd").textContent;
+  try { await navigator.clipboard.writeText(t); $("copy").textContent = "Copied"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("cmd")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copy").textContent = "Selected"; }
+  setTimeout(() => { $("copy").textContent = "Copy"; }, 1500);
+};
+
+draw();
+$("p0").click();
+setTimeout(pedersenChecks, 50);
+</script>

@@ -1,0 +1,30 @@
+# real-user derived data never enters git
+data_private/
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/
+*.aux
+*.log
+*.out
+*.synctex.gz
+target/
+.venv/
+*.egg-info/
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/*-arxiv.tar.gz
+paper/__pycache__/
+
+# generated or not for git (2026-12-05)
+joint/out/
+
+# Generated artifacts
+artifact/lean/.lake/build/
+paper-short/*.blg
+paper-short/*.aux
+paper-short/*.log
+paper-short/*.out
+paper-short/__pycache__/

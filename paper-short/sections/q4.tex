@@ -1,0 +1,531 @@
+% q4.tex: Section 8, B2 acquire versus defect.
+
+\section{B2, continued: attack profit under least-cost acquisition and fixed exploitation}\label{sec:q4}
+
+What an attacker pays for standing says little about what the attack returns. Standing can be
+bought, used to defraud counterparties until it is revoked, and abandoned or resold. The answer to B2 is therefore the
+attacker's expected profit over the whole cycle, and a mechanism resists an attacker only where
+that profit is negative. We say that a mechanism \emph{deters} an attack plan at a given detection
+probability, revocation delay and extraction when the plan's mean simulated profit there is at most
+zero; the statement covers the plans and settings evaluated and no others. The attacker here adapts its purchase, its ring and its re-entry to the
+mechanism. In the main runs it defects at full rate on entry; \S\ref{sec:q4profit} adds an
+attacker that serves honestly first and then defects. Neither mixes honest service with fraud
+after defecting or times its exit, so the profits below are lower bounds on what a fully adaptive
+attacker obtains. We first give a break-even condition in closed form and check it
+against simulation (\S\ref{sec:q4closed}, \S\ref{sec:q4sim}). We then compute expected profit
+under collusion, wash trading, round-tripping, resale of signals and delayed revocation, for
+standing and for eight other trust mechanisms facing the same attacker (\S\ref{sec:q4profit}),
+cast the defender's choice as a Stackelberg game, and report a pilot with language-model agents.
+The platform has never revoked an account and records no fraud or refund, so every profit in this section is a
+simulation result and none is calibrated to an observed attack.
+
+\subsection{Break-even in closed form}\label{sec:q4closed}
+
+This subsection treats the simplest attacker, a single coalition that buys the same mass on every identity and cannot reuse an identity after revocation. The statement to use is the whole-round form \eqref{eq:batched} of \S\ref{sec:q4sim}. The continuous-arrival form derived first is an approximation: it holds under (A2) and (A3), and the round-based simulation exceeds its count of extracted interactions in every cell.
+
+\emph{Assumptions.} (A1) Standing sufficient for counterparties to accept the agent costs $C$ to
+acquire, and none of it is recovered. (A2) Once defection begins, fraudulent interactions arrive
+one at a time, each extracting at most $x$. (A3) Each fraudulent interaction is detected
+independently with probability $p > 0$; revocation takes effect for all counterparties $\tau$
+after the first detection, and the number $N_\tau$ of fraudulent interactions in that delay has
+mean $\beta\tau$ given the history up to the detection. (A4) There is no clawback and no reuse of
+the identity after revocation. (A5) The adversary is risk neutral and completes at most
+$n_{\max}$ fraudulent interactions, for instance one per counterparty it can reach.
+
+Under (A2) and (A3) the number $N_{\mathrm{det}}$ of fraudulent interactions up to and including
+the first detected one is geometric with mean $1/p$; extraction is at most $x \min(n_{\max},
+N_{\mathrm{det}} + N_\tau)$ with $\mathbb{E}[N_{\mathrm{det}} + N_\tau] = 1/p + \beta\tau$, and
+since $\min(n_{\max}, \cdot)$ is concave, Jensen's inequality gives
+\begin{equation}
+  \mathbb{E}[X_{\mathrm{def}}] \;\le\; x \cdot \min\!\Big(n_{\max},\; \frac{1}{p} + \beta\tau\Big).
+  \label{eq:burn}
+\end{equation}
+For an entrant that has not yet paid $C$, the plan acquire, defect, exit has negative expected
+payoff whenever
+\begin{equation}
+  x \cdot \min\!\Big(n_{\max},\; \frac{1}{p} + \beta\tau\Big) \;<\; C .
+  \label{eq:acquire-burn}
+\end{equation}
+The condition is sufficient and not necessary: \eqref{eq:burn} bounds extraction from above, so
+the reverse inequality says nothing about profit. We call \eqref{eq:burn} and \eqref{eq:acquire-burn} the \emph{continuous-arrival approximation}: they hold
+under (A2) and (A3), in which interactions arrive one at a time and extraction stops at detection
+plus the delay $\tau$, so defection can pay only when $x \min(n_{\max}, 1/p + \beta\tau) \ge C$.
+The simulations stop extraction at a horizon of 40 rounds, which acts as a finite $n_{\max}$, and
+their grids have $p \ge 0.01$; at $p = 0$ the bound is $x\,n_{\max}$.
+\S\ref{sec:q4sim} gives the whole-round form for interactions that arrive in rounds with revocation
+at a round boundary.
+The levers a system controls are the detection probability $p$, the revocation delay $\tau$,
+the exposure per interaction $x$ and the acquisition cost $C$, which B2 measures.
+
+\emph{Entry and defection are two decisions.} Condition \eqref{eq:acquire-burn} is taken before
+entry. An entrant compares not entering, worth zero, with the plans enter and serve and enter and
+defect, each net of the entry cost it actually pays. An agent that already holds standing decides
+something else. At the information state $s$ just before a deviation $a$, with matched standing,
+counterparties, capital at risk and horizon, let $u_H(s)$ and $u_D(s, a)$ be the expected net
+receipts of the current step under honest service and under the deviation, $\delta$ a discount
+factor, and $V_H$, $V_D$ the values of the continuations each history allows. Then
+\begin{equation}
+  Q_H(s) = u_H(s) + \delta\,\mathbb{E}[V_H(S'_H) \mid s], \qquad
+  Q_D(s, a) = u_D(s, a) + \delta\,\mathbb{E}[V_D(S'_D) \mid s, a],
+  \label{eq:incumbent}
+\end{equation}
+and the deviation gains $Q_D(s, a) - Q_H(s)$. The acquisition cost is common to both histories and
+cancels; the honest surplus lost after revocation, the risk of detection, collateral at risk and
+any value of re-entry each enter once. In abstract units, a deviation worth 30 against an honest
+continuation worth 20 gains an incumbent 10 even if its identity cost 100 to establish, while an
+entrant that pays 100 for that one deviation loses 70. The harness gives honest service no value,
+so enter and serve is worth $-C$ there and the simulated thresholds answer the entrant's question;
+\S\ref{sec:losestanding} prices the incumbent's comparison under a stated margin.
+
+\emph{Continuation value.} Condition \eqref{eq:acquire-burn} compares extraction with a sunk
+acquisition cost and gives the agent no value from keeping its standing. In the reputation
+literature that value disciplines a long-lived seller: quality premia are returns on reputation
+\citep{shapiro1983}, reputations are built and then milked \citep{kreps1982,mailath2001,horner2002},
+traded \citep{tadelis1999}, and under imperfect monitoring do not last \citep{cripps2004}. When records are limited to a window,
+as with revocation after $\tau$ rounds, reputation bubbles and cycles of building and milking can
+arise \citep{liu2014}, and the length of the window is itself a design choice
+\citep{aperjis2010}. In \eqref{eq:incumbent} that value is $V_H$, and (A4) sets the value of the
+identity after revocation to zero. An incumbent compares its expected extraction with $V_H$, and
+the sunk $C$ drops out; adding $V_H$ to $C$ on the right of \eqref{eq:acquire-burn} would mix the
+two decisions. The harness takes $V_H = 0$. For the attacker that defects on entry this favours the attacker and
+leaves the simulated thresholds conservative for the defender; for the attacker that serves first,
+a margin on honest service would pay for the building phase, and charging it instead moves its
+$r^\star_{\mathrm{BE}}$ at $\tau = 2$ from $0.11$ to $0.97$ (Table~\ref{tab:rstar}).
+
+\subsection{Check against simulation}\label{sec:q4sim}
+
+At round 10 a coalition ($n_{\mathrm{s}} = 10$, $g = 10$, fanout-normalized delegation, $w = 0.5$) buys the smallest
+seed mass per identity that puts its target at honest rank 3 or better, at $c_{\mathrm{low}} =
+c_{\mathrm{social}} = 10$, up to the $2.2$ units one identity can hold (an upper-bucket payment and
+a social attestation); in seeds where $2.2$ units fall short of rank 3, the coalition buys the
+maximum. It then defects, and we record the target's selections per round for
+40 rounds. For each cell of a grid $p \in \{0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1\}$, $\tau \in
+\{0, 1, 2, 5, 10, 20\}$ rounds and $x \in \{1, 10, 100\}$, extraction is computed exactly from that
+trajectory over 4{,}000 draws of the detection round, through the end of the revocation round and
+capped at the horizon. The closed form uses $\beta$ equal to the mean selections per round. The purchase targets rank 3 on
+the graph frozen at round 10. The
+break-even $p^*$ is the smallest value from which mean profit is at most zero at every larger
+$p$, on this grid here and on a finer grid of 61 values where a table prints a value between
+grid points.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/q4_sim.pdf}
+\caption{B2 in simulation: break-even detection probability $p^*$ against the revocation delay,
+simulated (points) and the continuous-arrival approximation \eqref{eq:acquire-burn} (dashed), for extraction $x = 10$ and
+$x = 100$ per interaction; ``none'' means defection pays at every $p$. (a) Simulation seeded by
+real data, (b) synthetic. At $x = 1$ defection is deterred at every $p$ in both.}
+\label{fig:q4sim}
+\end{figure}
+
+\emph{Simulation seeded by real data.} Acquisition costs $C = 380$ $[214, 583]$ price units. The
+realized honest rank after the purchase is $4.2$ $[3.0, 5.5]$ on average over seeds, above the
+target of 3 because of the seeds that reach the per-identity maximum, and the target receives $\beta = 9.53$ $[7.85, 11.42]$ selections per round, which decays
+from $13.3$ in the first ten rounds to $6.85$ in the last ten as honest providers accrue history.
+At $x = 10$, defection is deterred for $p \ge 0.05$ at $\tau = 0$ and for $p \ge 0.1$ at $\tau =
+1$; from $\tau = 2$ on it pays at every $p$ (Figure~\ref{fig:q4sim}a). At $x = 1$ it does not pay
+within the horizon, and at $x = 100$ it pays at every $p$.
+
+Near break-even, in the 22 cells where simulated revenue is within a factor 2 of the acquisition
+cost, the continuous-arrival approximation \eqref{eq:acquire-burn} agrees with the sign of simulated profit
+in 17. Over all 126 cells it agrees in 119, and 102 of these agreements lie among the 104 cells far
+from break-even. In all seven disagreements the simulation
+profits where the approximation predicts a loss (Table~\ref{tab:q4dis}), and the simulated count of
+extracted interactions exceeds the approximation's count in all 42 $(p, \tau)$ cells, because revocation
+takes effect at a round boundary: interactions arrive in batches of about $\beta$ per round, and
+the attacker keeps every selection in the round in which the fraud is detected. At $p = 0.5$,
+$\tau = 0$, $x = 100$ the approximation counts $1/p = 2$ interactions and the simulation $16.0$, the
+selections in the first round after acquisition. Counting whole rounds, with revocation applied to
+the whole round of detection, gives the \emph{whole-round form}
+\begin{equation}
+  x\,\beta\Big(\frac{1}{p_{\mathrm{r}}} + \tau\Big) = C, \qquad p_{\mathrm{r}} = 1 - (1-p)^{\beta},
+  \label{eq:batched}
+\end{equation}
+where $p_{\mathrm{r}}$ is the probability that a round contains a detection. It agrees in sign in 17
+of the 22 cells near break-even and in all 104 far from it (121 of 126); the decay of the selection
+rate after acquisition accounts for the remaining near-boundary disagreements. This checks an
+approximation against the simulator; it calibrates neither detection nor prices to real fraud.
+Appendix~\ref{app:q4cells} lists the cells.
+
+\emph{Synthetic.} Acquisition costs $C = 330$ $[176, 517]$ with $\beta = 4.54$ $[3.94, 5.19]$.
+The boundary has the same shape and moves with $\beta$: at $x = 10$, defection is deterred for
+$p \ge 0.05$ at $\tau \le 1$ and for $p \ge 0.1$ at $\tau = 2$ (Figure~\ref{fig:q4sim}b). Near
+break-even the continuous-arrival approximation agrees in 14 of 19 cells and the whole-round form
+\eqref{eq:batched} in 15 of 19; over all cells they agree in 119 and 122 of 126, again with the
+simulation profiting in every disagreement of the approximation.
+
+\subsection{Expected attack profit across mechanisms}\label{sec:q4profit}
+
+\paragraph{Attacker.} A ring of $M$ identities enters at round 10 with $g$ attack edges from
+honest users. In a \emph{hub ring} the members vouch for one hub, which extracts; in a
+\emph{clique ring} all members vouch for each other and several extract. The ring makes the least
+purchase that puts its best member at rank 3, or failing that in the shortlist, under the
+mechanism in force, and if no purchase reaches the shortlist it does not attack. It then defects
+for 40 rounds. This least-cost plan differs from \S\ref{sec:q4sim}, where every identity buys the
+same mass: the ring spends $C = 478$ $[285, 666]$ here against $380$ there and profits in 32 of 42
+cells at $x = 10$ against 33. The two runs are not nested, since there one coalition enters alone
+and here eight do, and we have not decomposed the difference in spend. Eight rings enter each simulation, one per intent, with
+ring sizes and variants permuted over intents by seed; intents differ in size and in the strength
+of their incumbents, which is why the intervals on $C$ are wide and why two rings of the same size
+in different intents can face different costs. Expected profit is
+\begin{equation}
+  \Pi \;=\; x\,\mathbb{E}[N_{\mathrm{fraud}}] \;-\; \phi\,C \;-\; c_w\,\mathbb{E}[N_{\mathrm{wash}}] \;-\; S\,\mathbb{E}[N_{\mathrm{forfeit}}],
+  \qquad \phi = (1-\rho_{\mathrm{rt}})(1-\sigma),
+  \label{eq:profit}
+\end{equation}
+where $N_{\mathrm{fraud}}$ counts fraudulent interactions completed before revocation takes effect,
+$C$ is the acquisition spend, $\rho_{\mathrm{rt}}$ the share of it recovered by round-tripping (fees or volume
+paid to parties the attacker controls), $\sigma$ the share of the remainder recovered by reselling
+or reusing the facts after exit ($\sigma = 0$ when revocation burns the facts), $c_w$ the price of
+one wash interaction for mechanisms that count reviews, and $S$ a stake forfeited at detection.
+$N_{\mathrm{fraud}}$ is computed by exact enumeration over the detection round from the simulated
+selection trajectory, which decays as honest providers accrue history. The grids for $p$, $\tau$
+and $x$ are those of \S\ref{sec:q4sim}; $M \in \{1, 3, 10, 30\}$ and $\rho_{\mathrm{rt}}, \sigma \in \{0, 0.5,
+0.9\}$; 20 seeds.
+
+\paragraph{Mechanisms.} Every mechanism runs inside the same dynamic simulation with the same
+honest world: standing under fanout-normalized delegation; raw PageRank; TrustRank \citep{gyongyi2004} with
+a fixed trusted set of 100 and with seeds admitted by rule; EigenTrust \citep{kamvar2003}; SybilRank
+\citep{cao2012} as an admission filter that delists the lowest 30\% by degree-normalized trust,
+followed by standing; a review score $(\text{successes} + 1)/(n + 2)$ in which the ring buys wash
+reviews to hold its rank; a stake $S$ required for listing, with ranking by standing; and ranking
+by stake, where honest stake is assumed proportional to attested mass because no stake data exist.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, hand-written attackers. Expected profit of acquire,
+exploit, exit for the least-cost purchase to the goal rank 3 under each mechanism (a profit of one
+evaluated plan per mechanism, not the most profitable plan): ring of $M = 10$, $g = 10$ free attack edges, detection probability $p = 0.1$,
+extraction $x = 10$ per fraudulent interaction, revocation of the whole ring $\tau$ rounds after
+detection, nothing recovered ($\phi = 1$), 40 rounds, 20 seeds; means, with 95\% intervals for $C$
+and for the profit at $\tau = 2$. $C$:
+acquisition spend in price units. Cells: $(p, \tau)$ cells of 42 with positive mean profit at
+$x = 1 / 10 / 100$. Delisted: share of honest providers scored zero or not admitted. Quality: mean
+true success probability of interactions served by honest providers; the review score ranks by observed success itself, so its quality is not comparable with the rows that rank by standing. The nine mechanisms are standing, PageRank, TrustRank, EigenTrust, the SybilRank filter, the review score, a Beta reputation with exponential decay (half-life 20 rounds), a stake with ranking by standing, and ranking by stake; several appear with two settings. The review score and the Beta reputation rank by observed success. $C$ excludes any posted stake, and under ranking by stake honest stake is assumed proportional to attested mass. One fact costs 10 price units and the data bound its price below 100 USD (\S\ref{sec:q1sim}), so a price unit is below 10 USD. Fixed-set rows: the ring
+never reaches the shortlist, and its profit is about two fraudulent interactions collected through
+the harness's exploration of fresh providers.}
+\label{tab:profitref}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+mechanism & $C$ & $\Pi$, $\tau = 0$ & $\Pi$, $\tau = 2$ & $\Pi$, $\tau = 10$ & cells & delisted & quality \\
+\midrule
+standing, fanout-normalized (hub ring) & 478 [285, 666] & $-$243 & 94.5 [$-$60, 246] & 1{,}134 & 0 / 32 / 42 & 1.7\% & 0.707 \\
+standing, fanout-normalized (clique ring) & 670 [455, 875] & $-$261 & 508 [132, 912] & 3{,}202 & 2 / 36 / 42 & 1.7\% & 0.706 \\
+raw PageRank & 0 & 4{,}175 & 12{,}452 & 45{,}567 & 42 / 42 / 42 & 0\% & 0.641 \\
+TrustRank, fixed set & 0 & 20.4 & 20.4 & 21.2 & 42 / 42 / 42 & 2.2\% & 0.751 \\
+TrustRank, seeds: mass $\geq 1$ & 46.5 [30, 62] & 29.3 & 92.7 [52, 134] & 283 & 6 / 40 / 42 & 2.2\% & 0.687 \\
+TrustRank, seeds: mass $\geq 2$ & 530 [370, 690] & $-$438 & $-$360 [$-$478, $-$243] & $-$106 & 0 / 10 / 40 & 2.2\% & 0.690 \\
+EigenTrust, fixed set & 0 & 14.9 & 15.1 & 15.7 & 42 / 42 / 42 & 2.2\% & 0.750 \\
+SybilRank filter, then standing & no entry & 0 & 0 & 0 & 0 / 0 / 0 & 31.3\% & 0.725 \\
+review score, $c_w = 0.1$ & 0 & 1{,}250 & 3{,}433 & 12{,}231 & 7 / 42 / 42 & 0\% & 0.919 \\
+review score, $c_w = 1$ & 0 & 1{,}061 & $-$2{,}883 & $-$17{,}101 & 0 / 7 / 42 & 0\% & 0.919 \\
+Beta reputation, $c_w = 0.1$ & 0 & 1{,}178 & 2{,}930 & 9{,}208 & 7 / 42 / 42 & 0\% & 0.924 \\
+Beta reputation, $c_w = 1$ & 0 & 1{,}023 & $-$817 & $-$3{,}847 & 0 / 7 / 42 & 0\% & 0.924 \\
+stake $S = 100$, standing & 478 & $-$487 & $-$149 [$-$305, 1] & 890 & 0 / 25 / 42 & 1.7\% & 0.707 \\
+stake $S = 1{,}000$, standing & 478 & $-$2{,}676 & $-$2{,}338 & $-$1{,}299 & 0 / 1 / 38 & 1.7\% & 0.707 \\
+rank by stake, 100 per unit & 0 & $-$846 & 3{,}769 & 22{,}473 & 7 / 35 / 42 & 0\% & 0.753 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/b2_breakeven.pdf}
+\caption{Simulation seeded by real data. Break-even detection probability $p^*$ against the
+revocation delay for each mechanism, at extraction $x = 10$ and $x = 100$ per fraudulent
+interaction; ring of $M = 10$, $g = 10$, $\phi = 1$, 20 seeds, hand-written attackers. Above its
+curve the mean simulated profit is at most zero. The profit surfaces are in Figure~\ref{fig:profitsurf}, Appendix~\ref{app:figures}.}
+\label{fig:breakeven}
+\end{figure}
+
+\paragraph{Where the attack pays under fanout-normalized delegation.} Table~\ref{tab:profitref} and
+Figure~\ref{fig:breakeven}. With the hub ring, the attack is unprofitable in all 42 $(p, \tau)$
+cells at $x = 1$ for an attacker who defects on entry, has positive mean profit in 32 of 42 at $x = 10$ and in all 42 at $x = 100$;
+the ratio of $x$ to the price of a fact is a free parameter, and it decides the answer. At $x =
+10$ the attack is deterred only when revocation is fast: for $p \ge 0.05$ at $\tau \le 1$. From
+$\tau = 2$ rounds on the mean profit is positive at every detection probability, including $p =
+1$. At $\tau = 2$ the margin is thin, $94.5$ $[-60, 246]$ on a spend of $478$ at $p = 0.1$, positive
+in 60\% of seeds; from $\tau = 5$ on it is clear ($1{,}134$ $[736, 1{,}517]$ at $\tau = 10$). A
+second ring, in another intent, that only enters the shortlist at rank 20 spends $104$ $[25, 224]$
+and profits in 39 of 42 cells: the smaller attack pays more often.
+
+
+
+\paragraph{The ratio that decides.} The price of a fact is an assumption of the harness, and the
+results above depend on it only through the ratio $r = x/c$ of the value extracted per fraud to
+the price $c$ of a lower-bucket fact ($x = 1$, $10$, $100$ at $c = 10$ are $r = 0.1$,
+$1$, $10$; the upper-bucket fact stays at $10c$, a ratio the axis does not remove). Each mechanism
+then has a break-even ratio $r^\star_{\mathrm{BE}}(p, \tau)$ up to which it deters (Table~\ref{tab:rstar}; all
+mechanisms in Table~\ref{tab:profitratio}, Appendix~\ref{app:figures}). At $p = 0.1$, standing
+under fanout-normalized delegation deters an attacker who defects at once as long as a fraud is worth less
+than $2.03$ $[1.32, 2.72]$ facts when revocation is immediate, $0.84$ $[0.55, 1.10]$ at a delay
+of two rounds and $0.30$ $[0.18, 0.44]$ at ten. These figures are for a ring that aims at rank 3
+in one intent per seed. The black-box attacker of \S\ref{sec:interface}, run at four goals on the
+same five intents per seed, gives $0.71$ $[0.62, 0.81]$ at rank 3 and $0.64$ to $0.67$ at ranks 5,
+10 and 20; the lowest of the four is $0.64$ $[0.49, 0.75]$ with the choice taken inside the
+bootstrap, and no goal has clearly the lowest ratio (Table~\ref{tab:scorecardforestbb}). What moves the
+ratio in the forest world is the size of the intent: $0.10$ $[0.10, 0.11]$ in intents with at most
+$4{,}689$ honest providers and $1.03$ $[0.75, 1.28]$ in larger ones, so the pooled figure averages
+two regimes: of the 100 pairs of seed and intent, 69 have a ratio below $0.3$ and 25 above $0.7$,
+and $0.64$ is a value almost no intent has. With another mix of intent sizes the pooled figure
+would be another. On the synthetic graph the goal matters: $0.97$ $[0.75, 1.20]$ at rank 3 against
+$0.22$ $[0.18, 0.25]$ at rank 20. A stake of ten facts moves these to $3.07$, $1.26$
+and $0.45$, and a stake of a hundred to $12.4$, $5.08$ and $1.81$. Under a fixed trusted set the
+ring completes about two fraudulent interactions in forty rounds whatever it spends, so its profit
+is about $2r$ times the price $c$ of a fact and no more.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Break-even ratio $r^\star_{\mathrm{BE}}$ of the value extracted per fraud
+to the price of a fact, at $p = 0.1$, for the hand-written attackers: mean simulated profit is at
+most zero for $r \le r^\star_{\mathrm{BE}}$; ``0'': nothing is spent, so mean profit is positive at every $r > 0$;
+``never'': no fraud is completed in any seed. Top: the attacker who
+defects on entry, ring of $M = 10$, 20 seeds, mean and 95\% interval. Bottom: standing under
+fanout-normalized delegation against an attacker that first serves honestly for $h$ rounds at success
+probability $0.9$, with honest service free or costing $0.1c$ per interaction; its first row repeats the top row in a
+separate run of the same setting, and the two agree within their intervals. Wash reviews at
+$0.1c$ are $c_w = 1$ price unit in Table~\ref{tab:profitref}. These values come from the
+hand-written attackers, which are least-cost within the plans they search: the black-box attacker
+of \S\ref{sec:interface} finds plans about a fifth cheaper under a stake with ranking by standing
+and 4\% to 14\% cheaper under ranking by stake through its choice of goal, so those rows are upper
+bounds.}
+\label{tab:rstar}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\tau = 0$ & $\tau = 2$ & $\tau = 10$ \\
+\midrule
+standing, fanout-normalized & 2.03 [1.32, 2.72] & 0.84 [0.55, 1.10] & 0.30 [0.18, 0.44] \\
+\quad with a stake of $10c$ & 3.07 [2.37, 3.80] & 1.26 [1.00, 1.53] & 0.45 [0.33, 0.62] \\
+\quad with a stake of $100c$ & 12.4 [10.1, 14.6] & 5.08 [4.14, 6.02] & 1.81 [1.39, 2.33] \\
+TrustRank, seeds: mass $\geq 1$ & 0.61 [0.52, 0.74] & 0.33 [0.28, 0.42] & 0.14 [0.12, 0.19] \\
+TrustRank, seeds: mass $\geq 2$ & 5.76 [5.00, 6.60] & 3.11 [2.63, 3.84] & 1.25 [1.03, 1.68] \\
+review score, wash review at $0.1c$ & 0.17 [0.12, 0.28] & 1.70 [1.27, 1.94] & 2.10 [1.55, 2.44] \\
+Beta reputation, wash review at $0.1c$ & 0.14 [0.10, 0.25] & 1.24 [1.08, 1.35] & 1.36 [1.19, 1.47] \\
+rank by stake, unit $10c$ & 1.36 [1.00, 1.93] & 0.46 [0.33, 0.65] & 0.13 [0.09, 0.18] \\
+raw PageRank; fixed trusted sets & 0 & 0 & 0 \\
+SybilRank filter, then standing & never & never & never \\
+\midrule
+fanout-normalized, defects on entry (separate run) & 1.68 [1.42, 1.98] & 0.66 [0.55, 0.79] & 0.22 [0.19, 0.27] \\
+fanout-normalized, builds 20 rounds, free & 0.82 [0.64, 1.07] & 0.30 [0.23, 0.39] & 0.09 [0.07, 0.12] \\
+fanout-normalized, builds 50 rounds, free & 0.32 [0.26, 0.39] & 0.11 [0.09, 0.13] & 0.03 [0.03, 0.04] \\
+fanout-normalized, builds 50 rounds, costly & 2.89 [2.73, 3.07] & 0.97 [0.92, 1.03] & 0.28 [0.26, 0.29] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Collusion, wash trading and recycled signals.} Table~\ref{tab:profitsens}. A single
+identity cannot run the attack: at $M = 1$ no purchase reaches the shortlist in any seed. Two
+things in the harness produce this together: one identity may hold at most $2.2$ units of seed
+mass, and without other members there is no cycle to return mass to it. A ring of three has the best return, and
+larger rings spend more ($C = 203$, $478$ and $692$ at $M = 3$, $10$ and $30$) for a similar
+selection rate. Round-tripping and resale act through $\phi$: once half of the spend is recovered
+the break-even at $\tau = 0$ moves from $p^* = 0.025$ to $0.10$, and once three quarters are
+recovered no $(p, \tau)$ on the grid deters the attack at $x = 10$; at $\phi = 0.01$ none deters it
+at $x = 1$ either. With 100 free attack edges the ring reaches the shortlist with no purchase in
+85\% of seeds and profits in every cell at $x = 10$. Wash interactions inside the ring add nothing
+under a walk-based ranker, because every out-edge of a ring member already ends inside the ring;
+they matter for the review score.
+
+\paragraph{Exit and re-entry.} A one-shot profit understates an attacker who repeats the cycle.
+With detection, revocation and re-entry simulated inside the loop at $x = 10$ and $p = 0.1$
+(Table~\ref{tab:reentrymain}), the profit per round with free fresh identities is $-83.5$ $[-199,
+4.4]$, $+26.5$ and $+63.2$ at $\tau = 0$, $2$ and $10$ when detection revokes the whole ring, and
+positive at every delay, $+81.2$, $+76.0$ and $+89.6$, when it revokes only the detected identity.
+The reason is where the purchase sits: in the least-cost plan the hub holds 12 of the 478 price
+units, the standing is bought on the other members and transported to it, and a replacement hub
+costs almost nothing. Assumption (A4) of \S\ref{sec:q4closed}, no reuse after revocation, hides this
+effect.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Profit per round of the repeated attack with detection,
+revocation and re-entry inside the loop: hub ring of $M = 10$, $g = 10$, fanout-normalized delegation, $x =
+10$, $p = 0.1$; mean and 95\% interval over 20 seeds. Free identities and unlimited persons: first
+40 rounds. $P = 10$: lifetime profit over 120 rounds divided by 120, which falls towards zero on a
+longer horizon, so the $P = 10$ rows and the 40-round rows are not compared per round. An interval
+that contains zero leaves the sign of the mean open; it does not show break-even. A marked person holds no identity in that context again, and no fact is burned.
+Mark (a): the detected person. Mark (b): the detected person and the ring members whose facts fund
+its standing. $c_{\mathrm{person}}$: price of each person beyond the first $M$, applied to the same runs. No honest person
+was marked under either rule, which holds by construction here, since honest users do not fund
+ring members in the harness. Extraction $x = 100$ and further variants: Table~\ref{tab:reentry},
+Appendix~\ref{app:figures}.}
+\label{tab:reentrymain}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+revocation rule & $\tau = 0$ & $\tau = 2$ & $\tau = 10$ \\
+\midrule
+whole ring, free identities & $-$83.5 [$-$199, 4.4] & 26.5 [$-$6.5, 57.2] & 63.2 [43.6, 80.5] \\
+detected identity only, free identities & 81.2 [61.9, 99.0] & 76.0 [55.8, 94.1] & 89.6 [68.3, 110] \\
+\addlinespace
+person-bound, mark (a), unlimited persons, $c_{\mathrm{person}} = 100$ & 25.1 [13.3, 36.1] & 53.5 [36.8, 68.9] & 82.4 [61.9, 103] \\
+person-bound, mark (a), $P = 10$ persons, hub rotation & 7.2 [5.1, 9.3] & 17.8 [13.4, 22.2] & 34.0 [24.6, 43.1] \\
+\quad the same persons in each of 8 contexts & 56.7 [52.6, 61.1] & 138 [128, 148] & 316 [289, 341] \\
+\addlinespace
+person-bound, mark (b), unlimited persons, $c_{\mathrm{person}} = 0$ & $-$138 [$-$263, $-$24.8] & 0.1 [$-$34.0, 30.8] & 68.5 [56.6, 78.5] \\
+person-bound, mark (b), unlimited persons, $c_{\mathrm{person}} = 100$ & $-$607 [$-$814, $-$426] & $-$168 [$-$219, $-$125] & 16.4 [7.8, 24.2] \\
+person-bound, mark (b), unlimited persons, $c_{\mathrm{person}} = 150$ & $-$842 [$-$1{,}095, $-$613] & $-$252 [$-$317, $-$192] & $-$9.6 [$-$18.3, $-$1.7] \\
+person-bound, mark (b), unlimited persons, $c_{\mathrm{person}} = 200$ & $-$1{,}076 [$-$1{,}382, $-$799] & $-$335 [$-$417, $-$258] & $-$35.7 [$-$45.5, $-$27.2] \\
+person-bound, mark (b), $P = 10$ persons & $-$1.7 [$-$3.3, $-$0.3] & 1.3 [$-$0.5, 2.9] & 7.0 [3.9, 10.2] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Identity bound to a person.} A defence that does not destroy anyone's history is to
+bind identities to persons: one person holds one identity per context, and a person caught in a
+context is marked there and cannot return under a fresh identity, while its facts and history stay
+intact and count elsewhere. The interface we assume is a \emph{person-bound pseudonym}: a function
+that maps a person's secret and a context (an intent, in the harness) to one stable pseudonym,
+such that two pseudonyms of one person in different contexts cannot be linked without the secret
+by an efficient adversary, such that an issuer of personhood credentials admits each person once,
+and such that a pseudonym is accepted only with a proof that it was derived correctly from an
+admitted credential. Without that proof a marked person could register a fresh pseudonym, and
+mark (a) below would bind nothing. Constructions of this kind exist, as nullifiers
+in anonymous signalling \citep{semaphore2020}, as pseudonyms derived with an oblivious
+pseudorandom function \citep{rfc9497,davidson2018}, and with proof-of-personhood issuers
+\citep{borge2017,siddarth2020}; with an oblivious function the party that holds the key can link
+pseudonyms unless the function is verifiable and its calls unlinkable. Barring a misbehaving holder
+without naming it is the subject of pseudonym systems \citep{lysyanskaya2000}, blacklistable
+anonymous credentials \citep{tsang2007} and Nymble \citep{johnson2007}, and personhood credentials
+for a setting with agents are proposed by \citet{adler2024}. We assume the interface and build
+none of them. In the threat
+model the attacker controls $P$ persons, cannot forge a credential, and sees what any participant
+sees. The issuer of personhood credentials and the evaluator are trusted: a corrupt issuer sets
+the price of a person to zero, and the evaluator sees funding paths. Portable facts sit uneasily
+with unlinkable pseudonyms: a fact shown in two contexts links the two pseudonyms unless it is
+shown through presentations that cannot themselves be linked, which the interface must provide
+and which we do not model. A \emph{mark} is the publication of a pseudonym in its context. Mark (a) needs nothing
+beyond the interface. Mark (b) follows the funding path, which lies inside one context: the evaluator that
+computes transport already knows which identities' facts fund a given identity there, so no link
+across contexts is needed, but that evaluator does learn, and by publishing the marks reveals,
+which persons in the context funded the caught one. That disclosure is a cost of rule
+R2 that we do not quantify. Mark (b) is a form of delegator liability: whoever funds an
+identity answers for it. It bars from the context persons who were not themselves caught, on
+association alone, and we model no appeal. It can chill honest delegation, and with many honest users attached to a
+ring by attack edges it could mark honest funders; that case was not measured. Pricing persons
+also bears on the first attack, which our runs do not show because the first $M$ persons are
+free there: if every person costs $c_{\mathrm{person}}$, the first attack costs $C + M
+\,c_{\mathrm{person}}$. Because pseudonyms do not link across contexts, a mark does
+not travel either, which is the source of the multi-context leak below. We simulate this with a supply of $P$ persons under the attacker's
+control, each person beyond the first $M$ costing $c_{\mathrm{person}}$, and with two scopes of the
+mark (Table~\ref{tab:reentrymain}). Marking only the detected person does not close re-entry. It
+turns an unbounded rate into a bounded total: with its first ten persons and no purchase of
+further ones, the ring rotates the hub and collects a lifetime profit of $864$, $2{,}137$ and
+$4{,}080$ price units at $\tau = 0$, $2$ and $10$, about $17.5$, $38$ and $139$ frauds per person,
+so no price of a person removes it; with an unlimited supply the attack stops paying only when a
+person costs more than $145$, $338$ and $1{,}257$ price units. The mark has to reach the persons
+whose facts fund the caught identity. With that wider mark, and still no fact burned, the repeated
+attack loses at $\tau = 0$ ($-138$ $[-263, -25]$ with free persons), has a mean near zero whose
+sign the runs do not resolve at $\tau = 2$ ($0.1$ $[-34, 31]$), and still pays at $\tau = 10$ ($+68.5$),
+where it stops paying once a person costs more than $132$ $[115, 147]$ price units. That threshold is
+not extrapolated: the ring recruits a person for every vacated slot whatever a person costs, so the
+price enters only the accounts and the profit is linear in it, and at $150$ and $200$ price units the
+same runs give $-9.6$ $[-18.3, -1.7]$ and $-35.7$ $[-45.5, -27.2]$ per round. An attacker that weighs
+the price before recruiting can only do better. Binding facts to the person who earned them matters only
+together with the wider mark, since otherwise the surviving members keep the bought standing. Rule
+R2 has two parts that do different work. With free persons, mark (b) gives profits close to
+those of revoking the whole ring with free identities ($-83.5$, $+26.5$ and $+63.2$,
+Table~\ref{tab:reentrymain}), with overlapping intervals that leave the difference unresolved rather
+than show the two equal: the funding path is how the rest of the ring is found. Binding to
+persons adds something only through the cost of a person and a finite supply of them. Three
+limits remain. When the first $M$ persons are free the first attack is untouched: the one-shot profit of Table~\ref{tab:profitref} is
+unchanged. A person yields one identity in every context, so the same ten persons across the eight
+intents collect about eight times as much. And at $x = 100$ the attack pays under every variant
+tested (15 of the 27 cells of $x$, $p$ and $\tau$ pay under all of them; none at $x = 1$). By construction the wider rule marks only persons whose facts funded a caught identity, and in the
+simulation only ring members fund ring identities, so no honest person was marked in 587 detection
+events at ten attack edges. This is a property of the model and not a measurement of collateral:
+an honest person who funds an identity that later defects would be marked, and neither that case
+nor collateral at a hundred attack edges was measured.
+
+\paragraph{An attacker that builds first.} The attacker above defects on entry. A more patient one
+serves honestly for $h$ rounds and then defects, the pattern of a seller who builds a name and
+then cashes it in. We ran this with $h \in \{0, 20, 50\}$, honest service at success probability
+$0.9$ or $0.5$, and honest service either free to the ring or costing $0.1c$ per interaction with
+no revenue (Table~\ref{tab:rstar}, lower part; Tables~\ref{tab:milksel} and~\ref{tab:milkprofit},
+Appendix~\ref{app:figures}). Standing under fanout-normalized delegation is the mechanism here that turns
+served history into rank, and it is the one this attacker exploits. After 50 honest rounds at
+$0.9$ the ring's best member is at rank 1 and the ring takes $103$ $[84, 124]$ fraudulent
+selections per round against $13.9$; at $p = 0.1$, $\tau = 2$ and $r = 1$ its profit is $288c$
+$[232, 349]$ against $17.9c$, and the break-even ratio falls from $0.66$ to $0.11$. A stake of
+$10c$, which deters the attacker who defects on entry, does not deter this one ($+201c$ $[147,
+261]$; a stake or a cap on exposure that grows with the selection rate, which is what pricing the
+value at risk would mean for a provider at rank 1, was not run), and at $\tau = 10$ the builder profits even at $r = 0.1$. What limits it is the cost of
+serving: when honest service costs the ring $0.1c$ per interaction and earns nothing, building
+pays more only at $r = 10$. The review score and the Beta reputation do not reward building,
+because wash reviews already hold the ring's rank at entry and honest service at $0.9$ lies below
+the score of the honest provider at rank 20. A fixed trusted set and the SybilRank filter keep the
+ring out after 50 rounds of honest service as they did at entry, and for the same reason they
+keep out an honest newcomer who serves equally well. An endogenous detector, which flags a
+provider whose recent failure rate exceeds its intent's mean by two standard errors, catches the
+ring in the round in which it defects, moves the break-even little ($0.71$ against $0.66$ at $\tau
+= 2$), does not see the build, and flags 46\% of honest providers at least once in 90 rounds. So
+standing can be earned and then spent; fanout-normalized delegation prices entry and does not price
+patience.
+
+\paragraph{Other mechanisms.} Raw PageRank gives the same ring 406 selections per round at no
+cost. A fixed trusted set (TrustRank, EigenTrust) keeps the ring off the shortlist at $g = 10$ and
+gives the highest honest matching quality among the walk-based rankers ($0.751$), at the price of
+a curated set of 100 that newcomers reach only through the graph (\S\ref{sec:q3}); with seeds
+admitted by rule the ring buys in, cheaply at mass $\ge 1$ (40 of 42 cells profitable at $x = 10$)
+and at a loss in most cells at mass $\ge 2$ (10 of 42). The rise of the break-even between the
+two admission rules is set by the price of the admitted fact relative to the cheapest one,
+$100/c_{\mathrm{low}}$, ten in these runs, which the data do not bound. Paired over seeds,
+$r^*(\text{mass} \geq 2)/r^*(\text{mass} \geq 1)$ at $p = 0.1$, $\tau = 2$ is $9.3$ $[7.6, 11.5]$ with
+the hand-written attacker, consistent with ten, and $8.3$ $[7.7, 9.1]$ with the black-box attacker
+(Table~\ref{tab:scorecardforestbb}), below it; on the synthetic graph it is $0.42$ $[0.39, 0.50]$.
+Under these rules the purchase is one seed per identity, its spend is the number of seeds times
+the price of the cheapest admitted fact, and the trajectories do not depend on prices, so the same
+hand-written runs give the ratio at other lower-bucket prices exactly: $93$ $[76, 115]$ at
+$c_{\mathrm{low}} = 1$, where the stricter rule raises the break-even to $31.1$ $[26.3, 38.3]$ in
+units of $c_{\mathrm{low}}$, and $1.9$ $[1.5, 2.3]$ at $c_{\mathrm{low}} = 50$ ($0.62$ $[0.53,
+0.77]$). The SybilRank filter is the only mechanism
+that blocks the $g = 10$ ring of ten outright (a clique of three is listed in 13 of 20 seeds and
+breaks even at $r^\star_{\mathrm{BE}} = 0.37$), and it delists 31.3\% of honest providers; at $g = 100$ the
+ring is listed and profits in 37 of 42 cells. The review score has the best honest matching
+quality ($0.919$), since it reads success directly, and identities are free under it: holding rank
+20 takes 17 wash reviews per fraudulent interaction, so the attack pays whenever a wash review
+costs less than $0.06\,x$. Ranking by stake has no history term and gives the ring 233 selections
+per round.
+
+\paragraph{Stake and slash.} No mechanism in the comparison deters the evaluated plans in every
+setting at no cost to honest participants. A fixed trusted set and the SybilRank filter keep this ring of ten out at ten attack
+edges, and at $x = 10$ seeds admitted at mass $\ge 2$ deter for $p \ge 0.03$ up to $\tau = 10$ (at
+$x = 100$ that rule deters in 2 of 42 cells). A stake deters
+at every delay if it is sized to the extraction, and a fixed stake does not ($S = 100$ fails at
+$\tau = 10$, and $S = 1{,}000$ in 38 of 42 cells at $x = 100$). The least stake that makes the hub-ring attack
+unprofitable at $p = 0.1$ is $S^* = 0$, $39$ and $466$ price units at $\tau = 0$, $2$ and $10$ for
+$x = 10$, and $770$, $2{,}159$ and $6{,}429$ for $x = 100$; over the whole grid the largest is
+$1{,}133$ and $13{,}345$, at $p = 0.01$, where forfeiture is rare. Every listed honest provider
+locks the same $S^*$ before its first selection: at 10 price units per fact, $S^* = 466$ is the
+price of 47 facts, which is a cost of entry for the newcomers of B3.
+
+\paragraph{What fanout-normalized delegation does and does not do.} Fanout-normalized delegation sets a price of
+entry: the standing a ring obtains per purchased fact is bounded, spawned sub-agents add a
+bounded amount (they lower the cost to the top 1\% from $26.0$ to $14.5$ price units and no
+further), and identities that hold no fact and no edge from an honest user add nothing. Free
+attack edges are a different matter: a hundred of them bring the cost to zero. That a single
+identity cannot buy its way onto the shortlist follows from the cap on facts per identity and the
+absence of a cycle, as noted above, and not from the transport rule. It does not
+make the attack unprofitable. The price is paid once, a few hundred price units here; the revenue
+is $x$ per selection for as long as revocation lags. Whether the attack pays is decided by the
+detection probability, the revocation delay and its scope, the extraction per interaction and
+whether a caught attacker can return, and the transport rule sets none of these. On honest matching
+quality standing under fanout-normalized delegation ($0.707$) is below a fixed trusted set and well below a
+review score in this harness. In the synthetic world the break-even for standing comes later (28
+of 42 cells at $x = 10$) and two rows change sign with the hand-written attackers: ranking by stake loses there, and the review
+score at $c_w = 1$ pays (Appendix~\ref{app:figures}). The loss under ranking by stake belongs to the hand-written attacker, which stakes all ten
+members; the black-box attacker stakes fewer and profits ($r^\star_{\mathrm{BE}} = 0.75$, Table~\ref{tab:scorecardpublicb2}).
+
+\paragraph{Limits.} Price units are the harness's ($c_{\mathrm{low}} = c_{\mathrm{social}} = 10$),
+not dollars. Detection is independent per interaction; an attacker that stops early, mixes honest
+service or times its exit was not simulated and can only do better. Attack edges are free unless
+stated, the opportunity cost of a locked stake is ignored, and ranking by stake rests on an assumed
+stake distribution. Member-only revocation is simulated in the loop at $p = 0.1$ and approximated
+elsewhere.
+
+\paragraph{Defender's choice and a pilot.} Appendix~\ref{sec:q4stackelberg} casts the defender's choice of detection, revocation delay and caps as a Stackelberg game, in which deterrence binds at the optimum (Remark~\ref{prop:binds}), and Appendix~\ref{sec:q4pilot} reports a small pilot with language-model agents.
+

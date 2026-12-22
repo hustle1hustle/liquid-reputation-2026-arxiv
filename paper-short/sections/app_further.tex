@@ -1,0 +1,153 @@
+% app_further.tex: Appendix B, the claim hypergraph, views and the computational statements.
+
+\section{The claim hypergraph, views and computation}\label{app:further}
+
+This appendix completes the model of \S\ref{sec:model}: the claim hypergraph, views and
+perspectives, and the computational properties of the operator. Standard facts are stated
+compactly; proofs are in Appendix~\ref{app:proofs}.
+
+\subsection{Notation}\label{app:notation}
+
+\begin{center}
+\small
+\begin{tabularx}{0.86\textwidth}{@{}l X@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\mathcal{A}$, $\mathcal{F}$ & sets of agents and claims; $n = \lvert\mathcal{A}\rvert$, $m = \lvert\mathcal{F}\rvert$ \\
+$B \in \{0,1\}^{n \times m}$, $\partial f$, $z(f)$ & incidence matrix; participants of claim $f$; their number \\
+$M$, $M_\nu$ & number of incidences; number of active incidences in view $\nu$ \\
+$\nu$, $q$, $q_{\tilde{s}}$ & view; perspective; perspective built from transported mass \\
+$\operatorname{we}_\nu(f)$ & effective claim weight in a view \\
+$\deg_\nu(a)$, $D_\nu$ & weighted agent degree; dangling set \\
+$P_\nu$, $\alpha$, $r^*_{\nu,q}$ & transition matrix; damping; fixed point (standing) \\
+$s$, $\tilde{s}$, $w$, $F$, $h$ & seed mass; transported mass; transport share; fanout; depth (\S\ref{sec:liquid}) \\
+$c$, $c_{\mathrm{low}}$, $c_{\mathrm{social}}$, $\pi$ & assumed prices of a fact and of an attack edge (\S\ref{sec:harness}, \S\ref{sec:q1}) \\
+$n_{\mathrm{s}}$, $g$ & number of sybils; number of attack edges (\S\ref{sec:harness}) \\
+$\chi$ & latent quality--payment correlation of the forest world (\S\ref{sec:harness}) \\
+$\theta$, $\psi$, $X$ & provider capacity; incumbent history scale; fresh-pool exit threshold (\S\ref{sec:q3}) \\
+$L$, $\lambda_i$, $\gamma$, $d$ & graph Laplacian; eigenvalues of $L + \gamma I$; regularizer; effective dimension (\S\ref{sec:bandits}) \\
+$n_{\mathrm{c}}$, $n_{\mathrm{p}}$, $n_{\mathrm{a}}$ & numbers of components, of pendant vertices and of vertices adjacent to one (Observation~\ref{lem:obstruction}) \\
+$\mu$, $H$, $k$, $\kappa$ & arm means; cohort incidence matrix; cohort size floor; least-norm coefficient (\S\ref{sec:cohortproblem}) \\
+$C$, $x$, $\beta$, $n_{\max}$ & acquisition cost; extraction per interaction; defection rate; counterparty cap (\S\ref{sec:q4}) \\
+$p$, $\tau$, $p_{\mathrm{r}}$ & detection probability per interaction; revocation delay; probability that a round contains a detection (\S\ref{sec:q4}) \\
+$C_{\mathrm{def}}$, $L_{\mathrm{hon}}$ & defender's detection and revocation cost; honest loss (\S\ref{sec:q4stackelberg}) \\
+$\Pi$, $\phi$, $\rho_{\mathrm{rt}}$, $\sigma$ & attack profit; share of the acquisition spend that stays sunk, $\phi = (1-\rho_{\mathrm{rt}})(1-\sigma)$; share recovered by round-tripping; share of the remainder recovered by resale (\S\ref{sec:q4profit}; $\sigma_\nu(f)$ in \S\ref{sec:liquid} is the mass of a fact) \\
+$\rho$, $\rho_{\mathrm{log}}$, $\rho_{\mathrm{true}}$ & Spearman rank correlations (\S\ref{sec:q3loop}) \\
+$c_w$, $S$, $S^*$ & price of a wash interaction; stake forfeited at detection; least stake that makes the attack unprofitable (\S\ref{sec:q4profit}) \\
+$M$, $P$, $c_{\mathrm{person}}$ & ring size; number of persons the attacker controls; price of a further person (\S\ref{sec:q4profit}) \\
+$m$ & number of claims in \S\ref{sec:model}; exposures between two publications in \S\ref{sec:bandits} \\
+$k$ & index of an intent in \S\ref{sec:harness}; cohort size floor in \S\ref{sec:bandits}; number of eigenvectors where written ``$k = 50$''; $k_d$ is the number of distinct agents a publication must cover \\
+$\varepsilon$ & share of selections reserved for fresh providers (\S\ref{sec:harness}, \S\ref{sec:q3loop}) \\
+$U_j$, $n_j$, $D$, $\eta$ & running sum and count of a cohort's exposure outcomes; delay before a publication is visible; floor on a third party's error (\S\ref{sec:cohortobs}, \S\ref{sec:cohortproblem}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Claims, views and perspectives}\label{app:hypergraph}\label{app:scores}
+
+A claim such as ``three reviewers attest to one fact in one context'' relates several agents at
+once, and two claims with the same participants (two loans between the same two agents) must
+remain two records, so the model uses a hypergraph whose hyperedges are named.
+
+\begin{definition}[Claim hypergraph]\label{def:hypergraph}
+A claim hypergraph has agents $\mathcal{A}$, named claims $\mathcal{F}$, and for each claim $f$ a
+schema, an issue time, a payload and a set of role assignments $(a, \rho)$ that place agents in
+roles such as issuer, subject or witness, with exactly one issuer per claim. The binary incidence
+is $B_{af} = 1$ if and only if $a$ holds at least one role in $f$, and $\partial f = \{a : B_{af} =
+1\}$. Typed links between claims (evidence for, derived from, contradicts) are recorded separately
+and do not change $B$.
+\end{definition}
+
+The operator runs on $B$, so holding several roles in one claim does not multiply transition
+probability.
+
+\begin{definition}[View]\label{def:view}
+A view $\nu$ evaluated at time $t_\nu$ fixes, for every claim, an admissibility $\operatorname{Adm}_\nu(f)
+\in \{0,1\}$, a base weight $w_\nu(f) \ge 0$, a decay $\delta_\nu(f) \in [0,1]$ and a liveness
+$\ell_\nu(f) \in \{0,1\}$ (expiry and revocation). The \emph{effective claim weight} is
+$\operatorname{we}_\nu(f) = \operatorname{Adm}_\nu(f)\, w_\nu(f)\, \delta_\nu(f)\, \ell_\nu(f)$.
+Zeroing any factor excludes the claim from transitions without deleting it from $\mathcal{F}$.
+\end{definition}
+
+\begin{definition}[Perspective]\label{def:perspective}
+A perspective is a distribution $q \in \Delta(\mathcal{A})$ that specifies where exogenous mass
+enters the walk; $\delta_a$ denotes the point mass at agent $a$, and the standing of $b$ from
+$\delta_a$ is $a$'s pairwise trust in $b$.
+\end{definition}
+
+\begin{definition}[Negative evidence]\label{def:negative}
+A view represents negative evidence, such as a claim linked by \emph{contradicts}, by excluding the
+affected claims ($\operatorname{Adm}_\nu(f) = 0$) or lowering their nonnegative effective weight. A
+lowered weight is not evidence of falsity.
+\end{definition}
+
+The data of \S\ref{sec:benchmark} are platform-issued attestations, whose evidence is taken as
+given.
+
+\subsection{Computation}\label{app:computation}
+
+In matrix form, for non-dangling rows the transition of Definition~\ref{def:uiw} is
+\[
+\widehat{P}_\nu = D^{+}_{\mathcal{A},\nu}\, B\, W_\nu\, D_{\mathcal{F}}^{-1}\, B^{\top}, \qquad W_\nu = \operatorname{diag}\bigl(\operatorname{we}_\nu(f)\bigr), \quad D_{\mathcal{F}} = \operatorname{diag}\bigl(z(f)\bigr),
+\]
+where $D_{\mathcal{A},\nu} = \operatorname{diag}\bigl(\deg_\nu(a)\bigr)$ and $^{+}$ is the
+pseudo-inverse (zero on $D_\nu$). The active
+incidence is $I_\nu = \{(a,f) \in I : \operatorname{we}_\nu(f) > 0\}$, with
+$M_\nu = \lvert I_\nu\rvert \leq M$.
+
+\begin{proposition}[Cost per iteration]\label{prop:cost}
+One application of $F_\nu$ costs at most $4M_\nu + 2n \leq 4M + 2n$ scalar additions and
+multiplications; indexed work is $O(M_\nu + n)$ after preprocessing, and storage is
+$O(M + n + m)$.
+\end{proposition}
+
+\begin{proposition}[Convergence]\label{prop:convergence}
+For $r_t = F_\nu^t(r_0)$ with $r_0$ a probability vector,
+\[
+\lVert r_t - r^*_{\nu,q}\rVert_1 \leq 2\alpha^t, \qquad T_\epsilon = \max\Bigl(0,\ \Bigl\lceil \tfrac{\log(2/\epsilon)}{-\log\alpha} \Bigr\rceil\Bigr) \ \text{iterations suffice.}
+\]
+\end{proposition}
+
+The following standard statements concern recomputation. The first is the PageRank perturbation
+argument \citep[cf.][]{ng2001,langville2004}; the warm-start bounds follow from it.
+
+\begin{theorem}[Perturbation bound]\label{thm:perturbation}
+For row-stochastic $P, P'$ on one carrier, probability vectors $q, q'$, and a common
+$\alpha \in (0,1)$, the fixed points satisfy
+\[
+  \lVert r' - r \rVert_1 \;\le\; \lVert q' - q \rVert_1 + \frac{\alpha}{1-\alpha}\, \bigl\lVert (P' - P)^{\top} r \bigr\rVert_1,
+\]
+and every coordinate obeys the same right-hand side as an absolute error bound. If
+$q' = q$ and $(P' - P)^{\top} r = 0$, then $r' = r$.
+\end{theorem}
+
+\begin{proposition}[Warm start]\label{prop:warm}
+Suppose the transition changes $P \to P'$, both row-stochastic, with $q$ and $\alpha$
+unchanged, iteration starts at the exact $r^*$, and $\rho = \alpha \lVert (P' - P)^{\top} r^*
+\rVert_1$. Then $\lVert F'^{\,t}(r^*) - r'^{*} \rVert_1 \leq \alpha^t \rho/(1 - \alpha)$.
+\end{proposition}
+
+\begin{proposition}[Warm start, local edits]\label{prop:warmlocal}
+If only rows indexed by $S \subseteq \mathcal{A}$ differ (including rows changed indirectly
+through degree renormalization), then $\rho \leq 2\alpha\, r^*(S)$, where
+$r^*(S) = \sum_{a \in S} r^*_a$. A small number of edits does not imply a small $S$; editing a
+high-mass row makes the bound large.
+\end{proposition}
+
+Materializing one record per ordered pair of participants of each claim (the clique expansion)
+preserves multiplicity only while claim identifiers are kept, and its cost is quadratic in claim
+size: a claim with 200 participants has 200 incidences against 40{,}000 records.
+
+\begin{remark}[Materialized transitions]\label{thm:materialize}
+Exact materialization of the transitions uses
+\[
+C_\nu = \sum_{f :\, \operatorname{we}_\nu(f) > 0} z(f)^2 + \lvert D_\nu\rvert
+\]
+directed records, and edge-list iteration costs $\Theta(C_\nu + n)$, whereas the incidence
+implementation costs $O(M_\nu + n)$ per iteration. Since $M_\nu = \sum_{f:\,\operatorname{we}_\nu(f)>0}
+z(f)$, operator-record growth is linear in claim sizes for the incidence representation and
+quadratic for the materialized one.
+\end{remark}
+
+\clearpage

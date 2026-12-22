@@ -1,0 +1,49 @@
+% sections/runa.tex (2026-12-04): claim (iv) in the simulated system and the feedback window (Run A, PLAN changes
+% 1-3). SIMULATED (forest world).
+% Change 5 (arrival-label variants) is a separate run.
+\subsubsection*{Claim (iv) and the feedback window in the simulated system}\label{sec:runa}
+
+\emph{Simulation seeded by real data, $\tau = 2$, R1 off, 20 seeds, $v = x = 10$ price units per deal, 200 rounds.}
+At $r = 0$ all 160 run comparisons matched on every stored field checked (timing excluded). Gross routed value
+$W_H$ equals $v$ times the newcomer's deals, before service and operating costs or
+bond losses. In seed $j$ the coverage test uses $W_H > x F_j/N_j$, where $F_j$ and $N_j$ count
+the returner's frauds and identities used. We average these thresholds and shares over seeds. The
+pooled count of frauds per identity $\hat s=\sum_j F_j/\sum_j N_j$ weights seeds by identities used.
+This finite-run mean gives no exposure bound. Both gross thresholds ignore fact spend.
+The separate break-even calculation in the preceding subsection includes fact spend.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Left: observed frauds per identity used, $\hat s$, by feedback window $r$ (ratio of totals), R2 on. Right: $W_H$, the gross value of the deals routed to an honest newcomer, against $xF_j/N_j$ from
+the same runs as a per-seed mean (pooling gives 36.3 for standing, 154 for Thompson sampling and 233 for the subsample; the intervals for $\hat s$ come from a separate bootstrap stream and can differ from Table~\ref{tab:freshstart} in the last digit), and the share of honest newcomers with $W_H > xF_j/N_j$ (P-A4, declared cell R2 on, subsample, $r = 0$:
+held).}
+\label{tab:runa}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+R3 & $\hat s$, $r = 0$ & $\hat s$, $r = 5$ & $W_H$, $r = 0$ & mean $xF_j/N_j$ & share with $W_H > xF_j/N_j$ \\
+\midrule
+off (standing) & 3.63 [3.08, 4.19] & 3.68 [3.13, 4.27] & below 50 for every newcomer & 31.3 & none \\
+Thompson sampling & 15.39 [13.96, 16.77] & 29.86 [26.21, 33.43] & 1,702 [1,198, 2,328] & 142 [121, 161] & 98.5\% [96.0, 100.0] \\
+subsample & 23.31 [22.05, 24.26] & 45.62 [38.64, 53.80] & 34,272 [28,607, 39,205] & 233 [223, 242] & 100.0\% [100.0, 100.0] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Claim (iv).} Under the arrivals-included subsample and under Thompson sampling, $100\%$ and $98.5\%$
+$[96.0, 100]$ of honest newcomers have a gross routed value above their seed threshold; without exploration no honest
+newcomer's deals are worth 50. These thresholds are observed receipts, not $x\ell$: finite-run means do not
+establish the exposure bound that claim (iv)(b) requires, so this coverage does not instantiate its window. Under
+probation $(1, 3, 2)$ its left end is $x\ell_0 = 20$. At fixed fees of 200 and 300 price units, which bracket the break-even fees of the zero-spend returner with the first ten identities exempt (201 and 260), $92\%$ $[86, 98]$ and $82\%$ $[69, 93]$ of honest newcomers have a gross value at or above the fee under Thompson sampling and all of them under the subsample. This is coverage under an assumed valuation per deal in this simulator, not a measured willingness to enter. The prediction of monotone gross demand
+(P-A5) failed. Two of six cells violated it, both under Thompson sampling. This leaves the sign of the net advantage in (iv)(c) open. In the other four cells no adjacent difference has
+an interval wholly below zero. This is compatible with monotonicity at this precision.
+We measure gross demand in price units per provider per 20 rounds. With repeat-deal standing, Thompson sampling routes
+2.8 to providers with one to four repeat deals and 10.5 to fresh records with R2 off. With R2 on the
+figures are 2.9 and 10.6 (20 seeds each). Under the standing ranker with R2 on they are 2.5 and 10.4.
+
+\emph{The feedback window.} If the learner reads an outcome only as a repeat deal $r$ rounds later, observed frauds per identity grow:
+from $23.31$ to $45.62$ under the subsample and from $15.39$ to $29.86$ under Thompson sampling at $r = 5$.
+Under the subsample alone, without the mark, the ring then holds $69.3\%$ $[58.9, 78.7]$ of selections against $4.4\%$
+at $r = 0$, and the interaction $I_{23}$ moves to $+14.2$ $[+8.7, +19.7]$ (Thompson sampling) and $+2.2$ $[+0.5, +4.3]$
+points (subsample) at $r = 5$, because the subsample alone already gives the ring most of what it can take.

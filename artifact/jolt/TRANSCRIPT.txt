@@ -1,0 +1,205 @@
+SYNTHETIC data. Recorded transcript of ./verify.sh, run once with an EMPTY Dory cache (HOME pointed at a fresh dir).
+machine: Darwin arm64, macOS 26.5.1; date: 2026-10-30T11:47Z
+command: cd jolt && ./verify.sh
+
+== SYNTHETIC data. proof files (sha256) ==
+2d11eb2f4253d8ad2273b467ab45a6e90286247e2ef0ab6d541fe405b0514bb6  proofs/answer-20260924.bin
+e8dd91152ce50781d4325b87bca8031e561bf5c7c88e56b4eac5c03e05df61b8  proofs/answer-20260925.bin
+7a759861f63378081887ae202a8fc53f9b4913fddb7141336c974a302ad1845c  proofs/answer-20260926.bin
+26b01a293f450318f050bc55405b65b67dfe557ab6cb0029b497040824345662  proofs/attack-answer-edited.bin
+4008e116bb59473fc60346a05178791a11e4a12621225144efc34c20599b1994  proofs/attack-day-deleted-answer.bin
+28ef2a360f861711f6141beb07e5aa9f66a9f04699c79dc1f7210318492bdc98  proofs/attack-day-deleted.bin
+2bced73f6088b7629f6ca62611b59aa3a2d50bd5636da322a36562df6e252994  proofs/attack-review-dropped.bin
+9db6c29ef6e2c0a4c8008bc73f567eb18b9736b2342d28587d9ea4e6ddac04a7  proofs/day-20260924.bin
+2bdef76e5e2864e09a6806a0170c5523a709b0757d35c23ba1f791f942822063  proofs/day-20260925.bin
+6897387c2e2a65bde88d946a14aa88a98c669f85eea81e85729e394453e2b4e3  proofs/day-20260926.bin
+== guest programs (sha256) ==
+4119f375b04954f25a1c17e88270e0abfec58cc1050b9c817dbb869b727033c8  elf/review_cohort.elf
+8e5245e406a671a54658f3748c74fcb72cd3d7f4bb0ddae3b783312dad782fcd  elf/snapshot_day.elf
+
+### day 1: first answer
+== REP review answer for synthetic-store.example / hero, day 20260924 ==
+  answer : 14 buyer accounts in the cut: 9 would buy again, 5 would not; tier-floor depth of the cut 19000000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260924, day 20260924)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] first published day: the day proof claims no predecessor
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (0, 0, 0, 0), partner (0, 0, 0, 0))
+  [PASS] neither guest panicked
+
+-- verifying the proofs (one process per program, see verify_day_bundle) --
+  [PASS] day proof: snapshot sorted, 78 rows, nothing deleted since the previous day (210 ms)
+  [PASS] answer proof valid for this exact answer (207 ms)
+
+==> SHOW: 14 buyer accounts in the cut: 9 would buy again, 5 would not; tier-floor depth of the cut 19000000 cents (bands as recorded by the store)
+    next time, pass PARTNER_PREV=14,9,5,19000000
+    Proven: every review the store recorded for this product in the anchored
+    snapshot, nothing deleted since the previous anchored day, no row revealed,
+    k, lattice and time rules applied inside the proof.
+    Not proven here: that the store admitted only real buyers with the bands it
+    recorded, and the Bitcoin confirmation of the anchors (receipts are pending).
+exit=0
+
+### day 2: one new review, below k for a change
+== REP review answer for synthetic-store.example / hero, day 20260925 ==
+  answer : no update: fewer than k new accounts since the last published answer
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260925, day 20260925)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260924, day proof says 20260924)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (14, 9, 5, 19000000), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+-- verifying the proofs (one process per program, see verify_day_bundle) --
+  [PASS] day proof: snapshot sorted, 79 rows, nothing deleted since the previous day (216 ms)
+  [PASS] answer proof valid for this exact answer (192 ms)
+
+==> NO UPDATE: keep showing the previous answer (no update: fewer than k new accounts since the last published answer)
+    Proven: every review the store recorded for this product in the anchored
+    snapshot, nothing deleted since the previous anchored day, no row revealed,
+    k, lattice and time rules applied inside the proof.
+    Not proven here: that the store admitted only real buyers with the bands it
+    recorded, and the Bitcoin confirmation of the anchors (receipts are pending).
+exit=0
+
+### day 3: five more reviews
+== REP review answer for synthetic-store.example / hero, day 20260926 ==
+  answer : 20 buyer accounts in the cut: mostly would buy again (exact split withheld); tier-floor depth of the cut 22000000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260926, day 20260926)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260925, day proof says 20260925)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (14, 9, 5, 19000000), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+-- verifying the proofs (one process per program, see verify_day_bundle) --
+  [PASS] day proof: snapshot sorted, 84 rows, nothing deleted since the previous day (216 ms)
+  [PASS] answer proof valid for this exact answer (215 ms)
+
+==> SHOW: 20 buyer accounts in the cut: mostly would buy again (exact split withheld); tier-floor depth of the cut 22000000 cents (bands as recorded by the store)
+    next time, pass PARTNER_PREV=20,4294967295,4294967295,22000000
+    Proven: every review the store recorded for this product in the anchored
+    snapshot, nothing deleted since the previous anchored day, no row revealed,
+    k, lattice and time rules applied inside the proof.
+    Not proven here: that the store admitted only real buyers with the bands it
+    recorded, and the Bitcoin confirmation of the anchors (receipts are pending).
+exit=0
+
+### ATTACK answer edited after the proof (must be refused)
+== REP review answer for synthetic-store.example / hero, day 20260926 ==
+  answer : 21 buyer accounts in the cut: mostly would buy again (exact split withheld); tier-floor depth of the cut 22000000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260926, day 20260926)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260925, day proof says 20260925)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (14, 9, 5, 19000000), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+-- verifying the proofs (one process per program, see verify_day_bundle) --
+  [PASS] day proof: snapshot sorted, 84 rows, nothing deleted since the previous day (220 ms)
+  [FAIL] answer proof valid for this exact answer (6 ms)
+
+==> NOT SHOWN: the proof does not support this answer
+exit=1
+
+### ATTACK negative review dropped, forger claims ok (must be refused)
+== REP review answer for synthetic-store.example / hero, day 20260926 ==
+  answer : 20 buyer accounts in the cut: mostly would buy again (exact split withheld); tier-floor depth of the cut 22000000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260926, day 20260926)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260925, day proof says 20260925)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (14, 9, 5, 19000000), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+-- verifying the proofs (one process per program, see verify_day_bundle) --
+  [PASS] day proof: snapshot sorted, 84 rows, nothing deleted since the previous day (220 ms)
+  [FAIL] answer proof valid for this exact answer (6 ms)
+
+==> NOT SHOWN: the proof does not support this answer
+exit=1
+
+### ATTACK shown on another product page (must be refused)
+== REP review answer for synthetic-store.example / other-0, day 20260926 ==
+  answer : 20 buyer accounts in the cut: mostly would buy again (exact split withheld); tier-floor depth of the cut 22000000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [FAIL] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260926, day 20260926)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260925, day proof says 20260925)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (14, 9, 5, 19000000), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+==> NOT SHOWN: pins or policy failed; the proofs were not evaluated
+exit=1
+
+### ATTACK day 1 answer served as today's (must be refused)
+== REP review answer for synthetic-store.example / hero, day 20260926 ==
+  answer : 14 buyer accounts in the cut: 9 would buy again, 5 would not; tier-floor depth of the cut 19000000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [FAIL] answer and day proof are for the day wanted, on one root (answer 20260924, day 20260926)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260925, day proof says 20260925)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [FAIL] prev is what this partner last displayed (bundle (0, 0, 0, 0), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+==> NOT SHOWN: pins or policy failed; the proofs were not evaluated
+exit=1
+
+### ATTACK store deleted a negative review overnight (must be refused)
+== REP review answer for synthetic-store.example / hero, day 20260926 ==
+  answer : 19 buyer accounts in the cut: 14 would buy again, 5 would not; tier-floor depth of the cut 21500000 cents (bands as recorded by the store)
+
+-- pins and policy (before any cryptography) --
+  [PASS] answer program is the published audited program
+  [PASS] day program is the published audited program
+  [PASS] answer is about the product being rendered
+  [PASS] answer and day proof are for the day wanted, on one root (answer 20260926, day 20260926)
+  [SKIP] anchoring: SYNTHETIC package, roots not anchored to any calendar or Bitcoin
+  [PASS] day proof chains to the previous published day (non-deletion) (previous day 20260925, day proof says 20260925)
+  [PASS] cut and k are the policy's (family 2, tier >= 3, k = 5)
+  [PASS] prev is what this partner last displayed (bundle (14, 9, 5, 19000000), partner (14, 9, 5, 19000000))
+  [PASS] neither guest panicked
+
+-- verifying the proofs (one process per program, see verify_day_bundle) --
+  [FAIL] day proof: snapshot sorted, 83 rows, nothing deleted since the previous day (6 ms)
+
+==> NOT SHOWN: the day proof does not hold
+exit=1
+real 101.80
+user 161.50
+sys 2.96

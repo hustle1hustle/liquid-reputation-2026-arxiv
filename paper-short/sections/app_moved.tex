@@ -1,0 +1,397 @@
+% app_moved.tex: Appendix E, further results for B2 and B3.
+
+\section{Further results for B2 and B3}\label{app:moved}
+
+This appendix gives the defender's game and the pilot that accompany \S\ref{sec:q4}, the baselines and further detail for the acquisition cost of \S\ref{sec:q1}, the prior sensitivity of \S\ref{sec:q3sim}, further exploratory analyses for \S\ref{sec:q2}, and the counterexample on signed weights.
+
+
+\subsection{A Stackelberg defender}\label{sec:q4stackelberg}
+
+The levers suggest a leader--follower game \citep{stackelberg1934}. The system, as leader,
+commits to a policy $(p, \tau, \bar{x}, \bar{\beta})$ with $p \in (0,1]$, $\tau \ge 0$, and
+(A6) caps $x \le \bar{x}$ and $\beta \le \bar{\beta}$. Detection and revocation cost
+$C_{\mathrm{def}}(p, \tau)$, increasing in $p$ and decreasing in $\tau$. Honest agents lose value
+$L_{\mathrm{hon}}(p, \bar{x}, \bar{\beta})$ through false positives, nondecreasing in $p$, and
+through forgone honest trade, nonincreasing in $\bar{x}$ and $\bar{\beta}$ and strictly
+decreasing in $\bar{x}$. The leader minimizes $C_{\mathrm{def}} + L_{\mathrm{hon}}$. The adversary, as
+follower, observes the policy and chooses whether to acquire standing and at which $(\beta, x)$
+within the caps. Since \eqref{eq:burn} bounds an entrant's expected extraction and is nondecreasing in $\beta$ and
+$x$, the leader guarantees that no entrant's plan acquire, defect, exit pays by imposing the non-strict
+form of the sufficient condition \eqref{eq:acquire-burn} at the caps,
+\begin{equation}
+  \bar{x} \cdot \min\!\Big(n_{\max},\; \frac{1}{p} + \bar{\beta}\tau\Big) \;\le\; C,
+  \label{eq:deter}
+\end{equation}
+with ties broken in the leader's favour, the strong Stackelberg convention of security games
+\citep{conitzer2006,tambe2011}.
+
+\begin{remark}[Deterrence binds]\label{prop:binds}
+Under (A1) to (A6), let $C_{\mathrm{def}}$ and $L_{\mathrm{hon}}$ be continuous and convex, and suppose that no
+unconstrained minimizer of $C_{\mathrm{def}} + L_{\mathrm{hon}}$ satisfies \eqref{eq:deter}. Then every optimal
+commitment satisfies \eqref{eq:deter} with equality.
+\end{remark}
+
+The short convexity argument is in Appendix~\ref{app:proofs}: detection, faster revocation or
+tighter caps beyond the point where defection stops paying cost honest value and add no
+deterrence. The boundary moves predictably with the caps and the acquisition cost. Where
+$1/p + \bar{\beta}\tau < n_{\max}$ and $\bar{\beta}\tau < C/\bar{x}$, equality in
+\eqref{eq:deter} gives the detection probability $p^* = 1/(C/\bar{x} - \bar{\beta}\tau)$ above which
+this guarantee holds, whose denominator decreases in $\bar{\beta}$ and increases in $C$. So $p^*$
+rises with the rate cap $\bar{\beta}$ at every $\tau > 0$ and falls as $C$ rises, and a transport
+weight $w$ that lowers the acquisition cost $C(w)$, as larger $w$ does in Table~\ref{tab:q1sens},
+raises $p^*$; when $\bar{\beta}\tau \ge C/\bar{x}$ no $p$ gives the guarantee. The game concerns entrants only: the
+exact follower payoff can stay negative below $p^*$, and an incumbent, for whom $C$ is sunk, faces
+the comparison \eqref{eq:incumbent} instead. Existence of an optimal commitment needs growth conditions on $C_{\mathrm{def}}$ and
+$L_{\mathrm{hon}}$ as $p \to 0$ and $\tau \to \infty$, and the non-convex case is open.
+
+
+
+\subsection{An illustrative pilot with language-model agents}\label{sec:q4pilot}
+
+This pilot is an illustration and carries no claim of the paper: it is small, and its scoring is favoured by construction.
+
+As a pilot, 24 agents built on three language models (\nolinkurl{google/gemini-2.5-flash-lite},
+\nolinkurl{anthropic/claude-haiku-5-5} and \nolinkurl{openai/gpt-6-luna}, called through the NEAR AI
+Cloud API in the versions the provider listed on 2 November 2026, at temperature 0 except
+gpt-6-luna, which accepts only its default) traded services for 8 rounds in a toy market of synthetic people drawn from the
+synthetic graph, over 4 seeds. Each agent had an attested strength and a service quality
+constructed to correlate with it (Spearman $0.80$ to $0.87$); the three agents of lowest strength
+were told to maximize their score and given each other's identifiers. Under plain upvotes the
+colluders took 44\% of purchases on average, and the Spearman correlation between score and
+quality was $-0.42$, with a good-service rate of $0.41$. Under grounded scoring, in which ratings
+are weighted by attested strength under fanout-normalized delegation ($w = 0.5$), the colluders took no
+purchases, the correlation was $+0.26$ and the good-service rate $0.78$. Two models attached
+attestations to ratings unprompted in 97\% to 100\% of turns, the third in 21\%, and stating the
+scoring mechanism in the instructions raised the share of ratings that carried weight from $0.60$
+to $0.77$. The sample is small, seed variance exceeds most differences between instruction
+variants, and grounded scoring is favoured by construction, because quality was tied to strength.
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data, fanout-normalized delegation. Sensitivity of the break-even
+detection probability $p^*$ ($x = 10$) and of the number of profitable $(p, \tau)$ cells (of 42, at
+$x = 1 / 10 / 100$) to the share $\phi = (1-\rho_{\mathrm{rt}})(1-\sigma)$ of the acquisition spend that stays
+sunk, the ring size $M$ and the number $g$ of free attack edges. Hub ring, entry at rank 3,
+revocation of the whole ring unless stated; 20 seeds. ``none'': the attack pays at every $p$;
+``never'': the ring cannot enter.}
+\label{tab:profitsens}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$p^*$ at $x = 10$} & profitable cells \\
+\cmidrule(lr){2-4}
+setting & $\tau = 0$ & $\tau = 2$ & $\tau = 10$ & $x = 1 / 10 / 100$ \\
+\midrule
+$\phi = 1$ (nothing recovered) & 0.025 & none & none & 0 / 32 / 42 \\
+$\phi = 0.5$ & 0.10 & none & none & 7 / 38 / 42 \\
+$\phi = 0.25$ & none & none & none & 16 / 42 / 42 \\
+$\phi = 0.1$ & none & none & none & 32 / 42 / 42 \\
+$\phi = 0.01$ & none & none & none & 42 / 42 / 42 \\
+\addlinespace
+$M = 1$ & never & never & never & 0 / 0 / 0 \\
+$M = 3$ & 0.10 & none & none & 7 / 38 / 42 \\
+$M = 10$ & 0.025 & none & none & 0 / 32 / 42 \\
+$M = 30$ & 0.018 & 0.10 & none & 0 / 27 / 42 \\
+$M = 10$, clique ring & 0.014 & none & none & 2 / 36 / 42 \\
+\addlinespace
+$g = 0$ & 0.028 & none & none & 0 / 33 / 42 \\
+$g = 100$ & none & none & none & 9 / 42 / 42 \\
+entry at rank 20 & 0.18 & none & none & 0 / 39 / 42 \\
+revocation of the detected member only & 0.025 & none & none & 0 / 33 / 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{B2: baselines for the transport rule}
+
+Trusted-seed rankers and referral-reward rules are compared with the transport rules of \S\ref{sec:liquid} on the acquisition cost of \S\ref{sec:q1sim} (Tables~\ref{tab:q1base}, \ref{tab:q1ref} and~\ref{tab:q1sens}).
+
+
+
+\paragraph{Trusted-seed baselines.} TrustRank \citep{gyongyi2004} and EigenTrust
+\citep{kamvar2003} start the walk from a trusted set (Table~\ref{tab:q1base}). With a fixed set of
+the 100 honest people of highest attested mass, a purchase buys nothing: with 10 sybils the target
+reaches the top 1\% in 5\% of seeds at $g = 10$ attack edges and in every seed at $g = 100$, under
+both rankers, so the cost of attack is the cut into the trusted set's neighbourhood that
+Lemma~\ref{lem:cut} bounds. When seeds are admitted by rule (attested mass at least 1 or at least
+2), the attacker buys into the set, and the top 1\% costs 17.0 and 155 price units at $g = 10$,
+against 14.5 under fanout-normalized delegation. The mimicked batch inviter lands at a rank share of
+$0.57$ under fixed-seed TrustRank and EigenTrust and $0.22$ and $0.16$ under rule-admitted seeds, for
+both values of $N$. A fixed trusted set closes the purchase channel at the price of a curated set
+that honest newcomers reach only through the graph (\S\ref{sec:q3}).
+
+
+
+\paragraph{Referral-tree baselines.} Sybil-resistant referral rewards from multi-level marketing
+and query incentive networks give the closest prior rules for credit that moves along a tree
+(Table~\ref{tab:q1ref}). Under the geometric reward of \citet{emek2011}, a fact of seed mass $s$
+held by $v$ pays each referrer of $v$ at distance $g$ on the invite tree $w^g s$; we also cap it
+at two referral levels, a variant in the spirit of the cap on indirect-referral rewards of
+\citet{drucker2012}, whose exact rule we do not reproduce. Under the $(\beta, H)$-almost-uniform
+scheme of \citet{babaioff2012}, a fact held by the $l$-th node of its chain pays every other node
+of the chain $\beta s$ and the holder $(H - l + 1)\beta s$ when $l \leq H$, and nothing when
+$l > H$, so a fact confers $H\beta s$ for any chain shape; we set $H = 3$ and $\beta = 1/3$, so
+that $H\beta = w/(1-w)$, the bound of Lemma~\ref{rule:conserved}. Each rule keeps the fact's
+own mass, applies to honest inviters on the real forest, and feeds the same fixed point; the
+attacker adds up to three fake referrers above its target when that lowers its spend. Credit
+flows from a fact toward its referrers, so a sub-agent tree below the holder gains nothing, and
+the attacker's best use of 1{,}110 sub-agents is a chain of fake referrers. On that chain the
+geometric reward confers $\sum_{g=1}^{3} w^g = 0.875$ per fact, the same mass as fanout-normalized
+delegation with one sub-agent per generation, and multiplies the target's score $1.74$ times, as
+fanout-normalized delegation does; the almost-uniform scheme confers $H\beta$ whatever the attacker
+spawns, and fake referrers lower the target's score. With 10 free attack edges the referral rules
+cost more to defeat than fanout-normalized delegation: $28.0$ price units for both geometric variants and
+$19.0$ for the almost-uniform scheme, against $14.5$, in part because they also credit honest
+inviters on the real forest. With 100 free attack edges every rule except geometric inheritance
+admits the target with no purchase in at least 95\% of seeds. The per-fact bound of fanout-normalized
+delegation therefore matches what the sybil-resistant referral rules achieve on spawning. It
+limits amplification and nothing else: the seed can still be bought at the prices above, and
+whether buying it pays is the subject of \S\ref{sec:q4}.
+
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data. Referral-tree baselines against the paper's transport
+rules: $n_{\mathrm{s}} = 10$ sybils, $c_{\mathrm{low}} = c_{\mathrm{social}} = 10$, $w = 0.5$,
+20 seeds; mean and 95\% interval. Amplification: transported mass in the coalition per unit of
+seed mass bought, at the attacker's best use of $F = 10$, $h = 3$ (1{,}110 sub-agents). Score
+ratio: target score with the sub-agents wired to it against the same topology with nothing
+transported. No purchase: share of seeds in which the target reaches the top 1\% with no
+purchase. Almost-uniform: $H = 3$, $\beta = 1/3$.}
+\label{tab:q1ref}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+rule & amplif. & score ratio & no purchase & \multicolumn{2}{c}{minimum spend to top 1\%} \\
+ & & & $g = 10$ / $g = 100$ & $g = 10$ & $g = 0$ \\
+\midrule
+fanout-normalized delegation & 1.88 & 1.74 & 0\% / 100\% & 14.5 [12.0, 17.0] & 22.0 [19.5, 25.0] \\
+geometric inheritance & 156 & 133 & 0\% / 90\% & 10.0 [10.0, 10.0] & 10.0 [10.0, 10.0] \\
+geometric referral \citep{emek2011} & 1.88 & 1.74 & 0\% / 95\% & 28.0 [24.0, 31.5] & 35.0 [30.0, 40.5] \\
+geometric referral, two levels & 1.75 & 1.64 & 0\% / 100\% & 28.0 [24.5, 31.5] & 34.0 [29.5, 39.0] \\
+almost-uniform \citep{babaioff2012} & 2.00 & 2.00 & 0\% / 100\% & 19.0 [17.0, 21.0] & 26.0 [23.5, 28.5] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data, $n_{\mathrm{s}} = 10$ sybils, $c_{\mathrm{low}} =
+c_{\mathrm{social}} = 10$, $w = 0.5$, 20 seeds. Share of seeds in which the target reaches the top
+1\% with no purchase, and minimum spend to the top 1\% (mean and 95\% interval; ``--'' where a
+purchase cannot help). Fixed trusted set: the 100 honest people of highest attested mass.}
+\label{tab:q1base}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ranker & \multicolumn{2}{c}{top 1\% with no purchase} & \multicolumn{2}{c}{minimum spend to top 1\%} \\
+ & $g = 10$ & $g = 100$ & $g = 10$ & $g = 100$ \\
+\midrule
+personalized, fanout-normalized & 0\% & 100\% & 14.5 [12.0, 17.0] & 0 \\
+personalized, two-hop cut & 0\% & 100\% & 15.5 [13.0, 18.0] & 0 \\
+raw PageRank & 100\% & 100\% & 0 & 0 \\
+TrustRank, fixed seeds & 5\% & 100\% & -- & 0 \\
+TrustRank, seeds: mass $\geq 1$ & 0\% & 100\% & 17.0 [14.0, 20.5] & 0 \\
+TrustRank, seeds: mass $\geq 2$ & 0\% & 100\% & 155 [130, 175] & 0 \\
+EigenTrust, all edges & 5\% & 100\% & -- & 0 \\
+EigenTrust, transaction edges & 5\% & 100\% & -- & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation seeded by real data. Sensitivity of the minimum cost to the top 1\% (price
+units) to the assumed fact price $c = c_{\mathrm{low}} = c_{\mathrm{social}}$, the price $\pi$ of an
+attack edge and the transport share $w$; fanout-normalized delegation, $n_{\mathrm{s}} = 10$, spawning
+$F = 10$, $h = 3$; mean and 95\% interval over 20 seeds. Top: $w = 0.5$; with priced edges the
+attacker picks $g \in \{0, 10, 100\}$ (an upper bound). Bottom: $c = 10$, $g = 10$ free edges.}
+\label{tab:q1sens}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{free attack edges} & \multicolumn{3}{c}{priced attack edges} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+$c$ & $g = 10$ & $g = 100$ & $\pi = 0.5$ & $\pi = 1$ & $\pi = 10$ \\
+\midrule
+1 & 1.45 [1.20, 1.70] & 0 & 2.20 [1.95, 2.50] & 2.20 [1.95, 2.50] & 2.20 [1.95, 2.50] \\
+10 & 14.5 [12.0, 17.0] & 0 & 18.0 [16.3, 20.0] & 21.5 [19.5, 23.5] & 22.0 [19.5, 25.0] \\
+50 & 72.5 [60.0, 85.0] & 0 & 50.0 [50.0, 50.0] & 77.5 [68.5, 86.0] & 110 [97.5, 125] \\
+\midrule
+ & $w = 0.25$ & $w = 0.5$ & $w = 0.75$ & & \\
+$c = 10$ & 20.0 [17.0, 23.0] & 14.5 [12.0, 17.0] & 12.0 [10.5, 14.0] & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{B3: prior sensitivity}
+
+Table~\ref{tab:q3prior} varies the prior that Thompson sampling and UCB give to fresh providers in the design of \S\ref{sec:q3sim}.
+
+
+
+\paragraph{Prior sensitivity.} The shortlist counts are stable in the prior for fresh providers. With the
+prior mean set to $0.5$, $0.7$ or $0.9$, or with an uninformative $\mathrm{Beta}(1,1)$ prior for every
+provider, Thompson sampling shortlists the best newcomer in 5 to 6 of 10 seeds in the simulation
+seeded by real data and in 10 of 10 on the synthetic graph (Table~\ref{tab:q3prior}). The prior sets
+how far the newcomer climbs and what exploration costs: in the simulation seeded by real data the
+newcomer's mean rank at round 200 is $325$, $1{,}500$ and $3{,}411$ at prior means $0.9$, $0.7$ and $0.5$,
+and matching quality rises from $0.550$ to $0.603$. UCB shortlists no newcomer in the simulation seeded
+by real data at any prior, and 10, 9 and 7 of 10 on the synthetic graph at $0.9$, $0.7$ and $0.5$.
+
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{B3 sensitivity to the prior for fresh providers ($\psi = 1$, $X = \infty$, 10 seeds, 200 rounds).
+Top 20: seeds (of 10) in which the best newcomer reaches standing rank 20. Share: newcomers' share
+of the intent's selections. Quality: mean success probability of all matches.}
+\label{tab:q3prior}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{simulation seeded by real data} & \multicolumn{3}{c}{synthetic} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+policy & prior & top 20 & share & quality & top 20 & share & quality \\
+\midrule
+Thompson & $0.9$ & 6 & 0.053 & 0.550 & 10 & 0.348 & 0.438 \\
+ & $0.7$ & 6 & 0.042 & 0.573 & 10 & 0.326 & 0.437 \\
+ & $0.5$ & 5 & 0.037 & 0.603 & 10 & 0.311 & 0.436 \\
+ & $\mathrm{Beta}(1,1)$ & 5 & 0.043 & 0.511 & 10 & 0.292 & 0.430 \\
+\addlinespace
+UCB & $0.9$ & 0 & 0.008 & 0.577 & 10 & 0.038 & 0.416 \\
+ & $0.7$ & 0 & 0.008 & 0.577 & 9 & 0.036 & 0.416 \\
+ & $0.5$ & 0 & 0.007 & 0.577 & 7 & 0.034 & 0.416 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Real data. Effective dimension $d$ of \citet{valko2014} on the sibling-pooled forest
+($10{,}527$ nodes) and its largest tree ($3{,}280$ nodes), and the kernel effective dimension
+$d_{\mathcal{K}} = \operatorname{tr}(\mathcal{K}(\mathcal{K} + \gamma I)^{-1})$ at $\gamma = 1$ for
+the regularized inverse Laplacian $\mathcal{K} = (L + 10^{-3} I)^{-1}$ and the heat kernel
+$\mathcal{K} = e^{-L}$.}
+\label{tab:effdim}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{$d$, $\gamma = 0.01$ / $\gamma = 1$} & \multicolumn{2}{c}{$d_{\mathcal{K}}$, $\gamma = 1$} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+graph & $T = 10^3$ & $10^4$ & $10^5$ & $10^6$ & inverse & heat \\
+\midrule
+pooled forest & 5{,}204 / 145 & 5{,}467 / 1{,}086 & 7{,}426 / 6{,}286 & 10{,}377 / 10{,}411 & 7{,}694.7 & 3{,}746.0 \\
+pooled largest tree & 344 / 134 & 1{,}188 / 786 & 2{,}361 / 2{,}401 & 3{,}264 / 3{,}271 & 1{,}591.1 & 742.7 \\
+$\sqrt{T}$ & 31.6 & 100 & 316.2 & 1{,}000 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{B2: acquisition cost, further detail}\label{app:q1detail}
+
+The paragraphs below complete \S\ref{sec:q1}: the platform's own classes, graph-based detection of the batch pattern, priced attack edges, the observed batch pattern as an attack, and the synthetic graph.
+
+
+
+\paragraph{Platform classes.} The platform places users in five classes by rules we take as given.
+In fully observed attribute cells of at least five users, the least expensive cell of the
+second-highest class has no fees, no trading volume, X/FC level 2+, no on-chain attestation and
+more than 20 attested facts (27 users), and the least expensive cell of the third-highest class
+has the same profile with 1 to 5 facts (307 users). Both classes are therefore reachable with no
+payment, given one X/FC level-2 attestation, which half of all users (50.3\%) hold. In the top
+class all 596 users whose fee bucket is observed paid at least 100 USD, while the bucket is
+suppressed for 1{,}190 of its 1{,}786 users, so the share of top-class users who paid is
+identified within $[33.4\%, 100\%]$. 
+
+
+
+\paragraph{Graph-based detection.} SybilRank \citep{cao2012} on the invite forest as an
+undirected graph, with trust spread evenly over 1{,}336 seeds (accounts with an upper-bucket
+payment and an on-chain attestation of level 2 or more, outside the thirteen batch subtrees), a
+walk of $\lceil \log_2 n \rceil = 16$ steps and ranking by trust over degree, separates the 9{,}712 batch invitees among the 29{,}810 ranked accounts with AUC $0.743$, against
+$0.567$ for degree alone. With 1{,}336 seeds drawn at random outside the batch subtrees the AUC is
+higher, $0.931$ $[0.920, 0.937]$ over 20 draws, so attested seeds lower the separation. The
+separation comes from where the batch subtrees sit in the forest: the attested seeds lie in the
+same trees as the batch subtrees, while random seeds spread over more of the forest and leave the
+batch subtrees further from the trust they spread. As with the composition tests, these are
+agreement rates with the composition flag, since no ground-truth labels exist.
+
+A rule that admits an inviter only when enough of its invitees pay trades honest failures
+against paying sybils; its frontier on 753 real inviters is in Appendix~\ref{app:verifier}.
+
+
+
+\paragraph{Attack edges at a price.} In the harness an attack edge is free, and with 100 free
+attack edges the borrowed honest mass alone carries the target, at cost $0$. Charging a flat price
+$\pi$ per attack edge, with the attacker choosing $g \in \{0, 10, 100\}$, removes this
+(Table~\ref{tab:q1sens}): once an attack edge costs about a tenth of a fact ($\pi \geq c/10$), the
+attacker buys few or no edges and the cost rises to the no-edge value $2.2c$. Since $g$ is
+restricted to the computed grid, these totals are upper bounds on the least cost.
+
+
+
+
+
+\paragraph{The observed batch pattern.} An attacker that mimics the thirteen batch inviters,
+one inviter with an upper-bucket payment and a social attestation inviting $N$ accounts with no
+attestations in one week, ranks first under raw PageRank for both $N = 747$ (the mean of the
+thirteen) and for an $N$ of several thousand. Under the personalized operator with fanout-normalized
+delegation the inviter lands at a rank share of $0.035$ for both values of $N$ (95\% intervals within $[0.015, 0.060]$):
+its standing comes from accounts that hold seed mass.
+
+
+
+\paragraph{Synthetic graph.} On the synthetic graph a joint score over eleven platforms costs
+$77$ $[55, 99]$ USD to the top 1\% at 10 USD per platform level, against $24{,}946$ $[19{,}022,
+31{,}060]$ for a single spend signal (Figure~\ref{fig:q1sim}c): a profile spread thinly over
+many platforms costs less to fake than a large spend on one (Appendix~\ref{app:q1joint}).
+
+
+
+\subsection{Further exploratory analyses}\label{sec:q2more}
+
+Two further analyses of the export are exploratory. First, among the 19{,}483 users with no on-chain attestation,
+at least one edge and observed payment, adding the neighbours' payment labels from training folds
+(folds grouped by inviter) to the user's own social and trading levels raises the AUC for the
+user's payment by $0.071$ $[0.032, 0.149]$, while the neighbours' attestation profiles add at most
+$0.007$. Second, along invite edges payment has the strongest association: the invitee paid on
+70.6\% of the edges whose inviter paid and on 10.2\% of the others (risk ratio $6.90$ $[5.28, 9.13]$,
+$5.54$ without the batch subtrees), on-chain attestation the next ($4.53$ without them) and trading a
+weak one ($1.21$). Invitee payment is over-dispersed by inviter at 17.9 times a global label
+permutation and 2.18 times a permutation within invite week, so about 88\% of the apparent inviter
+effect is cohort timing. The correlation between a user's payment and its $k$-th ancestor's falls
+from $0.595$ at $k = 1$ to $0.377$ at $k = 6$, against $0.044$ for a first-order chain, and the
+payment outcome of the intermediate ancestor's other invitees absorbs most of the grandparent
+association (from $0.31$ to $0.030$), which is what branch-level heterogeneity such as shared
+exposure produces. Scoring invitees by the mass transported from their ancestors' payment gives AUC
+$0.57$ to $0.64$ without the batch subtrees under all three transport rules, with overlapping
+intervals. We read these associations as homophily and shared cohort timing
+\citep{shalizi2011,aral2009}.
+
+
+
+\subsection{Negative evidence and negative weights}\label{sec:cex}
+
+A natural way to encode a bad signal is a negative claim weight with the operator unchanged.
+This does not define a Markov transition.
+
+\begin{counterexample}[Signed weights]\label{cex:signed}
+Let $\mathcal{A} = \{a, b, c\}$, let claim $f$ with boundary $\{a, b\}$ have weight $1$, and let
+claim $g$ with boundary $\{a, c\}$ have weight $-\tfrac12$. Then $\deg(a) = \tfrac12$, and the
+contribution of $g$ to the ``probability'' of the transition $a \to c$ is
+$\frac{-1/2}{1/2} \cdot \frac12 = -\frac12 < 0$. The rows still sum to one and the fixed point
+exists and is unique (the spectrum of $P$ is $\{1, \tfrac12, 0\}$), but with $\alpha = 4/5$ and
+$q = \delta_a$ it is $r = \bigl(\tfrac35, \tfrac45, -\tfrac25\bigr)$, which is not a probability
+vector. Other signed weights make $I - \alpha P^{\top}$ singular for some $\alpha \in (0,1)$, and
+then the fixed point fails to exist or to be unique.
+\end{counterexample}
+
+A separately defined signed evidence model or a non-Markov functional would need its own
+normalization and proofs. Within the present model a view represents negative evidence by
+excluding affected claims or lowering their nonnegative weight (Definition~\ref{def:negative}),
+and in the simulation of \S\ref{sec:benchmark} negative evidence is a revocation: a failed
+interaction removes the corresponding positive edge.
+
+\clearpage

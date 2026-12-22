@@ -1,0 +1,101 @@
+% sections/signal_supply.tex (2026-12-04): B1 as the signal a consumer graph already holds, and repeat buyers in
+% human commerce. OBSERVED. Figures that depend on the level-1 prediction-market balance fact are
+% held (reported only without that fact) until the operator confirms what the fact recorded.
+\subsection{The signal a consumer graph already holds}\label{sec:signalsupply}
+
+\emph{Real data.} The REP Web export of 2026-10-30 holds 35{,}991 accounts and 473{,}153 attested facts in
+234 families from 17 outside sources, with 30{,}808 invite edges. The counts below were planned before they
+were read, with one addendum written after the first results and labelled post hoc. A fact is
+\emph{costly} if it records money spent and gone (BURN), age that can only be lived (TIME), capital held,
+or sustained activity; everything else is cheap.
+
+\paragraph{Supply.} The median account holds facts in 5 families, 1 of them costly. 34.8\% of accounts
+hold a BURN fact and 45.6\% a TIME fact, and 12.0\% have attested history from 2020 or earlier. One fact, a
+level-1 balance on a prediction market (a balance of \$10 in the platform's current code), is held by
+42\% of accounts and sets the median count of costly facts; until the operator confirms what it recorded,
+we report the counts that depend on it with that fact not counted as costly (post hoc). Then a quarter of
+the accounts hold 7 or more costly facts and a tenth 16 or more, and 35.2\% hold a non-trivial seed, at
+least two costly facts from at least two independent sources, one of them BURN or TIME. The uniqueness of these vectors is reported once the operator confirms what the level-1 fact recorded.
+
+\paragraph{An acquisition-cost scenario.} We price the facts for which a market price has been published and leave the rest
+unpriced: a linked X account at the rung of the price ladder its age
+attests (fresh, phone-verified or established; \citealp{thomas2013,beluri2024}) plus the money a BURN fact
+records as spent. Table~\ref{tab:forgery} gives the scenario at the low and at the high end of each quoted price. At the low
+end the median account comes to \$0.55 and the 90th percentile of accounts to \$132. The scenario assumes that every priced fact is created anew by the attacker, that the money a BURN fact records must be spent again and is not recovered, that each fact is paid for separately, and that the objective is to copy an account's priced facts. It is not a lower bound on the cost of forgery. A quoted price is not a verified executable offer, and the lowest quote does not bound every method from below; for an attacker that buys or takes over an account carrying the history, the recorded spending is sunk; one expenditure may satisfy several predicates, and rebates, refunds, self-dealing and shared credentials are not modelled; and the 90th percentile of a cohort priced this way is not the least cost of reaching a target standing. A bare identity in the ERC-8004 agent registry costs about \$0.003 to \$0.055 \citep{xiong2026}; that buys registration, a different product from a populated profile, so the two figures are not costs of the same opportunity.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Real data. Acquisition-cost scenario for one account's priced facts, in dollars, over all 35{,}991 accounts; a scenario under the assumptions of the text, not a lower bound on forgery.
+Low: low end of each quoted price; high: high end. Predeclared rule: an X account with an attested age of
+level 2 or more is priced at the established rung, \$120 to \$157 \citep{beluri2024}. 2023 rule (post hoc):
+the established rung only for an X account registered in 2023 or earlier that also holds a social fact.
+Burn only: identity priced at zero. TIME, capital and activity facts are not priced.}
+\label{tab:forgery}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+rule & median & 90th percentile \\
+\midrule
+predeclared, low & 0.55 & 132 \\
+predeclared, high & 2.50 & 287 \\
+2023 rule, low (post hoc) & 0.45 & 130.2 \\
+burn only, low & 0 & 20.2 \\
+\addlinespace
+bare ERC-8004 registration (a different product) & \multicolumn{2}{c}{0.003 to 0.055} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Seeds for agents.} An agent that acts for several principals can be seeded by them. For an agent
+seeded by 10 principals drawn at random from the cohort (10{,}000 draws), the same scenario prices that set at
+\$601 at the median (\$256 to \$1{,}041 from the 10th to the 90th percentile of draws), and at \$1{,}796
+for 30 principals. The number of non-trivial principals among them waits on the same confirmation.
+
+\paragraph{What this does not show.} These are counts and prices of the signal the graph holds, not a test of
+whether the signal predicts quality. The prediction test of \S\xref{sec:q2quality} has design limits that
+cap what it can show: the seed of standing uses 3 coarse variables of the 234 families, the 27{,}200
+accounts with undated facts get a zero seed, the edges are invitations with no transactions on them and
+85\% of accounts have degree 1 or less, the own-history baseline contains the lagged outcome, and its
+minimum detectable lift is 0.02 to 0.08 AUC. Whether the agents of the parties to a deal also leave a
+signal of taste that matching can read \citep{guy2009,ma2008,bansal2025} is not tested here.
+
+\subsection{Repeat buyers in human commerce}\label{sec:commerce}
+
+\emph{Observed, human proxy.} Four public datasets were predeclared (Olist, Airbnb, Tmall and Amazon); the
+capacity contrast below was added after two results and frozen before its data was opened, and all tests,
+shown or not, were logged. Table~\ref{tab:commerce} gives the open-data checks. Tmall: IJCAI-15,
+2{,}377{,}556 deals of 4{,}995 sellers, 2014-05-11 to 2014-11-11. Amazon: the Baby Products part of Amazon
+Reviews 2023, with a review as the proxy of a deal, 19{,}751 test stores. Olist: real orders and real review
+scores, 196 eligible sellers.
+
+Once past volume is known, we detect no predictive improvement from star ratings in the two datasets that have them, and returning
+buyers add a little in the two with enough repeat deals; the sign of that association at fixed volume
+differs across datasets, so we claim information and no direction. Under load, demand moved toward
+merchants with repeat history and away from newcomers, and the order reverses on an ordinary day: on the
+Double 11 sales day sellers in the top tercile of repeat rate multiplied their deals by 99.5 $[90.2, 109.4]$
+over their October baseline, the bottom tercile by 66.6 $[60.4, 72.9]$ and newcomers by 48.8 $[35.8, 65.4]$,
+while on a placebo day newcomers gained most (1.96 $[1.52, 2.58]$ against 1.22 $[1.04, 1.41]$). Demand persists
+more where supply is elastic, with an elasticity of 0.75 against 0.51 for Airbnb hosts with three or more
+listings against one and 0.85 against 0.62 for Amazon stores, and it is below one everywhere. This is a
+conditional association. It does not show rank persistence, absence of compounding or a causal role for supply. Between 1.3\% and 8.5\% of deals go to sellers younger than 30 days.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Open-data checks, human commerce (proxy). Predeclared tests; brackets: 95\% bootstrap intervals,
+clustered by seller or store. $R^2$: out-of-sample, for next-period new buyers.}
+\label{tab:commerce}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+dataset & measure & estimate \\
+\midrule
+Tmall, Double 11 & deals per day over October: top repeat tercile / bottom / newcomers & $\times$99.5 [90.2, 109.4] / $\times$66.6 [60.4, 72.9] / $\times$48.8 [35.8, 65.4] \\
+ & same groups: sellers; deals in October; deals on the day & 1{,}422 / 1{,}417 / 173; 127{,}236 / 73{,}458 / 6{,}573; 408{,}256 / 157{,}717 / 10{,}346 \\
+ & same groups: share of all deals, October to the day & 38.6\% to 46.0\% / 22.3\% to 17.8\% / 2.0\% to 1.2\% \\
+Tmall, next month & $R^2$: volume / $+$ returning buyers / $+$ favourites, carts, clicks & 0.581 / $+0.0097$ [0.0065, 0.0132] / $-0.0003$ [$-0.0028$, 0.0018] \\
+Amazon & $R^2$: volume / $+$ returning users / $+$ star ratings / returning, stores with 50+ users & 0.7635 / $+0.0021$ [0.0016, 0.0025] / $-0.0021$ [$-0.0033$, $-0.0012$] / $+0.0004$ [$-0.0003$, 0.0009] \\
+Olist & $R^2$: $+$ star ratings / $+$ returning buyers (196 sellers, underpowered) & $-0.0032$ [$-0.0106$, 0.0003] / $-0.0002$ [$-0.0038$, 0.0006] \\
+\bottomrule
+\end{tabular}}
+\end{table}

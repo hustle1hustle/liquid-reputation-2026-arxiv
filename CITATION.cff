@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper below."
+title: "liquid-reputation-2026-arxiv: evaluation protocol and code for Liquid Reputation for a World of Agents"
+type: software
+repository-code: "https://github.com/hustle1hustle/liquid-reputation-2026-arxiv"
+license: Apache-2.0
+authors:
+  - given-names: Max
+    family-names: Choly
+  - given-names: Denis
+    family-names: Dubynin
+  - given-names: Michal
+    family-names: Valko
+    affiliation: "Inria, Paris"
+  - given-names: Carina
+    family-names: Sadova
+  - given-names: Vasily
+    family-names: Sumanov
+preferred-citation:
+  type: article
+  title: "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry"
+  authors:
+    - given-names: Max
+      family-names: Choly
+    - given-names: Denis
+      family-names: Dubynin
+    - given-names: Michal
+      family-names: Valko
+      affiliation: "Inria, Paris"
+    - given-names: Carina
+      family-names: Sadova
+    - given-names: Vasily
+      family-names: Sumanov
+  year: 2026
+  notes: "arXiv identifier to be added once assigned"

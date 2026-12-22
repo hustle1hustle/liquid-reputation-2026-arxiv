@@ -1,0 +1,8 @@
+"rule (""ring if ..."")",among,kind,fires on,precision,accuracy
+log row older than own arrival,late principals,structural,0,none fires,0.500
+log row in own round of arrival,late principals,observable,806,1.000,0.578
+stake below 10^-5,late principals,observable,"4,875",1.000,0.974
+stake differs from facts by more than 10^-5,late principals,observable,"1,240",1.000,0.621
+no reciprocated edge with an identity present at reset,late principals,observable,"5,145",1.000,1.000
+log row older than own arrival,late sub-agent nodes,structural,0,none fires,0.500
+node links to a node that is not its delegation owner,late sub-agent nodes,observable,"3,630",1.000,0.853

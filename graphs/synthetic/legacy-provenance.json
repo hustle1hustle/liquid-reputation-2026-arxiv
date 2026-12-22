@@ -1,0 +1,20 @@
+{
+  "name": "rep-synth",
+  "version": "0.1.0",
+  "nodes_sha256": "f07045c30f025673daec6eae93333cd87658f0828b57ee8a15a622a26cb91253",
+  "valid_node_ids": {
+    "minimum": 0,
+    "maximum": 9999,
+    "unique_count": 10000
+  },
+  "other_profile_origin": "synthetic",
+  "provenance": {
+    "graph": "simulated",
+    "profile_column": "profile_origin",
+    "author_based_node_ids": [],
+    "profiles": {
+      "author_based": 0,
+      "synthetic": 10000
+    }
+  }
+}

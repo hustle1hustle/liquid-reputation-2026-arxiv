@@ -1,0 +1,40 @@
+% sections/r1_standing.tex: R1 on standing itself. Input by the supplement and by Appendix D of the main builds.
+\subsection{The admission rule on standing itself}\label{sec:r1standing}
+
+The plan was written in \texttt{PROTOCOL.md} before the run. The mechanism is standing with
+fanout-normalized delegation whose seed mass counts only principals with attested mass of at least 2 (an
+upper-bucket payment, price $10c$), the rule tested above as a TrustRank seed rule. It runs through
+the plug-in scorecard with the black-box attacker, 20 seeds, on the same seeds as plain standing.
+R1 holds on standing in a world if the paired ratio of $r^\star_{\mathrm{BE}}$ with the rule over plain standing has a
+95\% bootstrap lower bound above 1, and reverses if the upper bound is below 1.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Black-box attacker, 20 seeds, $p = 0.1$, $\tau = 2$, best goal of the hub ring of ten with
+the choice inside the bootstrap. Paired ratio: $r^\star_{\mathrm{BE}}$ with the rule over $r^\star_{\mathrm{BE}}$ of plain standing,
+resampled by seed. Not listed: share of honest newcomer-rounds in which an honest newcomer is not
+listed. B1 AUC: as in Table~\xref{tab:scorecardforestbb}; in the world seeded by real data it
+mostly reflects the calibration of quality on payment (standing falls to $0.538$ with quality drawn
+independently of payment). B3: seeds in which a better newcomer is shortlisted without exploration, with 20 seeds here
+(the scorecard tables use 10 for B3 and round the share not listed to whole percent).}
+\label{tab:r1standing}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+world & mechanism & $r^\star_{\mathrm{BE}}$ & paired ratio & not listed & B1 AUC & B3 \\
+\midrule
+seeded by real data & standing & 0.64 [0.49, 0.75] & & 0.4\% & 0.672 & 0/20 \\
+ & standing, seeds: mass $\geq 2$ & 0.91 [0.81, 0.98] & 1.45 [1.27, 1.74] & 1.4\% & 0.669 & 0/20 \\
+synthetic & standing & 0.22 [0.18, 0.25] & & 0\% & 0.502 & 0/20 \\
+ & standing, seeds: mass $\geq 2$ & 0.06 [0.05, 0.07] & 0.26 [0.23, 0.29] & 39\% & 0.501 & 4/20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+R1 holds on standing in the world seeded by real data and reverses on the synthetic graph, as it does
+for TrustRank. In the forest world the break-even rises by about half, far less than the tenfold
+price of an admitted fact: in units of that fact it falls from $0.64$ to $0.09$, because standing
+weighs an upper-bucket fact as two units of mass, so a ring needs fewer of them. On the synthetic
+graph few honest providers hold a seed of mass two, 39\% of honest newcomer-rounds go unlisted, and
+the ring that buys one is selected far more often.

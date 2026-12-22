@@ -1,0 +1,137 @@
+% sections-main/theory.tex: main body, Section 5 (2026-12-08): a sufficient price for re-entry, from an exposure bound.
+% Statements here; proofs and the checks in full in Appendix sec:freshstart (sections/freshstart.tex).
+% Rebuilt after the review of 2026-12-07: exposure is actual and bounded by assumption or by a mechanism; the price is
+% sufficient, with no converse; finite-run measurements are reported apart from the proposition.
+
+\section{The price of a fresh start}\label{sec:m-theory-fresh}
+
+The conflict and the rule that reduces the interaction have one explanation. Exploration gives every arrival
+selections before anything is known about it, and a revocation that reaches a coalition hands them back, once per
+refilled slot. If the platform bounds what an arrival can receive, an identity price at least as large as the value
+of that bounded exposure is sufficient for the new identities to yield no positive expected net profit. Below that price, whether re-entry pays
+depends on detection, on the delay of revocation and on how much exposure an identity obtains before it is
+suspended. In human commerce between 1.3\% and 8.5\% of deals go to sellers younger than 30 days, an observed
+counterpart of such exposure (Appendix~\xref{sec:commerce}). Proofs are in Appendix~\xref{sec:freshstart}.
+
+\paragraph{Setting.} One context, rounds $1, \dots, H$. The signal is the transaction: a satisfied counterparty comes back, so discovery reads an agent's repeat deals
+with independent counterparties. A fraud takes a payment worth at most
+$x$ and delivers nothing, so it never produces a repeat deal; the mechanism registers it with probability $p$,
+independently per fraud, and schedules revocation $\tau$ rounds later. A coalition registers identities of zero quality by an
+adaptive policy; each registration costs $c_{\mathrm{id}} = f + c_{\mathrm{person}}$, facts plus person, and is not
+recovered. Renewal is \emph{passive} if a slot gets a fresh identity only when revoked.
+
+\begin{definition}[Exposure and exposure bound]\label{def:m-credit}
+At fixed horizon $H$, index finitely many possible registrations. Decision $R_i\in\{0,1\}$ is measurable
+given information $\mathcal{G}_i$ at decision $i$. Exposure $L_i$ counts selections from registration to
+departure or $H$ under all rules in force, with $L_i=0$ if $R_i=0$. An \emph{exposure bound} $\ell=\ell_H$
+requires $\mathbb{E}[L_i\mid\mathcal{G}_i]\le R_i\ell_H$ almost surely for every admitted policy and decision.
+\end{definition}
+A common price across horizons follows from a uniform bound $\sup_H\ell_H<\infty$ at fixed $x$.
+Learning alone gives no such guarantee. Even logarithmic growth of suboptimal selections under Thompson
+sampling \citep{kaufmann2012} allows unbounded exposure. Capacity and revocation also matter. A selection rule
+has a \emph{probation} $(c_0, g, n)$ if an arrival serves at most $c_0$ deals per round until it has $g$ successful
+deals and is suspended after $n$ failed ones before that. Choosing how much exposure to give arrivals is the
+problem of a many-armed bandit with arriving arms \citep{wang2008,carpentier2015}, here with arms that are
+strategic and can re-enter under a new name \citep{braverman2019}.
+
+\begin{proposition}[A sufficient price; Proposition~\xref{prop:freshstart}]\label{prop:m-freshstart}
+Assume (E1) the selection rule has exposure bound $\ell$ on the coalition's admitted policies; (E2) the coalition
+is risk neutral, a fraud yields at most $x\ge0$, every registration costs $c_{\mathrm{id}}\ge0$ and other costs are
+nonnegative. (E3) For (ii) and (iii), start with $M$ fresh identities and an empty revocation queue.
+Fix $M$, the integer cap $L$ on selections per identity and $0<p<1$ across horizons. Renewal is passive.
+All bounds on fraud counts are in expectation.
+\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \emph{Price.} Under (E1) and (E2) the expected net receipts from the $N$ identities registered within the horizon
+    are at most $(x\ell - c_{\mathrm{id}})\,\mathbb{E}[N]$, whatever the revocation reach, $p$ and $\tau$. Hence
+    $c_{\mathrm{id}} \ge x\ell$ is sufficient for the new identities to yield no positive expected net profit. There is no converse: the bound need not be
+    attained. Identities held before the analysis starts add at most $x$ times their remaining exposure, and their
+    past cost is sunk. The bound covers the receipts of the new identities themselves. If a registration can raise
+    the exposure of identities already held by at most $\delta$ in expectation, the same argument makes
+    $c_{\mathrm{id}} \ge x(\ell + \delta)$ sufficient.
+  \item \emph{Memory.} Under (E3), if a detection revokes its originating identity alone, the coalition's frauds over any horizon are
+    at most $M L (1-p)^{-L}$.
+  \item \emph{Recycling.} Under (E3), suppose a detection targets its own generation. Its first effective
+    revocation replaces all $M$ identities and cancels pending signals from that generation. The expected
+    number of generations started by $H$ is at most $(1-p)^{-ML}$ and expected frauds at most
+    $ML(1-p)^{-ML}$. Hence $\mathbb{E}[F(H)]/H\to0$.
+  \item \emph{Participation.} Let $V^{\mathrm{net}}_H$ be the newcomer's expected net value before the
+    entry fee, after costs and expected bond losses. A risk-neutral newcomer who enters on a tie registers when
+    $V^{\mathrm{net}}_H-c_{\mathrm{id}}\ge V_{\mathrm{out}}$, its outside option. Thus (i) gives the sufficient
+    interval $[x\ell,V^{\mathrm{net}}_H-V_{\mathrm{out}}]$ when nonempty. If honest net continuation
+    value $V(h)$ at record $h$ is at least $V(0)$ at a fresh record, keeping the name weakly dominates
+    paying to start afresh. Both continuations assume honest service.
+  \item \emph{Probation.} Under a probation $(c_0, g, n)$ with outcomes observed at the end of each round, an
+    identity that never succeeds is selected at most $\ell_0 = n + c_0 - 1$ times whatever the learner, and at
+    most $\ell_r = n - 1 + c_0(r + 1)$ times if outcomes arrive $r$ rounds late; outcomes are observed without
+    error. By (i), $c_{\mathrm{id}} \ge
+    x\ell_r$ is then sufficient against policies that register such identities. If failures can go unrecorded, and
+    each is recorded with conditional probability at least $p_f > 0$ given the history just before it, expected exposure is
+    at most $n/p_f - 1 + c_0(r + 1)$; a marginal probability $p_f$ is not enough. If a slot is refilled only at a
+    round boundary, a coalition of $M$ slots takes at most $M c_0$ deals per round from identities on probation.
+    For the loss calculation, assume a bond is returned on graduation and forfeited on suspension.
+    Take $c_0=1$ and continue offers until either threshold is reached, with independent
+    Bernoulli$(q)$ outcomes resolved in order. The probability of eventual forfeiture is
+    $\Pr(\mathrm{Bin}(g + n - 1, q) < g)$, an upper bound on the probability of forfeiture by any finite horizon.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{What the proposition does not say.} Below $x\ell$ the delay can change the sign of profit. Take an
+identity allowed ten frauds worth one each, a price of three, and detection with probability $1/2$ per fraud. If the
+identity is revoked at its first detected fraud, it makes $2(1 - 2^{-10})$ frauds in expectation, a profit of
+$-1.001953125$; if revocation comes after all ten, it earns $7$. Price, bound and detection probability are the same, and three is below the sufficient price of ten. The stored runs show the same thing under standing, where
+revocation and not learning ends an identity: the fee at which the fixed returner breaks even, with the first ten
+identities exempt, is $-25.1$ $[-47.9, -2.3]$
+price units at $\tau = 0$ and $61.2$ $[37.7, 82.4]$ at $\tau = 10$ ($-24.6$ and $55.7$ with every identity charged;
+Table~\xref{tab:freshstart}). Claim (v) covers
+identities that never succeed; one that earns a record and then defects is outside it, and the larger market of
+\S\xref{sec:m-llm} shows that attack. Claims (ii) and (iii) need the hard cap $L$ that a learner alone does not
+give. At $M = 10$, $L = 15$ and $p = 0.1$, the probability at birth of no detection in a generation is at least
+$0.9^{150}$, about $10^{-7}$, with equality if all 150 opportunities are always used along the no-detection path. Absorption may be slow. Claim (iv) does not
+rank incumbents (Appendix~\xref{sec:losestanding}). We know no lower bound on the exposure a rule must give arrivals to
+guarantee that a better newcomer is found; it is open.
+
+\paragraph{Finite-run measurements.} \emph{Simulation seeded by real data, forest world, 20 seeds paired across
+the delays, 200 rounds} (Table~\xref{tab:freshstart}). These are means under one fixed returner policy with
+revocation active, not exposure bounds. The returner makes $\hat s = 15.39$ $[13.96, 16.77]$ frauds per identity
+used under Thompson sampling over all providers and $23.31$ $[22.15, 24.28]$ under the arrivals-included
+subsample at $\tau = 2$, within the intervals of each other at the other delays, and $1.86$, $3.63$ and $9.42$
+under standing at $\tau = 0$, $2$ and $10$. The fee at which this fixed policy has zero mean payoff depends on who
+is charged: $113.5$ $[86.2, 140.5]$ price units under Thompson sampling at $\tau = 2$ if every identity pays, which
+equals $x\hat s - \hat f$, up to rounding of $\hat s$, with $\hat f = 40.32$ the fact spend per identity, and $117.1$ $[88.3, 143.0]$ if the first
+ten are exempt; under the subsample $191.4$ and $195.6$. From $\tau = 0$ to $\tau = 10$ the first moves by $6.5$
+$[-2.1, 16.7]$ and the second by $16.0$ $[7.7, 26.0]$ under Thompson sampling, while the ring's share of selections
+changes sevenfold. Both hold the policy fixed while the fee varies; an attacker that responds to the fee is a
+further problem. A returner that abandons each identity after five frauds is unaffected by the mark ($+0.0$
+points; Appendix~\xref{sec:freshstart}).
+
+\emph{Participation, in the simulated system.} With a deal valued at $v = x$ and no margin separated, a gross value
+and so an upper proxy for $V^{\mathrm{net}}_H$, the deals routed to an honest newcomer over 200 rounds are worth
+$34{,}272$ $[28{,}607, 39{,}205]$ price units under the subsample and $1{,}702$ $[1{,}198, 2{,}328]$ under
+Thompson sampling. The fraud receipts per identity average 233 and 142 over seeds, respectively (pooled: 233 and 154).
+Against each seed's own threshold, coverage is $100\%$ and $98.5\%$ $[96.0, 100]$. These thresholds are observed
+receipts, not $x\ell$: finite-run means do not establish the exposure bound that claim (iv) takes from (E1), so this
+coverage does not instantiate its window. Under probation $(1, 3, 2)$ its left end is $x\ell_0 = 20$. For simulated net values at assumed margins see \S\xref{sec:honmenu}. Without exploration no honest newcomer's deals are worth 50. The
+gross demand proxy for claim (iv) fails at short records. Under Thompson sampling an identity with one to four
+repeat deals receives less gross value than a fresh one (2.8 against 10.5 price units per 20 rounds
+with the mark off, Appendix~\xref{sec:runa}). A
+slower signal is more exposure: if the learner reads an outcome only as a repeat deal five rounds later, $\hat s$
+rises from $23.31$ to $45.62$ under the subsample and from $15.39$ to $29.86$ under Thompson sampling, and the
+subsample alone, without the mark, gives the ring $69.3\%$ $[58.9, 78.7]$ of selections against $4.4\%$.
+
+\emph{Probation.} With probation $(1, 3, 2)$ and outcomes read at the end of the round the bound is $\ell_0 = 2$
+and the sufficient price $x\ell_0 = 20$: an identity makes $1.23$ and $1.82$ frauds under Thompson sampling and the
+subsample, against $15.39$ and $23.31$ without it, and a returner with no facts breaks even at an identity price
+of $16.9$ and $19.3$ (held-out $18.2$ and $19.7$), against 137 and 232 for the same returner without probation, with
+every identity charged (244 for the whitewasher that takes a new name after every fraud, development seeds; Appendix~\xref{sec:probation}).
+With outcomes five rounds late the bound
+is $\ell_5 = 7$ and the sufficient price 70. For probation continued to a decision, the model gives a bond loss probability of
+$1.4\%$ at quality $0.95$ and $35\%$ at quality $0.7$, with every outcome observed; if each satisfied counterparty
+returns independently with probability $0.9$ and a deal without a return counts as failed, a newcomer of quality
+$0.95$ succeeds visibly with probability $0.855$ and loses the bond with probability $10.3\%$. In the finite runs with high-quality newcomers,
+the observed suspension rates range from $0.5\%$ to $3.5\%$. In a synthetic sweep of 81 cells the simulated break-even price is at or below $x$ times
+the mean selections of an unrevoked identity, $x\bar s$, for every plan run in a cell, at $0.30$ to $0.68$ of it on
+average by plan. $x\bar s$ is a calibration and not the sufficient price of claim (i): revocation cuts exposure
+short, so even this mean is not reached (Appendix~\xref{sec:freshstart}, Figure~\xref{fig:toy}). A bonded trial slot for arrivals, tested in a predeclared follow-up of the market of
+\S\xref{sec:m-llm}, yields a paired change of $-6{,}477$ $[-7{,}367, -5{,}543]$ credits in recycler net profit relative to plain discovery and
+gets the honest late specialist hired, while the recyclers' share of tasks rises by $1.0$ $[0.4, 1.7]$ points
+(Appendix~\xref{sec:llmmarket}).

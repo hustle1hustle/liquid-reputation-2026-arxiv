@@ -1,0 +1,139 @@
+% related.tex: Section 2, related work.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Ranking operators.}
+The operator of \S\ref{sec:operator} is a random walk on a hypergraph in the sense of
+\citet{zhou2006}, with edge weights and a uniform choice of participant; role-dependent kernels
+would use the edge-dependent vertex weights of \citet{chitra2019}. Its fixed point is a
+personalized PageRank vector \citep{page1999,haveliwala2002,jeh2003}; seed-restricted variants
+are TrustRank \citep{gyongyi2004} and EigenTrust \citep{kamvar2003}. Warm-started recomputation
+(Appendix~\ref{app:computation}) rests on the standard PageRank sensitivity argument
+\citep{ng2001,langville2004} and relates to local push methods \citep{andersen2006}. Axioms characterizing PageRank as a ranking system \citep{altman2005}, an
+axiomatic approach to trust-based recommendation \citep{andersen2008} and the influence
+limiter, a manipulation-resistant recommender \citep{resnick2007}, are reference points for B2.
+
+\paragraph{Reputation systems and sybil defence.}
+Standard references are \citet{resnick2000}, \citet{dellarocas2003} and the survey of
+\citet{josang2007}. \citet{friedman2001} show that free pseudonyms force newcomers to pay dues,
+which is the tension behind B3. \citet{cheng2005} prove that symmetric reputation functions
+cannot be sybilproof and that asymmetric functions with trusted seeds can be. The perspective of
+liquid reputation is built from purchasable facts and is shared by every evaluator that admits
+them, so it plays the role of a symmetric seed: its sybil resistance reduces to the price of a fact
+and of attack edges (\S\ref{sec:liquid}, \S\ref{sec:q1}), and fanout normalization bounds the amplification of the transport. The sybil attack is named by \citet{douceur2002}.
+Graph-based defences bound the rank or acceptance of sybil regions by the number of attack
+edges: SybilGuard \citep{yu2006}, SybilLimit \citep{yu2008}, SybilInfer \citep{danezis2009} and SybilRank \citep{cao2012}, which
+ranks accounts by early-terminated random walks from trusted seeds and is the closest prior
+operator to ours; see also the attack-resistant trust metrics of \citet{levien2009}. Whitewashing under free identities is analysed by \citet{feldman2006}; \citet{cheng2006}
+quantify how far sybils raise PageRank, \citet{hopcroft2007} propose a hitting-time reputation
+that resists them, and \citet{viswanath2010} and \citet{alvisi2013} relate sybil defences to
+community detection and local whitelisting from a trusted seed. Accounting mechanisms with
+transitive trust that are sybil-proof are studied by \citet{seuken2014}, the cost of ballot
+stuffing in rating systems by \citet{bhattacharjee2005}, and the design space of
+manipulation-resistant reputation is surveyed by \citet{friedman2007}. On rating platforms with
+fraud labels, the fairness and goodness scores of \citet{kumar2016} and REV2 \citep{kumar2018}
+predict fraudulent users from the rating graph; such labelled data are what B1 lacks here, and
+running the benchmark on them is planned for the next version (\S\ref{sec:conclusion}). These defences take attack edges as free to create; in the
+claim hypergraph an attack edge is a claim co-issued with an honest agent.
+Where outcomes cannot be verified, peer prediction elicits honest reports by scoring a report
+against those of peers \citep{miller2005}; the review-score baseline of B2 has no such scoring and
+takes ratings at face value.
+
+\paragraph{Feedback loops and selective labels.}
+A score that decides who is selected also decides which outcomes are observed. Predictions that
+change the distribution they are evaluated on are studied as performative prediction
+\citep{perdomo2020}; outcomes observed only for the selected are the selective labels problem
+\citep{lakkaraju2017}; and in recommender systems training on data the system itself confounded
+increases homogeneity \citep{chaney2018}. In an artificial cultural market, visible popularity
+made success both more unequal and less predictable from quality \citep{salganik2006}. B3 tests
+the same loop for standing: whether an early advantage reinforces itself at equal quality, and how
+far estimates of predictive validity from logged data are biased.
+
+\paragraph{Delegation and referral rewards.}
+Liquid democracy lets each voter vote directly or delegate the vote transitively to a proxy
+\citep{brill2018}. \citet{christoff2017} analyse delegable proxy voting on binary issues, including
+delegation cycles and the effect of delegation on accuracy, and \citet{kahng2021} show that no local
+delegation mechanism is guaranteed to do at least as well as direct voting while sometimes doing
+strictly better. Damped delegation is prior art. In the viscous democracy of \citet{boldi2011}
+delegated weight decays by a damping factor per hop, and the ranking is a personalized PageRank
+with that damping; \citet{goelz2021} let a voter split its weight among several delegates and study
+the resulting flow, with a cap on the weight any delegate collects. Referral mechanisms that reward
+the chain of recruiters face the same accounting: the query incentive networks of
+\citet{babaioff2012}, the multi-level marketing mechanisms of \citet{emek2011} and the simpler
+sybil-proof mechanisms of \citet{drucker2012} give rewards that decay geometrically up the referral
+tree and resist splitting into fake identities. Fanout-normalized delegation is a damped delegation of this
+kind. What it adds is that a delegator divides its passed share among its delegates, so that
+fanout does not multiply mass, and a bound on the total mass that one fact confers through any
+delegation tree (\S\ref{sec:liquid}).
+
+\paragraph{Learning on graphs and bandits.}
+Graph-based semi-supervised learning assumes a function that is smooth on the graph: the
+harmonic solution of \citet{zhu2003} and the local and global consistency recursion of
+\citet{zhou2003}, which has the form of the fixed point of \S\ref{sec:operator} with labels in
+place of the perspective. Exposure for newcomers is a bandit on the graph. The effective
+dimension was introduced for kernelized contextual bandits \citep{valko2013}; spectral bandits
+and spectral Thompson sampling bound regret by it when rewards are smooth on a graph
+\citep{valko2014,kocak2014}, with a unified journal treatment in \citet{kocak2020}.
+\citet{hanawal2015} study spectral bandits in which the learner may observe the average reward
+of a group of arms at lower cost, and prove a lower bound of order $\sqrt{dT}$ on graphs of
+effective dimension $d$; group-average observation is the closest prior setting to the
+cohort-only feedback of \S\ref{sec:bandits}. Other uses of a graph over arms or users are a gang of bandits
+\citep{cesabianchi2013}, online influence maximization \citep{wen2017,vaswani2017}, online
+clustering of bandits \citep{gentile2014}, Laplacian-regularized graph bandits \citep{yang2020}
+and feedback graphs \citep{mannor2011,alon2013,alon2015}; arriving and departing arms are the
+setting of sleeping and mortal bandits \citep{kleinberg2010,chakrabarti2008}. Offline replay evaluation of exposure
+policies \citep{li2011} needs logs collected under uniformly random exposure, which the export
+does not contain, so \S\ref{sec:bandits} runs a simulated bandit on the real graph instead; the
+evaluation design of \citet{li2010}, one fixed protocol with simple baselines, is the model for
+our benchmark.
+Learning from cohort-level feedback connects to partial monitoring
+\citep{bartok2014,lattimore2019,lattimore2020}, in particular its linear version
+\citep{kirschner2020}, to online learning with delayed feedback \citep{joulani2013} and bandits with delayed,
+aggregated anonymous feedback \citep{pikeburke2018}, to learning from label proportions \citep{quadrianto2009}, and to
+differentially private contextual linear bandits \citep{shariff2018}. A statistic that is
+republished as data arrive is the setting of differential privacy under continual observation
+\citep{dwork2010,chan2011}; $k$-anonymity, which \S\ref{sec:bandits} studies because it is the rule
+the platform's releases follow, gives no guarantee under such sequential release. The link-prediction
+baselines of B1 \citep{libennowell2007} include DeepWalk \citep{perozzi2014}, node2vec
+\citep{grover2016}, their matrix-factorization view \citep{qiu2018} and GraphSAGE
+\citep{hamilton2017}; the closest prior study of who invites whom is the work on cascading
+invitations of \citet{anderson2015}. In observational network data, influence along edges and
+homophily are generically confounded \citep{shalizi2011}, and separating them needs dynamic data
+and further assumptions \citep{aral2009}; every edge-level result of this paper is an
+association in this sense.
+
+\paragraph{Attestations and leader--follower models.}
+Signed claims descend from anonymous credentials \citep{chaum1985,camenisch2001}, standardized as
+verifiable credentials \citep{w3c2025}; DECO \citep{zhang2020} proves facts about TLS sessions
+without server cooperation. Binding one identity to one person is the aim of proof-of-personhood
+protocols \citep{borge2017,siddarth2020}; per-context pseudonyms that cannot be linked across
+contexts appear as nullifiers in anonymous signalling \citep{semaphore2020} and can be derived
+with oblivious pseudorandom functions \citep{rfc9497,davidson2018}. For agents specifically,
+ERC-8004 \citep{erc8004} proposes on-chain registries for agent identity, reputation and
+validation; the benchmark here is a way to test what such registries would be worth under attack. The defender--attacker model of \S\ref{sec:q4} follows Stackelberg
+security games \citep{stackelberg1934,conitzer2006,tambe2011}.
+
+\paragraph{Whitewashing, persistence and markets of agents.} Re-entry under a fresh name is
+\emph{whitewashing} \citep{feldman2006}. Free pseudonyms force newcomers to pay their dues and an entry fee
+restores trust \citep{friedman2001}; a Bayesian game of whitewashing relates the minimal cost of a
+pseudonym to the reputation a newcomer starts with \citep{seradji2017}. We take these results as given
+and extend them to markets of software agents in which the platform must also explore newcomers to
+discover specialists, so the fee has to offset an explicit exploration subsidy, and in which reputation
+is built from cryptographically attested facts instead of peer ratings
+(\S\ref{sec:freshstart}). The closest work on agents, \citet{gatta2026}, studies when an incumbent agent
+cashes out its reputation given an exogenous reset cost and normalizes a newcomer's value to zero; we
+make the newcomer's value depend on the platform's exploration policy and show that exploration plus
+revocation is itself a subsidy to identity recycling, which pins down the identity price that removes
+it. \citet{hu2026dissociative} argue that reputation is structurally inapplicable to language-model
+agents because they lack persistent, costly, non-fungible identity, and a measurement of the ERC-8004
+agent registry finds that 59 to 91\% of its reviewers are sybils \citep{xiong2026}. We agree with the
+diagnosis; our position is that persistence need not be an intrinsic property of the agent, since a
+priced identity bound to attested history makes keeping one identity the profit-maximizing choice.
+Tradeable names are bought by bad types \citep{tadelis1999}; in our design an identity is bound to a
+person per context and is not transferable, and a transfer would reset its standing. Markets of agents
+are being designed and measured \citep{tomasev2025virtual,shahidi2025,bansal2025}, and coordination among
+many agents is one proposed route to general capability \citep{tomasev2025distributional,he2026recursive},
+though adding agents does not always help \citep{qian2025macnet,kim2025scaling}. Routing a task to the
+cheapest adequate model or agent saves compute within one principal or market
+\citep{chen2023frugalgpt,ong2024routellm,liu2026markets}; whether such reuse also needs a persistent
+identity depends on demand being bound to the name, which we do not model.

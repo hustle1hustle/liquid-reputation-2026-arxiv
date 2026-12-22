@@ -1,0 +1,140 @@
+% sections/telegram.tex: the second sample (Telegram mini-app). Input by the supplement and by Appendix C of the main builds.
+\subsection{A second sample: a Telegram mini-app}\label{sec:tg}
+
+Every result in this section is exploratory: the sample is not released, so a reader cannot check
+the order in which the plan and the analysis were made.
+
+The mini-app has 3{,}411{,}658 registered accounts; Table~\ref{tab:tg-base} describes them as of 2025-10-09. It describes registrations and holds no measure of activity; 89.9\% of the accounts arrived through one
+acquisition campaign, and in the sample of 49{,}194 drawn from this base the weekly active accounts fall from about
+5{,}600 in the first quarter of 2025 to under 50 from the second quarter of 2026.
+
+A second release, drawn on 2026-12-06, holds every account created before that date ($3{,}424{,}906$, of
+which $1{,}395{,}945$ have a linked wallet), with coarser fields and no invite edges. The shared-wallet test
+below was repeated on it under a plan written and hashed before its tables were opened.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Real data, descriptive. Registered accounts of the Telegram mini-app as of 2025-10-09 (3{,}411{,}658).
+Aggregates over at least five accounts; the table of accounts is not released. Cost class as in
+Table~\xref{tab:forgery}: a wallet address is free, a held asset can come from a free distribution, a payment is
+money spent.}
+\label{tab:tg-base}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+attribute & accounts & share & cost class \\
+\midrule
+no attested fact & 1{,}103{,}473 & 32.3\% & \\
+1 to 4 attested facts & 1{,}854{,}500 & 54.4\% & \\
+5 or more attested facts & 452{,}920 & 13.3\% & \\
+Telegram Stars payment & 101{,}138 & 3.0\% & money spent \\
+gift tier above zero & 27{,}778 & 0.8\% & held asset \\
+TON DeFi fact & 98{,}587 & 2.9\% & held asset \\
+NFT or jetton fact & 435{,}602 & 12.8\% & held asset \\
+soulbound-token fact & 249{,}598 & 7.3\% & held asset \\
+TON wallet linked & 1{,}393{,}598 & 40.8\% & free \\
+invited at least one account & 31{,}017 & 0.9\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Data.} The operator of REP Web also runs a Telegram mini-app with about 3.4M registered accounts. It is a
+separate product with a separate user base: by the operator's account the two cohorts do not overlap, the
+identifiers of this sample are keyed separately from the REP Web export, and no analysis in this paper joins the
+two. From its production database it drew a pseudonymized sample of 49{,}194 users in one
+read-only snapshot on 2026-11-19: a \emph{core} of 39{,}194 users in whole invite families, chosen by
+data completeness (an inviter with every direct invitee), and a uniform \emph{random} control of
+10{,}000 users. It carries achievements with the week of their first grant, weekly counts of app
+events, 84{,}254 dated invite edges that touch the sample (44{,}205 with both ends in it; invite
+levels 1 to 4), and, for users with a linked wallet, the state of each wallet on the cut-off date.
+Identifiers are keyed hashes whose key stays with the operator, amounts are power-of-two buckets
+and every date is an ISO week. For the wallet state the operator queried TonAPI with the wallet
+addresses from its production systems; the analysis received only keyed hashes. The study only
+observes, published figures are aggregates over at least five users, and the sample is not
+released. Core is selected on completeness and holds accounts that share a wallet about six times
+as often as the control, so every rate that describes the user base below comes from the control.
+On the full base, $11.8\%$ of the accounts with a wallet share it with at least one other account, $4.9\%$
+with two or more and $0.7\%$ with four or more, close to the control ($11.0\%$, $4.1\%$, $0.7\%$) and well
+below core ($27.4\%$ at two or more), so core's excess of shared wallets comes from how it was selected.
+
+\paragraph{Plan and what it could not test.} An analysis plan was written in \texttt{PROTOCOL.md} on
+2026-11-24, after the schema was read and before any outcome column was opened. It named B1 over
+time as the primary test and the wallet-sharing comparison below as a test at one point in time.
+Building the tables showed that it cannot run at the planned cut-offs (2026-W30 to W42): 98\% of the
+control joined in 2025-Q1, and weekly active users fell from about 5{,}600 then to under 50 from
+2026-Q2. The achievement types were introduced one at a time, from 2025-W25 to 2025-W51, and in each
+type with at least 100 grants 29\% to 91\% of them fall in the type's first week, which suggests that users who already
+qualified were granted at introduction. The grant week may therefore record the later of the
+behaviour and the type's introduction; what it records is being confirmed with the operator. The plan
+was amended the same day to withdraw the test at those cut-offs, stating that the weekly activity
+curve had been read; B1 over time on this sample is to be planned again once the dating is known.
+
+\paragraph{Accounts that share a wallet (related to B2).} The label marks a user whose wallet is
+linked to two or more Telegram accounts across the whole user base. The operator treats such
+accounts as farms; we report the label as a heuristic of sharing and not as observed fraud. Label
+and profile are both states at the cut-off, so the test is separation at one time, not prediction,
+and it measures no profit. Achievements granted to the wallet appear on every account that shares
+it and are tied to the label by construction; they are reported apart. Five-fold cross-validated
+logistic models (core: folds grouped by invite tree), AUC with a 95\% bootstrap interval in
+Table~\ref{tab:tg-b2}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Second sample, accounts that share a wallet. Positives: users in the group. Achievements: AUC of the achievements on the account alone, and
+their lift when added to activity. Account age
+alone: AUC of a younger account (a lower rank of the Telegram id), not a fitted model. Costly,
+account only: Telegram Premium, account age and collectible gifts on the profile; its lift is over
+activity, with a 95\% bootstrap interval. In the control, the base rates among users with a wallet
+are 11.0\% (two or more accounts), 4.1\% (three or more) and 0.7\% (five or more).
+Full base: every account with a wallet on 2026-12-06, against accounts that hold a wallet alone; activity
+is the number of active weeks, account age is in five bins, gifts are any gift on the profile;
+achievements come from a second, more detailed release analysed separately; achievements on the wallet
+are not in this release. Intervals are not clustered by wallet. Base rates on the full base: $11.8\%$,
+$4.9\%$ and $0.7\%$.}
+\label{tab:tg-b2}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+population, accounts on the wallet & positives & activity & achievements & achievements: lift & account age alone & costly, account only: lift & on the wallet \\
+\midrule
+control, 2 or more & 446 & 0.518 & 0.506 & $+0.009$ $[+0.002, +0.016]$ & 0.454 & $+0.056$ $[+0.025, +0.089]$ & 0.592 \\
+control, 3 or more & 165 & 0.498 & 0.505 & $+0.022$ $[-0.004, +0.051]$ & 0.496 & $+0.033$ $[-0.009, +0.073]$ & 0.525 \\
+core, 2 or more & 10{,}425 & 0.557 & 0.520 & $+0.013$ $[+0.011, +0.016]$ & 0.644 & $+0.107$ $[+0.099, +0.114]$ & 0.528 \\
+core, 5 or more & 1{,}358 & 0.714 & 0.528 & $+0.006$ $[+0.003, +0.009]$ & 0.739 & $+0.055$ $[+0.047, +0.063]$ & 0.539 \\
+\midrule
+full base, 2 or more & 164{,}619 & 0.536 & 0.503 & $+0.003$ $[+0.003, +0.003]$ & 0.465 & $+0.053$ $[+0.051, +0.054]$ & -- \\
+full base, 3 or more & 67{,}960 & 0.550 & 0.503 & $+0.003$ $[+0.002, +0.004]$ & 0.498 & $+0.035$ $[+0.034, +0.038]$ & -- \\
+full base, 5 or more & 9{,}634 & 0.564 & 0.503 & $+0.003$ $[+0.002, +0.003]$ & 0.604 & $+0.066$ $[+0.061, +0.072]$ & -- \\
+full base, 10 or more & 4{,}687 & 0.560 & 0.503 & $+0.003$ $[+0.002, +0.003]$ & 0.667 & $+0.123$ $[+0.116, +0.131]$ & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Over activity, the platform's achievements add at most $+0.022$ in the control, where the interval
+includes zero at three or more accounts, and at most $+0.013$ in core; on the full base they add $+0.003$
+at every threshold. Account age separates where the groups are large: in groups of five or more, sharing
+accounts are younger (AUC $0.739$ in core, $0.604$ on the full base and $0.667$ at ten or more) and use the
+app less (one active week for $23.5\%$ of them at five to nine and $21.7\%$ at ten or more, against
+$10.9\%$ of accounts that hold a wallet alone). On the full base, where activity is the number of active
+weeks, signals that are costly on the account add $+0.066$ $[+0.061, +0.072]$ at five or more and
+$+0.123$ $[+0.116, +0.131]$ at ten or more, almost all of it from account age (account age alone $0.604$,
+the three signals together $0.607$), and the whole model reaches $0.630$ and $0.683$ ($0.589$ at two or more). Premium and gifts
+are rarer in large groups (Premium on $1.0\%$ of accounts at five to nine and $0.2\%$ at ten or more,
+against $4.2\%$ of accounts that hold a wallet alone) but too rare to separate them on their own. At two
+and three accounts, account age does not separate sharers in the control ($0.454$ and $0.496$) or on the
+full base ($0.465$ and $0.498$), consistent with two accounts of one person or household, though not
+evidence of it; such accounts are neither the youngest nor the oldest. At three or more the full-base
+lift depends on how account age is coded ($+0.035$ with five ordered bins, $-0.009$ with twenty, $+0.055$
+with the bins as categories), so we read no direction there. Account age is slow to build, though old
+accounts can be bought.
+
+\paragraph{Smoothness and newcomers.} With cut-offs 2025-W06, W10, W14 and W18, chosen after the
+activity curve was seen, retention is an app event in two or more of the four weeks after $T$; only
+events, invites, join week and account age enter, since no achievement is dated that early. On the
+core invite forest the degree-binned permutation test detects no smoothness of retention: at the one
+cut-off with power (W10; 22{,}483 edges, 3{,}390 retained users), where a planted smooth rate is
+detected in half of the draws, $z = -0.16$, and $z$ lies between $-0.79$ and $+0.45$ at the others;
+the data neither confirm nor exclude smoothness. Account age alone ranks retention at AUC $0.55$ to
+$0.70$, but over a user's own activity (AUC $0.75$ to $0.96$) it adds $-0.006$ $[-0.010, -0.003]$ for
+the 25{,}239 newcomers at W10, $+0.022$ $[+0.004, +0.040]$ for the 9{,}978 at W14, and at most
+$+0.004$ for earlier users.

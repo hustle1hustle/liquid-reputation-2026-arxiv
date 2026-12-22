@@ -1,0 +1,16 @@
+,"hub ring of ten, r^*",,,,,,,honest newcomers,,,
+mechanism,rank 3,rank 20,tau = 0,tau = 10,clique,lowest,profit,no shortlist,selections,"top, shortlist",delisted
+"standing, conserved transport",0.97,0.22,0.29,0.11,1.06,0.18,+7.87,100%,0.12,0%,0.0%
+"standing, two-hop cut",1.21,0.22,0.29,0.12,1.16,0.16,+8.13,100%,0.10,0%,0.0%
+"standing, geometric",0.01,0.01,0.04,0.00,0.01,0.01,+69.7,24%,160.26,100%,0.0%
+raw PageRank,0,0,0,0,0,0,+271,84%,8.44,21%,0.0%
+"TrustRank, fixed set",0,0,0,0,never,0,+1.43,100%,0.09,0%,0.0%
+"TrustRank, seeds: mass >= 1",0.36,0.33,0.41,0.16,0.42,0.15,+4.76,100%,0.21,0%,0.0%
+"TrustRank, seeds: mass >= 2",0.14,0.15,0.38,0.04,0.11,0.11,+62.3,100%,0.21,0%,0.0%
+"EigenTrust, fixed set",0,0,0,0,never,0,+0.73,100%,0.07,0%,0.0%
+SybilRank filter,2.03,2.00,4.92,0.73,0.77,0.77,-34.1,100%,0.16,1%,29.6%
+review score,0.22,0.16,0.04,0.17,0.16,0.15,+140,96%,0.45,7%,0.0%
+Beta reputation,0.19,0.13,0.02,0.15,0.13,0.12,+125,97%,0.35,8%,0.0%
+"stake 10c, by standing",1.30,0.87,1.17,0.32,2.61,0.67,+5.63,100%,0.14,0%,0.0%
+rank by stake,0.81,0.75,1.40,0.27,0.73,0.73,+6.24,99%,0.64,0%,0.0%
+control: incumbents only,never,never,never,never,never,never,0.00,100%,0.00,0%,0.0%

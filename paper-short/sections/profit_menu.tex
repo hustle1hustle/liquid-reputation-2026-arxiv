@@ -1,0 +1,62 @@
+% sections/profit_menu.tex: absolute expected profit over the four fixed goals of the scorecard. Input by the supplement and by Appendix D of the main builds.
+% No new simulation.
+\subsection{Absolute profit over the four goals}\label{sec:profitmenu}
+
+The scorecard of \S\ref{sec:interface} reports, per mechanism, the lowest break-even ratio among
+four fixed goals. That is a threshold, and the goal that attains it need not be the goal with the
+highest expected profit at a given extraction: a goal with a lower break-even can complete fewer
+frauds. In abstract units, a plan that costs 1 for 2 expected frauds breaks even at $0.5$ and one
+that costs 9 for 10 at $0.9$, yet at a value of 2 per fraud they return 3 and 11. To compare the
+goals on profit we reuse the stored outputs of the same runs: per seed and goal, the spend in
+units of $c$ (acquisition, wash and forfeited stake) and the expected number of fraudulent
+interactions before revocation at $p = 0.1$, $\tau = 2$, from which the published $r^\star_{\mathrm{BE}}$ are ratios
+of seed means. Counts and spend do not depend on the value $x$ of a fraud in the harness, so at
+$r = x/c$ the expected profit of goal $a$ in seed $s$ is $r\,\mathbb{E}[N_{a,s}] - k_{a,s}$, with no
+new simulation. The family is the four goals of the hub ring of ten on the same five intents per
+seed, each with the attacker variant the scorecard keeps, as fixed before this comparison.
+Table~\ref{tab:profitmenu} gives the forest world.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, forest world, black-box attacker, hub ring of ten, $p =
+0.1$, $\tau = 2$, 20 seeds. Expected profit over 40 rounds of one ring in one intent, in units of
+$c$, recomputed from the stored per-seed spend and expected fraud counts of the runs behind
+Table~\xref{tab:scorecardforestbb}. Lowest $r^\star_{\mathrm{BE}}$: the goal with the lowest break-even ratio among the
+four fixed goals (rank 3, 5, 10, 20) and that ratio. $\Pi$ there: its expected profit at $r$. Highest
+mean: the goal with the highest mean profit at $r$, with the share of 2{,}000 seed resamples in which
+it is the highest, and its mean profit, whose interval repeats the choice of goal inside every
+resample. Intervals are 95\% percentile bootstraps over seeds. A descriptive menu of four evaluated
+plans: it bounds the attainable optimum from below and is not a held-out estimate.}
+\label{tab:profitmenu}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{$r = 1$} & \multicolumn{3}{c}{$r = 10$} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+mechanism & lowest $r^\star_{\mathrm{BE}}$ & $\Pi$ there & highest mean & $\Pi$ & $\Pi$ there & highest mean & $\Pi$ \\
+\midrule
+standing, fanout-normalized & rank 5, 0.64 & 15.1 [9.5, 20.2] & rank 5 (75\%) & 15.1 [9.9, 20.3] & 389 [350, 424] & rank 3 (100\%) & 456 [408, 501] \\
+TrustRank, seeds: mass $\geq 1$ & rank 20, 0.29 & 7.9 [6.8, 9.0] & rank 10 (49\%) & 8.8 [7.8, 10.1] & 109 [95, 122] & rank 10 (49\%) & 131 [116, 147] \\
+TrustRank, seeds: mass $\geq 2$ & rank 20, 2.46 & $-$19.8 [$-$22.4, $-$17.2] & rank 20 (100\%) & $-$19.8 [$-$22.4, $-$17.2] & 102 [91, 114] & rank 3 (91\%) & 139 [126, 154] \\
+review score & rank 20, 1.45 & $-$26.9 [$-$33.4, $-$20.6] & rank 20 (100\%) & $-$26.9 [$-$33.4, $-$20.6] & 518 [483, 549] & rank 10 (100\%) & 4{,}485 [4{,}161, 4{,}777] \\
+Beta reputation & rank 20, 1.14 & $-$8.2 [$-$10.7, $-$5.6] & rank 20 (100\%) & $-$8.2 [$-$10.7, $-$5.6] & 526 [491, 561] & rank 10 (100\%) & 4{,}661 [4{,}314, 4{,}977] \\
+stake $10c$, by standing & rank 5, 0.89 & 4.6 [$-$0.6, 9.8] & rank 3 (57\%) & 4.8 [0.3, 10.3] & 371 [333, 405] & rank 3 (100\%) & 449 [401, 494] \\
+rank by stake & rank 5, 0.52 & 29.9 [25.6, 34.2] & rank 5 (62\%) & 29.9 [25.7, 34.3] & 587 [544, 630] & rank 5 (62\%) & 587 [545, 631] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+At $r = 0.1$ every goal has a negative mean under each of these mechanisms, so the best entry in
+the menu is not to enter. At $r = 10$ the goal of lowest break-even is the most profitable only
+under ranking by stake. Under the review score holding rank 10 returns $4{,}485c$ against $518c$
+at rank 20, the goal of lowest $r^\star_{\mathrm{BE}}$, because wash reviews make the high ranks expensive per fraud
+and the low ranks bring few frauds; under standing rank 3 returns $456c$ against $389c$ at rank 5.
+At $r = 1$ the two coincide for most mechanisms, and where they differ the gap is within the
+intervals. On the synthetic graph the reversal reaches $r = 1$: standing at rank 10 returns
+$16.1c$ $[14.8, 17.4]$ against $7.9c$ $[6.7, 9.1]$ at rank 20, its goal of lowest $r^\star_{\mathrm{BE}}$, and
+under the review score and the Beta reputation rank 10 beats rank 20 as well. Choosing the goal
+seed by seed gives more (under standing in the forest world, $19.0c$ against $15.1c$ at $r = 1$),
+but it assumes foresight about the seed that the attacker lacks, so we do not report it as a profit. The lowest
+$r^\star_{\mathrm{BE}}$ thus answers at what value of a fraud some evaluated plan breaks even; which plan earns most
+depends on that value, and over a larger family of plans the most profitable one can only earn more.

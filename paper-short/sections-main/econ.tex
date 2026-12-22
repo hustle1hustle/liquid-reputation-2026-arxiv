@@ -1,0 +1,34 @@
+% sections-main/econ.tex: main body, Section 6 (2026-12-04): what this means for agent economies.
+% Prior work and our own propositions under stated assumptions; nothing here is tested beyond sections 4 and 5.
+
+\section{Implications under stated assumptions}\label{sec:m-econ}
+
+
+
+\paragraph{What sets the price of an identity.} Proposition~\ref{prop:m-freshstart} takes $c_{\mathrm{id}}$
+as given. The cost of the person behind an agent identity comes in layers: scarcity, uniqueness, coherence,
+graph and time. In a restricted acquisition model with three routes (live the history, buy a coherent real bundle,
+synthesize one), if a synthesized bundle passes each of $J$ checks independently and every attempt is a fresh
+independent trial, the least cost of one identity at the target standing is $\min(w\,T_{\mathrm{live}},
+P_{\mathrm{bundle}}, \sum_j k_j/\prod_j \pi_j) + C_{\mathrm{graph}}$, and a further independent check of cost $k$
+and pass probability $\pi$ multiplies the cost of synthesis by $(1 + k/\sum_j k_j)/\pi$
+(Proposition~\xref{prop:idcost}, Appendix~\xref{sec:freshstart}). The routes, independence and coherence are
+assumptions, not findings, and routes outside the model are not priced; under them this cost is the
+$c_{\mathrm{person}}$ of Proposition~\ref{prop:m-freshstart}.
+
+\paragraph{Taste.} The agents of the parties to a deal also leave a signal of what each party wanted,
+so matching through shared context can do better than generic search, whose cost grows with the number of
+offers \citep{stigler1961,bakos1997,guy2009}. In a second, predeclared stage of the market of
+\S\xref{sec:m-llm}, where fit is a matter of taste, requesters are satisfied in $81.3\%$ of tasks with a random
+list, $67.9\%$ with one global ranking by repeat deals, and $87.7\%$ with repeat deals of requesters who share
+their context: $+19.8$ $[15.6, 23.8]$ points over the global ranking (Appendix~\xref{sec:llmmarket}). ``Same taste'' was given as an attested context, so the stage shows
+what such a context is worth, not that it can be attested.
+
+\paragraph{Build or buy.} A competence costs $F$ to build; a specialist that has built it serves a call at cost
+$v_0$ to itself and price $v > v_0$; a principal that calls picks a bad provider with probability $\omega$ and then
+loses $L$. Under these stated costs a principal calls rather than builds when $v + \omega L < F$, and the specialist
+recovers $F$ after $F/(v - v_0)$ calls in total (Proposition~\xref{prop:reuse}). A lower $\omega$, which a reliable
+discovery signal would give, widens the set of competences for which a call beats rebuilding. The accounting counts
+calls in aggregate and does not require them under one name (\S\xref{sec:conclusion}). The market of \S\xref{sec:m-llm} is consistent with
+the first part (H2, Table~\ref{tab:m-llm}): a solved task there costs $4{,}497$ tokens with discovery by repeat
+deals against $10{,}843$ with a random list and $13{,}746$ when every requester solves every task itself.

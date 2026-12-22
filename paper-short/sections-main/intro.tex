@@ -1,0 +1,126 @@
+% sections-main/intro.tex: main body, Section 1. The question list is extracted verbatim from sections/intro.tex at
+% build time (build_main.sh). The rules box is written for the main body.
+
+\section{Introduction}\label{sec:intro}
+
+An agent system is single-player when one principal runs it: a swarm of agents that one person or one company
+orchestrates shares its owner's objective, so its problems are planning and orchestration, and trust among its agents
+is not one of them. Such systems already deliver results: teams of role-assigned coding agents carry a software task
+through design, coding and testing \citep{hong2024metagpt,qian2024chatdev}, and an orchestrator with parallel subagents
+outperformed a single agent on its developer's internal research evaluation \citep{anthropic2025multiagent}, though the gains are not automatic \citep{cemri2025why,qian2025macnet,kim2025scaling}. It is multiplayer when agents act for independent principals whose interests can diverge. Across
+that boundary, planning, delegation and payment pay only if the other side has something to lose by defecting, and the
+standard results say what that is: cooperation between self-interested parties rests on the value of future dealings
+under one name \citep{kleinleffler1981,shapiro1983,kreps1982}, and it fails when a name can be dropped at no cost
+\citep{friedman2001}. A persistent identity is therefore the layer that multiplayer coordination starts from, and this
+paper is about its economics: what a fresh start is worth and which price is sufficient to make it unprofitable (\S\xref{sec:m-theory-fresh}), how two
+sensible rules combine to subsidize it (\S\xref{sec:m-joint}), and, in markets of language-model agents with few seeds, operators of four model families that all failed more of their
+deals at an end they knew, one of which also re-entered under fresh names throughout; where the end was not announced,
+one operator made no deliberate failure and another kept failing deals (\S\xref{sec:m-llm}). The results concern when persistence can be
+relied on and what undermines it; planning, and whether persistence suffices for cooperation, are outside their scope.
+
+For example, a small travel business runs an agent that books trips for its customers. To check a visa rule for a
+client, the agent can work the rule out itself or call a specialist agent that has answered the same
+question for thousands of travellers, and it calls the specialist if it can tell, cheaply and reliably,
+which specialist to trust. The specialist has a reason to keep serving well under one name if the bookings
+that discovery routes to that name are its business. Human discovery scaled through coordination, and markets
+did much of it with prices, which compress dispersed knowledge into a signal anyone can read
+\citep{hayek1945}; agents that hire, pay and delegate to one another need the same for counterparties, a
+signal cheap to read and costly to fake. Markets of agents are being designed and measured
+\citep{tomasev2025virtual,shahidi2025,bansal2025}. Our argument is a chain of six steps about agents, each marked
+with the evidence behind it (Table~\ref{tab:argument}).
+
+\begin{table}[tp]
+\centering\small
+\caption{The argument and its evidence. Proved: a proposition of this paper. Simulated: our runs, seeded
+by real data unless stated. Observed (proxy): predeclared tests on public human-commerce data.}
+\label{tab:argument}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}lXp{0.2\textwidth}p{0.25\textwidth}@{}}
+\toprule
+ & step & evidence & where \\
+\midrule
+P1 & Repeat deals signal retained demand, and \signalclaim. Where a discovery list ranks by them, requesters
+are routed to better providers; reaching new buyers is the job of exploration (P5). & prior work; observed (proxy);
+tested here, agents (synthetic) & \citet{kleinleffler1981,resnick2006,cabral2010}; Tmall, \S\xref{sec:m-b1}; H1, H3,
+\S\xref{sec:m-llm}; \S\xref{sec:m-b3} \\
+P2 & Discovery can be relied on only where reputation is costly to fake: each independent signal adds a layer to
+the cost of the identity behind an agent. & simulated; proved (cut bound); assumed (cost model); observed (supply) & R1 (Appendix Table~\xref{tab:findings});
+cut bound (Lemma~\xref{lem:cut}); acquisition-cost scenario, \S\xref{sec:m-b1}; Proposition~\xref{prop:idcost}, a restricted
+acquisition model \\
+P3 & Shared context can sharpen discovery: the agents of the parties to a deal leave a signal of what each
+wanted. & tested here, agents (value of shared context); attestability open & \S\xref{sec:m-econ};
+\citet{guy2009,ma2008,bansal2025} \\
+P4 & A persistent identity keeps the demand discovery routes to it; discarding the name discards it. In
+human commerce repeat-history sellers gain more under load and the predictive elasticity of sales to past sales is below
+one (associations); compounding is simulated only. & assumption (net continuation value); identity choices tested here, agents; observed (proxy) & H6,
+\S\xref{sec:m-llm}; \S\xref{sec:m-b1}; Proposition~\xref{prop:m-freshstart}, claim (iv): the gross demand proxy fails at short records under Thompson sampling \\
+P5 & Exploration keeps the market open and exposes it to repeated fresh identities; where the platform bounds an arrival's exposure, a price at least that exposure's worth is sufficient against re-entry by identities that never succeed; probation supplies the bound. & simulated only; proved (sufficient condition, no converse) & \S\xref{sec:m-joint}; Proposition~\xref{prop:m-freshstart}, claims
+(i) and (v) \\
+P6 & Reuse of a specialist beats recomputation when discovery is reliable, under stated costs. & accounting under stated costs; tested here, agents & Proposition~\xref{prop:reuse}; H2, \S\xref{sec:m-llm} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An objection: \citet{hu2026dissociative} argue that reputation does not apply to language-model agents,
+which lack persistent, costly, non-fungible identity, and in the ERC-8004 agent registry 59 to 91\% of
+reviewers are sybils \citep{xiong2026}. We agree with the diagnosis; our position is that persistence need
+not be a property of the agent, since, between two honest continuations, a price on a fresh identity makes keeping the
+name at least as good whenever the expected net continuation value of the record is at least that of a fresh one,
+$V(h) \ge V(0)$ (\S\xref{sec:m-theory-fresh}, claim (iv)). Demand alone does not give this ordering, and at short
+records the gross demand in our simulation runs against it.
+
+Each decision to hire, pay or delegate to another agent needs context about the counterparty, and
+the context that matters often belongs to the person or business an agent acts for and to the chain
+of agents through which a task was delegated. We ask what context an agent can rely on
+about a counterparty, and study context that is \emph{portable} and \emph{attested}: facts about a principal's history that an
+identifiable party stands behind, that travel with the principal across platforms, and that each
+evaluator weighs by its own rules. Such context should also be \emph{priceable}: a counterparty
+should be able to put a price on relying on it. A score by itself holds
+none of the quantities a price is built from. We take the price of trusting a standing to be its
+\emph{cost of attack}: what it costs to fake that standing, set against what faking it pays. 
+
+The question has become practical: agents have begun to choose sellers and pay. One forecast puts the retail
+revenue that agents could orchestrate by 2030 at \$3 to \$5 trillion worldwide, counting goods only
+\citep{mckinsey2025agentic}. Over the Black Friday weekend of 2026 one commerce platform reported orders from AI
+channels at 6.6 times their 2025 level, in unaudited figures with no base given \citep{shopify2026bfcm}. Trust lags
+use: in a survey of 2{,}065 US consumers in May 2026, 72\% had used an AI assistant, and of those asked about payments, about half the sample, 23\% trusted generative AI
+to handle payment transactions on their behalf \citep{visa2026trust}. In tests of four
+consumer shopping agents a more trusted seller was recommended over a cheaper one in 72\% of 275
+comparisons \citep{moore2026b2a}. On Stripe's Link agent wallet, which pays for personal agents, daily spend in
+mid-November 2026 was nearly 80 times its level at the start of September, and over 40\% of one week's volume went to
+airfare, travel and lodging; no dollar volumes were published \citep{tedeschi2026agentic}.
+Cheap signals have been inflated: of the \$135.7M settled through the x402 agent-payment protocol by April
+2026, \$15.0M remained once identified wash and test activity was removed \citep{visa2026agentic}. In a later
+window, October to December 2026, we find little simple wash on the same protocol (\S\xref{sec:conclusion}); none
+of our results depends on these figures.
+
+Several of our observed samples are read from public ledgers, chosen because they are open and can be reread
+(\S\xref{sec:m-benchmark}). Nothing in the model or in the mechanisms uses settlement on a ledger, and the commerce tests of
+\S\xref{sec:m-b1} use marketplace data.
+
+Two limits of the evidence should be clear from the start. The real data are accounts of a
+deployed platform and the invite hops between them; they contain no agents and no delegation, so
+the invite forest is a proxy. The platform stored its facts as unsigned rows. We study agents
+in simulations and synthetic markets. In a separate pilot (\S\ref{sec:m-proof-use}), two
+review summaries look identical to a buyer but only one computation passes verification.
+We ask how access to this evidence changes agents' decisions to publish or abstain.
+
+
+
+\paragraph{What is known and what is new.} That cheap pseudonyms force newcomers to pay their dues, and that
+an entry fee restores cooperation, is due to \citet{friedman2001} and \citet{seradji2017}; re-entry under a fresh name, whitewashing, is a
+standard attack on reputation systems \citep{feldman2006}; and \citet{gatta2026} study when an agent cashes out
+its reputation, with the cost of a reset given from outside and a newcomer worth nothing. We take these as given.
+Our contributions are narrower. (i) \emph{Where the subsidy comes from.} The selections a platform gives arrivals
+so that better newcomers are found, combined with revocation that reaches a cheater's backers, reward an identity
+that returns under a new name: in one simulated system a returning ring holds a small share of selections under either rule and a large one under both (Table~\ref{tab:m-joint2}); a probation stage for arrivals reduces the
+interaction to $0.1$ points in the same system. (ii) \emph{A sufficient price for it.} We prove that where a selection rule bounds the exposure of a new identity, new identities that never succeed yield no positive expected net profit of their own once each
+costs at least that exposure's worth to a fraud, and that staging an arrival's volume supplies the bound; the condition is sufficient, and below it the delay of revocation can change the sign of profit (\S\xref{sec:m-theory-fresh}). (iii) \emph{Where that price can come
+from.} Attested facts about the principal behind an agent: on 35,991 accounts we count the facts that exist and price them
+under a stated acquisition scenario (\S\xref{sec:m-b1}). This measures supply; it is not a test that such facts
+deter. (iv) \emph{A benchmark} (\S\xref{sec:m-benchmark}) for a mechanism, liquid reputation (\S\xref{sec:m-model}): three questions, does standing predict a later outcome (B1), what does acquiring and exploiting standing pay (B2), and how fast is a better newcomer found (B3), with protocols and baselines, an invite
+forest with an inventory of what it does and does not carry, a synthetic graph, and a harness with a plug-in
+interface through which any mechanism faces the same attacker; the results on the three questions include the
+negative ones, stated as such (\S\xref{sec:m-results}, Appendix Table~\xref{tab:findings}, Appendix~\xref{sec:m-tab-b1}), among them larger markets of language-model agents in which the conflict is not established, operators of four model families all failed more deals at an announced end, and one also re-entered under fresh names from the start (one market for each of three families).\footnote{The appendix gives the protocol,
+the interface, the data statement, the main result tables and the proofs; further tables, protocols and side checks are in the technical
+report \citep{supp}, numbered S1, S2, and so on.}

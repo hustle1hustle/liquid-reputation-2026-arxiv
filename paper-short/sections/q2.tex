@@ -1,0 +1,356 @@
+% q2.tex: Section 6, B1 predictive validity.
+
+\section{B1: does standing predict future quality?}\label{sec:q2}
+
+We ask whether attested facts, and the standing computed from them, predict quality outcomes
+beyond activity, engagement and graph baselines, with features fixed at a cut-off week $T$ and
+outcomes observed after it. The first finding concerns the outcome itself. The export contains no
+label of quality. The platform has never charged its users and has never banned or revoked an
+account, so no refund, dispute, chargeback or enforcement record exists, and it records no task
+or interaction outcome and no rating; the export carries no login record. What it dates are invitations and the week in
+which the platform recorded each attestation, and from these one can build two weak behavioural
+proxies besides inviting (\S\ref{sec:q2outcomes}). On all three, neither the attested profile nor
+standing adds a detectable lift, under random splits or under forward chaining
+(\S\ref{sec:q2own}, \S\ref{sec:q2quality}). Whether standing predicts quality is therefore
+untested on real data: the question B1 is not answered by this paper. The planned analysis of
+\S\ref{sec:q2plan} states what the next export can test.
+The simulation adds the outcome the real data lack, the success of an interaction
+(\S\ref{sec:q2sim}).
+
+\subsection{Which outcomes the export carries}\label{sec:q2outcomes}
+
+\paragraph{What an attestation week is.} For the 8{,}791 users with dated attestations the export
+gives 241{,}328 dated rows. The week is the week in which the platform recorded the fact, not the
+week of the behaviour it records: 71.0\% of the rows fall in the user's first dated week, which
+for invited users is the join week, when a wallet's whole history is turned into facts at once.
+Later weeks are dominated by platform schedule. Forty-four fact types first appear in 2026-W37 or
+later and arrive within one or two weeks for every user with a matching wallet or account, and in
+W39 and W40 fee facts were computed for wallets that had been connected earlier (95\% of those
+users held a wallet fact from an earlier week). Of the attestations recorded after W38, W39 and
+W40, 55\%, 61\% and 71\% sit in two weeks.
+
+\paragraph{Outcomes.} Table~\ref{tab:outcomes} classifies what can be built. \emph{Retention} (a
+new attestation after $T$), \emph{repeat usage} (new attestations in two or more weeks) and a
+\emph{new payment fact} mostly record when the platform computed a fact, and they are gated by
+wallet connection, which is what the attested profile encodes; we report them and do not read them
+as evidence about users. Two outcomes record something a user did after $T$. A \emph{fee level-up}
+among users who already hold a fee fact means that cumulative fees crossed the next threshold
+between two computations, which needs on-chain spending from a wallet that was already connected.
+It is a proxy for continued economic activity and not for good conduct, since a wash trader levels
+up as well. A \emph{new connection}, a further wallet or an X account linked after $T$, is a proxy
+for returning to the platform. Telegram Stars payments are too few after $T$ (11, 6 and fewer than
+5 users) to model. None of these is a measure of whether an account serves counterparties well.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Real data. Outcomes that would measure the quality of a reputation mechanism, and what the
+export of 2026-10-30 carries.}
+\label{tab:outcomes}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+outcome & in the export & reading \\
+\midrule
+task or interaction success & absent & simulation only \\
+refunds, chargebacks & none exist: the platform charges nothing & \\
+bans, revocations, fraud flags & none exist: no account was ever banned or revoked & one batch pattern flagged by a composition test, without ground truth (\S\ref{sec:q1real}) \\
+ratings, logins & not recorded or not exported & \\
+inviting after $T$ & dated event & behaviour; says little about quality \\
+fee level-up after $T$, holders & level recorded later than the lower one & nearest to repeat payment; continued spending, date is the week of computation \\
+new connection after $T$ & dated to the week & return to the platform \\
+new attestation, repeat weeks, new fee fact after $T$ & week of recording & mostly platform rollouts and backfills; gated by wallet connection \\
+Telegram Stars payment & yes or no, week of recording & 11, 6 and under 5 positives after $T$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Inviting: an exploratory null result}\label{sec:q2own}
+
+\emph{Task.} For a cut-off week $T \in \{\text{2026-W38}, \text{W39}, \text{W40}\}$, predict which
+users invite at least one person between the week after $T$ and 2026-W44, from features known at
+$T$. The population is the users present at $T$ whose attestations are dated: 8{,}143, 8{,}482
+and 8{,}550 users with 250, 158 and 112 positives. Graph features use the whole forest at $T$.
+
+\emph{Models.} Three nested feature sets in one model class: \emph{activity} ($\log(1+{}$invites
+so far$)$, $\log(1+{}$invites in the two weeks before $T)$, has an inviter); \emph{+ engagement}
+(number of dated attestations up to $T$, number of distinct attestation weeks, weeks since the
+last attestation, each bucketed); \emph{+ attested profile} (the three family levels as of $T$).
+Each set is fitted with logistic regression and with gradient-boosted trees. Graph baselines:
+invites so far, preferential attachment \citep{libennowell2007}, a recency indicator diffused on
+the forest without labels, label propagation from the training half's labels \citep{zhou2003},
+personalized PageRank on the forest with teleport proportional to attested mass
+\citep{haveliwala2002,jeh2003}, a DeepWalk/NetMF embedding \citep{perozzi2014,qiu2018} plus
+activity in a logistic model, and an MLP on two-hop mean-aggregated activity and engagement
+features, a precomputed GraphSAGE-mean in the style of SIGN \citep{hamilton2017,frasca2020}.
+
+\emph{Protocol.} Ten stratified 50/50 splits per cut-off; learned scorers are fitted on one half
+and every scorer is evaluated on the other. We report test AUC and average precision (AP).
+Intervals are 95\% corrected resampled $t$ intervals over the ten splits \citep{nadeau2003},
+which replace the factor $1/J$ in the variance of the mean over $J = 10$ splits by $1/J +
+n_{\mathrm{test}}/n_{\mathrm{train}}$. The lift of the attested profile is the paired, per-split
+difference between \emph{+ attested profile} and \emph{+ engagement} in the same model class.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Real data. Who invites after week $T$ (dated users). Top: mean test AUC and AP over ten
+splits; logistic unless marked. Bottom: lift of the attested profile over activity and engagement
+in the same model class, mean and 95\% corrected resampled $t$ interval.}
+\label{tab:r1}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{2026-W38} & \multicolumn{2}{c}{2026-W39} & \multicolumn{2}{c}{2026-W40} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+users / positives & \multicolumn{2}{c}{8{,}143 / 250} & \multicolumn{2}{c}{8{,}482 / 158} & \multicolumn{2}{c}{8{,}550 / 112} \\
+ & AUC & AP & AUC & AP & AUC & AP \\
+\midrule
+Invites so far & .723 & .221 & .783 & .207 & .788 & .204 \\
+Preferential attachment & .658 & .217 & .731 & .204 & .738 & .204 \\
+Recency diffusion (no labels) & .549 & .079 & .565 & .055 & .597 & .048 \\
+Label propagation (training labels) & .440 & .027 & .443 & .017 & .434 & .014 \\
+PPR, attested teleport & .698 & .213 & .795 & .205 & .809 & .197 \\
+DeepWalk/NetMF + activity & .766 & .240 & .791 & .199 & .747 & .147 \\
+SIGN-style mean MLP & .761 & .189 & .654 & .102 & .623 & .046 \\
+\addlinespace
+Activity & .783 & .244 & .824 & .223 & .834 & .207 \\
+\quad + engagement & .808 & .256 & .835 & .222 & .841 & .206 \\
+\quad + attested profile & .809 & .260 & .828 & .219 & .824 & .205 \\
+Activity, trees & .755 & .200 & .806 & .213 & .768 & .177 \\
+\quad + engagement & .776 & .224 & .799 & .205 & .784 & .181 \\
+\quad + attested profile & .779 & .223 & .800 & .202 & .780 & .184 \\
+\midrule
+Lift, AUC, logistic & \multicolumn{2}{c}{$+.001$ [$-.020$, $+.022$]} & \multicolumn{2}{c}{$-.007$ [$-.031$, $+.018$]} & \multicolumn{2}{c}{$-.018$ [$-.068$, $+.033$]} \\
+Lift, AP, logistic & \multicolumn{2}{c}{$+.004$ [$-.011$, $+.019$]} & \multicolumn{2}{c}{$-.003$ [$-.026$, $+.020$]} & \multicolumn{2}{c}{$-.001$ [$-.019$, $+.017$]} \\
+Lift, AUC, trees & \multicolumn{2}{c}{$+.004$ [$-.028$, $+.035$]} & \multicolumn{2}{c}{$+.001$ [$-.044$, $+.046$]} & \multicolumn{2}{c}{$-.003$ [$-.057$, $+.050$]} \\
+Lift, AP, trees & \multicolumn{2}{c}{$-.001$ [$-.019$, $+.017$]} & \multicolumn{2}{c}{$-.003$ [$-.033$, $+.027$]} & \multicolumn{2}{c}{$+.003$ [$-.033$, $+.039$]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Result.} Table~\ref{tab:r1} and Figure~\ref{fig:r1} (Appendix~\ref{app:figures}). On
+users whose features can be placed in time, the attested profile adds no detectable lift over
+activity and engagement at any of the three cut-offs, in either model class: the AUC lift lies
+between $-0.018$ and $+0.004$ and the AP lift between $-0.003$ and $+0.004$, and every interval
+contains $0$. The half-widths are $0.021$ to $0.054$ AUC. At two-sided level $0.05$ and power
+$0.8$, with the split-to-split variance of the paired lift and the same correction, the minimum
+detectable effect is $3.15$ corrected standard errors: $0.030$ to $0.070$ AUC in the logistic
+model and $0.044$ to $0.075$ with trees across the three cut-offs. The test would therefore detect
+only lifts of about $0.03$ to $0.07$ AUC or more; what the data exclude are lifts above the upper
+interval bounds, $0.018$ to $0.050$. Engagement adds a little over activity in the logistic model ($0.783$ to $0.808$ AUC at
+W38). No graph baseline exceeds the logistic activity model at any cut-off; the best are NetMF
+plus activity at W38 ($0.766$) and personalized PageRank with attested teleport at W39 and W40
+($0.795$ and $0.809$). Label propagation scores below chance because future inviters are hubs
+whose neighbours are their own invitees, who rarely invite.
+
+\emph{Where an apparent lift comes from.} On all 34{,}634 users present at W39, with the
+export-time profile and no engagement control, the profile adds $+0.042$ $[+0.008, +0.077]$ AUC
+over the best scorer without it; on the dated users the same export-time profile adds $-0.008$
+$[-0.040, +0.024]$. The lift sits on users whose attestations cannot be dated, where the profile
+is observed after $T$ and cannot be separated from a time leak (Figure~\ref{fig:r1}).
+
+\emph{Population check.} Users with no inviter have no join date, so the population above counts
+every such user as present at every cut-off; 144, 56 and 41 of its users hold no attestation at
+$T$ and joined later. Restricting to users who hold an attestation at $T$ lowers the activity AUC
+at W38 from $0.783$ to $0.759$ and leaves the lift of the profile unchanged ($-0.001$, $-0.015$ and
+$-0.017$ at the three cut-offs, every interval containing $0$). The tables that follow use the
+restricted population.
+
+\subsection{Behavioural proxies and standing}\label{sec:q2quality}
+
+\emph{Protocol.} Two designs, fixed after the diagnosis of \S\ref{sec:q2outcomes} and before any
+model was fitted on the new outcomes; the analysis is exploratory. The split design is that of
+\S\ref{sec:q2own}. The forward-chaining design fits at cut-off $T_1$ on the outcome in $(T_1, T_1
++ h]$ and evaluates at $T_2 = T_1 + h$ on the outcome in $(T_2, T_2 + h]$, with features and forest
+as of each cut-off, for $h = 2$ (W38 to W40, W40 to W42) and $h = 3$ (W38 to W41); intervals are
+bootstraps over test users clustered by inviter. Besides the attested profile we add
+\emph{standing} as one feature: the operator of \S\ref{sec:model} on the forest as of $T$, with
+seed mass from the attestations dated up to $T$, fanout-normalized delegation at $w = 0.5$ and $\alpha =
+0.85$. A lift counts as detected when its interval excludes $0$ in both model classes. Every
+feature, the forest and the seed of standing use only rows dated at or before $T$: attestations by
+the week the platform recorded them, which is when a requester could first have seen them, and
+invite edges, which carry unit weights, by their week; users invited after $T$ are not in the graph,
+and outcomes count only rows after $T$. One choice uses the whole export: fact types held by fewer
+than five users are dropped for anonymity, which removes types and reads no outcome. Average
+precision, which suits these rare outcomes, gives the same reading as AUC: under the logistic model
+the paired lift in AP over activity and engagement lies between $-0.005$ and $+0.008$ for the
+profile and between $-0.002$ and $+0.004$ for standing, and no AP interval excludes $0$ in both
+model classes.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Real data. Outcomes after week $T$ on dated users who hold an attestation at $T$ (fee
+level-up: holders of a fee fact at $T$). Standing is seeded only by attestations dated at or
+before $T$; the $27{,}200$ users whose attestations are undated have no seed as of $T$ and are not
+evaluated, so the test covers standing as far as it can be placed in time. Window from $T$ to 2026-W44, ten stratified 50/50 splits,
+logistic models. Base AUC: activity and engagement. Lifts are paired differences over it, mean and
+95\% corrected resampled $t$ interval. MDE: minimum detectable lift of the profile at level $0.05$
+and power $0.8$. $^{*}$: the interval excludes $0$ in both model classes. The last two outcomes
+count only fact types that existed at $T$ and mostly record when the platform computed a fact.}
+\label{tab:quality}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrcccc@{}}
+\toprule
+outcome & $T$ & users & positives & base AUC & lift of profile & lift of standing & MDE \\
+\midrule
+inviting & W38 & 7{,}999 & 223 & 0.775 & $-$.001 [$-$.030, $+$.028] & $+$.001 [$-$.012, $+$.014] & 0.040 \\
+ & W39 & 8{,}426 & 154 & 0.838 & $-$.015 [$-$.049, $+$.018] & $-$.002 [$-$.011, $+$.006] & 0.046 \\
+ & W40 & 8{,}509 & 109 & 0.857 & $-$.017 [$-$.042, $+$.009] & $-$.003 [$-$.016, $+$.010] & 0.036 \\
+\addlinespace
+fee level-up, holders & W38 & 4{,}583 & 305 & 0.578 & $+$.018 [$-$.006, $+$.042] & $+$.003 [$-$.024, $+$.029] & 0.033 \\
+ & W39 & 5{,}336 & 302 & 0.569 & $+$.020 [$+$.005, $+$.035]$^{*}$ & $+$.001 [$-$.019, $+$.021] & 0.021 \\
+ & W40 & 6{,}165 & 253 & 0.587 & $-$.018 [$-$.049, $+$.013] & $+$.001 [$-$.016, $+$.018] & 0.044 \\
+\addlinespace
+new connection & W38 & 7{,}999 & 209 & 0.539 & $+$.029 [$-$.004, $+$.062] & $+$.000 [$-$.013, $+$.013] & 0.046 \\
+ & W39 & 8{,}426 & 125 & 0.639 & $-$.003 [$-$.047, $+$.041] & $-$.006 [$-$.028, $+$.017] & 0.061 \\
+ & W40 & 8{,}509 & 91 & 0.612 & $-$.018 [$-$.072, $+$.037] & $-$.004 [$-$.018, $+$.011] & 0.076 \\
+\midrule
+new attestation & W38 & 7{,}999 & 4{,}577 & 0.655 & $+$.042 [$+$.025, $+$.059]$^{*}$ & $+$.038 [$+$.031, $+$.045]$^{*}$ & 0.024 \\
+ & W39 & 8{,}426 & 4{,}319 & 0.700 & $+$.028 [$+$.022, $+$.034]$^{*}$ & $+$.028 [$+$.023, $+$.032]$^{*}$ & 0.009 \\
+ & W40 & 8{,}509 & 3{,}353 & 0.753 & $+$.013 [$+$.006, $+$.021]$^{*}$ & $+$.023 [$+$.017, $+$.030]$^{*}$ & 0.010 \\
+\addlinespace
+new fee fact & W38 & 7{,}999 & 2{,}624 & 0.623 & $+$.059 [$+$.043, $+$.074]$^{*}$ & $+$.019 [$+$.008, $+$.030]$^{*}$ & 0.022 \\
+ & W39 & 8{,}426 & 2{,}589 & 0.615 & $+$.063 [$+$.051, $+$.076]$^{*}$ & $+$.030 [$+$.020, $+$.041]$^{*}$ & 0.018 \\
+ & W40 & 8{,}509 & 1{,}122 & 0.583 & $+$.061 [$+$.048, $+$.074]$^{*}$ & $+$.029 [$+$.015, $+$.043]$^{*}$ & 0.019 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Outcomes that record a user action.} Table~\ref{tab:quality}, upper part. For the fee
+level-up among holders (253 to 305 positives) activity and engagement barely predict the outcome
+(AUC $0.57$ to $0.59$). The profile adds $+0.018$, $+0.020$ and $-0.018$; one cut-off of three
+passes the detection rule, it does not pass once the batch subtrees of \S\ref{sec:q1real} are
+removed, and in the forward-chaining design all three pairs contain $0$ ($+0.012$, $-0.015$,
+$-0.018$; Table~\ref{tab:qualityfc}, Appendix~\ref{app:figures}). Standing adds $+0.001$ to
+$+0.003$, with every interval containing $0$ in both designs. For a new connection (91 to 209
+positives) the profile adds $+0.029$, $-0.003$ and $-0.018$ and standing $0.000$ to $-0.006$, every
+interval containing $0$ in both designs; the best scorer here is NetMF plus activity ($0.60$ to
+$0.64$ AUC), above every nested model. The tests can detect lifts of about $0.02$ to $0.05$ AUC on
+the fee level-up and $0.05$ to $0.08$ for the profile on a new connection ($0.02$ to $0.03$ for
+standing), so the nulls exclude moderate lifts and not small ones.
+
+\emph{Outcomes that record the platform's schedule.} Table~\ref{tab:quality}, lower part. On a new
+attestation and a new fee fact the profile adds $+0.013$ to $+0.063$ AUC and standing $+0.019$ to
+$+0.038$, every interval above $0$ in both model classes, with and without the batch subtrees.
+This is the gate and not a prediction about users: a backfill reaches wallets that are connected,
+the on-chain level at $T$ says that a wallet is connected, and standing carries the same
+information through its seed. Against the best scorer without the profile, a SIGN-style mean MLP
+on two-hop engagement, the lift of the profile is $-0.015$ to $+0.018$, and every interval but one,
+which lies below it, contains $0$.
+Under forward chaining, with the fact types fixed at $T$, the lift on a new fee fact holds in two
+of three pairs ($+0.014$, $+0.043$, $+0.040$), which is the wallet gate carried forward; with all
+fact types counted it reverses ($-0.009$, $-0.032$, $-0.030$), because each window carries a
+different rollout. We draw no conclusion about users from either.
+
+\emph{Multiplicity and scope.} On the behavioural outcomes each design runs nine tests per
+feature (three outcomes, three cut-offs); under the null, at least one detection among nine has
+probability about $0.37$. With a Holm correction over the nine, from the corrected resampled $t$
+statistics, no lift of the profile or of standing remains in either model class: the fee level-up
+at W39 has adjusted $p = 0.14$ (logistic) and $0.10$ (gradient boosting), so the single detection
+above carries no weight. Siblings share an inviter, so a split by user can put close relatives on
+both sides; we therefore reran the nine behavioural tests with stratified two-fold splits grouped by
+inviter (siblings never split; the largest group holds $5\%$ to $6\%$ of the users), ten splits, with
+the same features, models and rule of detection. Standing again adds no detectable lift in any of
+the nine in either model class, and its median minimum detectable lift moves from $0.020$ to
+$0.028$ AUC (logistic) and from $0.100$ to $0.093$ (gradient boosting); for the profile it moves
+from $0.044$ to $0.035$ and stays at $0.047$. The fee level-up at W39 is again the one lift of the
+profile detected in both model classes ($+0.035$ $[0.023, 0.047]$ and $+0.029$ $[0.003, 0.056]$);
+with a Holm correction over the nine it survives in the logistic model (adjusted $p < 0.001$) and
+not in gradient boosting ($0.32$), so it does not meet the rule of detection in both. Grouping by the
+top-level branch of the forest instead tells us nothing here: one branch holds about half of the
+users and falls on the same side in every split, so the ten splits are nearly identical and the
+corrected interval no longer measures their variation; we draw no conclusion from that design. The
+standing tested here is the operator on dated seed mass only: the $27{,}200$ users whose
+attestations are undated carry no seed as of $T$, so this is a test of standing as it can be
+placed in time and not of standing on the full forest.
+
+\subsection{Planned analysis on later weeks}\label{sec:q2plan}
+
+\begin{framed}
+\noindent\textbf{Planned analysis of B1 on real data (written 4 November 2026).}
+\emph{Cut-offs:} 2026-W46, W48, W50 and W52. \emph{Outcome:} for each cut-off $T$, whether a user
+invites at least one person in the four ISO weeks after $T$ (2026-W47 to W50, W49 to W52, 2026-W51
+to 2027-W01, and 2026-W53 to 2027-W03). \emph{Population:} users present at $T$ whose attestations
+are dated. \emph{Features, models, splits and intervals:} as in \S\ref{sec:q2own}, with features
+up to $T$. \emph{Statistic:} the paired AUC and AP lift of the attested profile over activity and
+engagement. \emph{Decision rule:} the question is \emph{supported} if on at least three of the four
+cut-offs the AUC lift has a 95\% corrected resampled $t$ lower bound above $0.01$ and the AP lift
+is positive; \emph{refuted} if the upper bound of the inverse-variance pooled interval is below
+$0.01$; \emph{inconclusive} otherwise.
+\end{framed}
+
+\noindent The plan was written on 4 November 2026, before the outcome data exist, and amended on
+11 November as stated below. It is not deposited with an external registry, so its date rests on
+our record alone, and we call it a planned analysis and not a confirmatory test. The other
+real-data analyses of this section are exploratory. With the variance of \S\ref{sec:q2own}, the
+rule fires only for true lifts of about $0.04$ to $0.08$ AUC, the minimum detectable effect plus
+the margin of $0.01$.
+
+\emph{Amendment of 11 November 2026}, made before any export later than 2026-10-30 was drawn. (i)
+The population is restricted to users who hold an attestation at $T$ (\S\ref{sec:q2own}). (ii) The
+fee level-up among holders becomes co-primary with inviting, since it is the outcome nearest to a
+repeat payment and inviting says little about quality (it is also the one outcome that gave a
+detection in the exploratory analysis above, at one cut-off, which is a reason to treat a
+confirmation with care); a new connection is secondary; standing is
+added as a second feature under test. The rule is applied to each primary outcome, and a verdict
+of \emph{supported} on either is a statement about that proxy and not about quality. Detections
+across the three outcomes and two features are reported with a Holm correction. (iii) The
+forward-chaining design of \S\ref{sec:q2quality} is run beside the split design with $h = 4$ weeks,
+the length of the outcome window, which allows one pair inside the plan (fit at W46, test at W50);
+it is reported as a check on the direction of any detected lift and does not enter the rule. The
+pooled interval of the \emph{refuted} rule treats the cut-offs as independent although their users
+overlap, so it is too narrow, and a refutation is reported with that caveat. (iv) The next export
+is to carry what this one lacks: the date of each on-chain payment from block timestamps, the week
+each wallet was linked, and last-seen weeks. Refunds, disputes and bans cannot be added, since the
+platform has none. Even then the analysis tests proxies: it cannot answer B1 as posed, which needs
+an outcome per interaction.
+
+\subsection{Simulation}\label{sec:q2sim}
+
+The simulation has an outcome the export lacks: the success of an interaction. Scores are frozen
+at round 30 and the labels are the successes of all interactions in rounds 30 to 44; the nested
+comparison adds the provider's log standing to a provider-grouped logistic model on log activity,
+log degree and log raw PageRank.
+
+\emph{Simulation seeded by real data.} Under fanout-normalized delegation, standing reaches a held-out AUC
+of $0.530$, against $0.494$ for activity, $0.492$ for degree and $0.510$ for raw PageRank.
+Adding standing to the three baselines raises AUC by $0.023$ $[0.014, 0.034]$, by $0.021$ under
+attack, and by $0.028$ $[0.018, 0.037]$ in the sensitivity run with the weaker quality--payment
+link, so the gain does not rest on $\chi$ close to $1$. Every score is weak in absolute terms,
+because test interactions go mostly to the shortlist, a range-restricted set: against true
+success under uniform exposure of all eligible providers the AUC of standing is $0.672$, and the
+gap between the two is the selective-labels bias of \S\ref{sec:q3loop}. The gain is partly built
+in, since quality drives payment in the simulator, and it is not specific to standing: run
+through the same protocol, a fixed trusted set gains $0.019$ and ranking by stake $0.015$, gains
+these runs do not separate from that of standing, while the review score, the SybilRank filter and rule-admitted seeds gain about
+nothing on logged outcomes, and under uniform exposure the review score gains more than standing
+($0.020$ against $0.006$; Table~\ref{tab:scorecard}).
+
+\emph{Negative control.} To measure how much of the gain the calibration builds in, we reran the
+20 seeds with quality drawn from the prior of the same latent model (branch effect and Markov field
+with the same parameters) on a separate random stream, independently of payment. Payment buckets,
+tastes, intent claims and skills are those of the main run, quality keeps its marginal and its
+spatial structure, and its correlation with payment averages $-0.01$ $[-0.07, 0.04]$ over seeds. The
+target, the nested gain as the primary quantity and $0.01$ AUC as a meaningful difference were fixed
+before the run; the main condition reproduces the published runs exactly. The nested gain falls from
+$0.023$ $[0.014, 0.034]$ to $0.006$ $[0.001, 0.014]$, a paired difference of $0.017$ $[0.006,
+0.028]$ (bootstrap over seeds). About three quarters of the simulated gain therefore comes from the
+imposed link between quality and payment. The remainder, which 20 seeds cannot place below $0.01$,
+comes from structure that survives independence, such as the smoothness of quality on the forest and
+the success edges inside standing; we have not separated the two. Two simpler scorers isolate what
+the walk adds. The payment indicator alone adds $0.000$ $[-0.011, 0.009]$ over the three baselines
+in the main condition and $-0.001$ $[-0.004, 0.002]$ under independence, and the seed of standing
+with the walk switched off ($\alpha = 0$: verified mass times the claim on the intent) adds
+$0.001$ $[-0.005, 0.007]$ and $-0.001$ $[-0.003, 0.000]$. Standing gains $0.022$ $[0.011, 0.034]$
+over its own seed in the main condition and $0.007$ $[0.001, 0.015]$ under independence, so in the
+simulator what standing adds comes from propagating the seed along the forest and its success edges.
+Against true success under uniform exposure (the B1 columns of Table~\ref{tab:scorecardforestbb}),
+the control lowers standing from $0.672$ to $0.538$ and the other graph mechanisms to $0.514$ to
+$0.587$, and the seed alone and payment alone to chance ($0.499$ and $0.501$), while the review
+score and Beta reputation, which score logged outcomes, keep $0.673$: with quality independent of
+payment, little of it is carried by the graph and most by outcome feedback.
+
+\emph{Synthetic.} When success depends on the archetype pair and individual reliability is
+independent of every signal, the nested gain is $-0.001$ $[-0.003, 0.002]$: a per-provider score
+cannot carry pair fit. Matching on the joint profile ($\kappa = 5$) raises the mean true success
+of the chosen provider to $0.574$ against $0.457$ for the single spend signal; as a seed without
+the affinity term it gives $0.459$.

@@ -1,0 +1,48 @@
+% sections-app/v_appendix.tex: protocol notes.
+\section{Protocol notes}\label{sec:benchmark}
+
+\input{sections-main/_protocol}
+
+\ifdefined\icmltitlerunning\else\input{sections-main/findings_table}\fi
+
+The protocol card is Table~\ref{tab:m-protocol}. Per question: B1 fixes features at a
+cut-off week $T$ and observes outcomes after it, with ten stratified 50/50 splits and a
+forward-chaining design, and reports the paired lift in AUC over activity and engagement with the
+minimum detectable effect; B2 lets the attacker choose its least-cost purchase, ring shape
+and re-entry against the mechanism, then defect, over a grid of detection probability $p$,
+revocation delay $\tau$ and extraction $x$, and reports expected profit and the break-even
+boundary; B3 enters ten newcomers better than every incumbent under capacity and reports
+the share of seeds in which a newcomer reaches the shortlist, with discovery time against matching
+quality. Every configuration runs 20 seeds unless stated; intervals are 95\% percentile bootstraps
+over seed means. The technical report describes the harness and gives further results and sweeps
+\citep{supp}.
+
+\section{Named limits of the plug-in interface}\label{sec:m-interface}
+
+Three tells remain open: the seed passed to the mechanism at reset (row 1), the call path through
+which live calls and the attacker's queries reach it (row 2), and the graph identifier of a view
+(row 2b). The interface is not a sandbox, and Table~\ref{tab:limits} lists the ways in which a
+mechanism written to game the scorecard keeps rings out more cheaply than it could in the world; a
+row of the scorecard that reads ``never'' means that the black-box attacker found no way in, not
+that none exists.
+
+\input{sections-app/limits_table}
+
+\section{Data statement}\label{sec:m-data}
+
+\subsection{The REP Web invite forest}\label{sec:forest}
+
+\input{sections-app/_g_datahandling}
+
+\paragraph{Ethics.} The data come from REP Web users under the platform's terms and were
+pseudonymized before analysis. The study only observes and makes no intervention. REP Labs is a
+company without an institutional review board, so none was involved. The forest is shared with a researcher only under a data use agreement,
+and only if a legal review made for that recipient finds a basis for sharing; until then only
+aggregates over at least five accounts are published.
+
+\subsection{The synthetic graph and account 0}\label{sec:synthetic}
+
+\input{sections-app/_g_synthetic}
+
+\paragraph{The prediction audit.}\label{sec:m-tab-b1} The B1 prediction audit on human platform records is in the technical
+report (\S\ref{S-sec:q2quality}).

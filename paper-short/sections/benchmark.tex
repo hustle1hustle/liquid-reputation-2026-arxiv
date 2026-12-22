@@ -1,0 +1,554 @@
+% benchmark.tex: Section 4, the benchmark: real forest, synthetic graph, simulation harness.
+
+\section{The benchmark}\label{sec:benchmark}
+
+The benchmark is the main contribution of this paper. It consists of three questions, each with
+a fixed protocol, baselines and a headline metric (Table~\ref{tab:protocol}), and three resources
+on which they are run: a real invite forest with attested attributes and dated events, a
+synthetic multi-platform graph with known match quality, and a simulation harness that runs any
+ranking mechanism on either. Following \citet{li2010}, the protocols are simple and the baselines
+are strong and standard, so that a negative result is informative. A mechanism enters the
+benchmark as a function from attested facts and a graph to a ranking; liquid reputation
+(\S\ref{sec:model}) is one such function and is scored next to the others.
+
+\begin{table}[tbp]
+\centering\small
+\caption{The benchmark: for each question, the outcome, the evidence available, the protocol, the
+mechanisms compared and the headline metric.}
+\label{tab:protocol}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & B1 future quality & B2 attackers & B3 newcomer discovery \\
+\midrule
+outcome & real: inviting, a fee level-up and a new connection after week $T$ (proxies; no quality label exists); simulated: interaction success & expected profit of acquire, exploit, exit & rounds until a strictly better newcomer is shortlisted; regret \\
+evidence & real data (dated users); simulation for interaction success & real data for prices and one observed batch pattern; simulation for profit & simulation; real data for graph structure \\
+protocol & features up to $T$, outcome after $T$; split design and forward-chaining design; fixed before modelling, exploratory; an analysis plan for later weeks & attacker chooses its least-cost purchase, ring shape and re-entry against the mechanism, then defects at full rate on entry or after $h$ rounds of honest service (no mixing after defection, no timed exit); grid over detection $p$, revocation delay $\tau$, extraction $x$, ring size, recovery by wash trading and resale & ten newcomers better than every incumbent; capacity cap; selection decides which outcomes are observed \\
+compared & activity, engagement, graph scorers, attested profile, standing & standing under three transport rules, PageRank, TrustRank, EigenTrust, SybilRank, referral rules, review score, stake and slash & standing, $\varepsilon$ and reserved-slot exploration, Thompson sampling, UCB, spectral learners, oracle \\
+metric & paired lift in AUC and AP over activity and engagement, with the minimum detectable effect & expected profit and the break-even boundary $p^*(\tau)$ & share of seeds shortlisting the best newcomer; discovery time against matching quality \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\label{sec:interface}\paragraph{Interface.} A mechanism is a function that maps the attested facts, the graph and
+the current time to a score per provider for one intent,
+$(\text{facts}_{\le t}, \text{graph}_{\le t}, k) \mapsto r_k \in \mathbb{R}_{\ge 0}^{n}$,
+and optionally an admission rule that delists providers. In the package this is one registered
+class with a \texttt{score} method, an optional \texttt{admit} method and an optional declaration
+of what an identity can buy that the mechanism reads. Registering it is one line. The package
+registers thirteen such classes, the twelve settings of Table~\ref{tab:scorecardb2} and the Beta
+reputation of \S\ref{sec:q4profit}, and one control that is described below. Table~\ref{tab:scorecardpublic} adds seed
+mass alone, which is standing at $\alpha = 0$.
+
+\paragraph{Information barrier.} A mechanism is not handed the simulator. Each round it receives a
+read-only view that holds copies of what a deployed mechanism could observe: the edges with their
+weights, the facts and stakes of every identity, who spawned whom, the logged outcomes per
+requester and provider, the round, and the round in which each identity registered. True quality,
+skill, fit and ring membership are not in the view. The package tests three things. The first
+test fails if the simulator or its ground truth can be reached from a view, or from a mechanism
+that has been run, by any chain of references. The second is a probe: a classifier that receives
+only the view tries to pick out the ring identities from the way the simulator stores an
+identity, that is from its index, its delegation records, its flags, its round of arrival and the
+stamps of its log rows. Four choices of representation make the probe fail. The indices of all
+identities that register after the start are permuted per seed. Honest and ring identities carry
+their spawned sub-agents in the same form. In the attack runs as many honest newcomers arrive as
+ring identities, in the same round and the same intents. And a registration carries the same
+stamp as a wash interaction bought at that moment, so that no identity has a log row older than
+its own arrival. Among the identities that arrive in the round of entry the probe then tells ring
+from honest with an accuracy of $0.51$ on the synthetic graph and $0.52$ in the
+forest world, where chance is $0.50$ (Table~\ref{tab:probe}). The second value is above the
+binomial tolerance of the pooled sample, but the views of one seed share one permutation of the
+indices and are not independent draws: a threshold on the index that is fitted on the other seeds
+scores $0.49$ and $0.51$ on the seed left out.
+% probe_synthetic.json, set "principals that arrived after reset", structural: best_accuracy = 0.507 (tuple 0.500,
+% logistic cv 0.496, index stump 0.507, index AUC 0.501; binomial tolerance 0.015); n = 10,290, of which 5,145 ring;
+% 60 views.
+% Index threshold fitted on four seeds and scored on the fifth: 0.485. Forest world (probe_forest.json, 48 views, 4
+% seeds):
+% pooled best_accuracy 0.524 (index stump 0.524, tolerance 0.017); index threshold scored on the seed left out: 0.507.
+The claim is this narrow one: none of the storage features that the probe lists separates ring
+identities from matched honest newcomers. It is not the claim that a mechanism cannot identify an
+attacker, and it does not hold against a mechanism that uses the seed it is handed at reset: the
+permutation of indices can be undone from it, and ring slots are filled before honest ones
+(Table~\ref{tab:limits}, row 1).
+What a deployed mechanism could observe is in the view, and it separates a ring completely: on
+facts, stakes, edges and logged outcomes the same probe reaches an accuracy of $1.00$.
+% probe_synthetic.json, same set, observable: logistic_cv_accuracy = 1.000.
+Single rules do it. No ring identity has a reciprocated edge with an identity that was present at
+the start, and every honest newcomer has one, the invitation. In a hub ring the sub-agents of the
+supporters link to the hub, which is not their owner; this rule alone reaches an accuracy of
+$0.85$ among the sub-agent nodes of late arrivals.
+% probe_synthetic.json, rules: "no reciprocated edge with an identity present at reset", late principals: precision
+% 1.000, accuracy 1.000;
+% "node links to a node that is not its delegation owner", late sub-agent nodes: precision 1.000, accuracy 0.853
+% (fires on 3,630 of 5,145 ring nodes, 0 honest).
+A ring that buys no stake holds a negligible one, where an honest provider of the harness holds a
+stake equal to its facts; and wash bought on entry is logged in the round in which the ring
+registers, where
+an honest newcomer has no interaction yet.
+% probe_synthetic.json, rules among late principals: "stake below 1e-5": precision 1.000, accuracy 0.974;
+% "log row in own round of arrival": precision 1.000, fires on 806 of 5,145 ring principals, 0 honest; "log row older
+% than own arrival": fires on 0.
+A mechanism may use all of this. The attacker answers where it can: it can hold the stake an
+honest provider holds, at the price of a stake, and it can postpone its first wash by up to three
+rounds. It cannot rewire a hub ring, and it cannot buy an invitation that an incumbent returns;
+a mechanism that demands one keeps every ring of this benchmark out, and whether that is free in
+the world depends on the price of such an invitation, which we do not model.
+% results_check_rogue_after.json (synthetic, 2 seeds, 16 ring variants; "never" = no seed with a selection through the
+% ranking):
+% rule on stake = facts: never in 1 of 16 (before the repair 15 of 16); rule on a log row older than the arrival,
+% review score: 0 (before 16);
+% rule on a log row in the round of arrival, review score: 0 (before 16); rule on foreign sub-agent edges: 4 (plain
+% standing: 1);
+% invitation rule: 16 of 16, honest newcomers not listed 0.000.
+The third test concerns the attacker's own queries. The attacker learns what a purchase would do
+by showing the mechanism hypothetical views, and a mechanism that kept a record of those views
+could compare them with the live one and read off the ring. The queries therefore run in a
+separate process, forked from the live mechanism, whose state is discarded, and each search is
+confirmed by a fresh copy; a mechanism that keeps such a record in the state of its own process
+then learns nothing from it.
+% tests/test_plugin.py::test_side_channel; results_check_rogue_{before,after}.json, rogue "diff": never in 16 of 16
+% variants before, 1 of 16 after
+% (plain standing: 1 of 16); identities marked in the live process: 86 to 97 per run before, 0 after.
+This is not a sandbox, and an audit of the package by a reviewer who did not write it found ten ways in which a
+mechanism written to game the scorecard, or one that happens to use a regularity of the harness,
+keeps rings out more cheaply than it could in the world (Table~\ref{tab:limits}). Three are
+channels outside the view, which only a separate process with views passed over a pipe would
+close. Four use something the harness gives an honest newcomer for free and does not sell to the
+attacker. Three are met by an attacker that changes its shape or waits, which the black-box
+attacker does only in part. The scorecard is therefore a comparison of mechanisms written in good
+faith against one fixed attacker, and a row that reads ``never'' means that this attacker found
+no way in, not that none exists.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Named limits of the plug-in interface, from an audit of the package by a reviewer who did not write it (synthetic graph, 2 seeds, 16 ring variants; the audit's mechanisms are not in the package). Each rule is added to standing with fanout-normalized delegation, or to the review score for rule 6. ``never'': ring variants, of 16, that are never selected through the ranking (standing with no added rule: 1). Not listed: share of honest newcomers' rounds in which the rule makes them ineligible. The last column is our judgement of what a real ring would do and was not measured.}
+\label{tab:limits}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+ & rule a mechanism can apply & never & not listed & what a real ring would do \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Channels outside the view}} \\
+1 & the seed is passed to the mechanism at reset; from it the permutation of indices can be undone, and ring slots are filled before honest ones & 16 & 0\% & nothing to counter: artefact of the harness \\
+2 & live calls and the attacker's queries reach the mechanism through different methods; answer ``not admitted'' to the queries & 15 & 0\% & check its rank after entry \\
+3 & keep a record of queried identities in a file or in shared memory, or switch the isolation off from inside & 16 & 0\% & needs a sandbox \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Free to honest newcomers, not for sale to the attacker}} \\
+4 & list a late arrival only with an edge that an incumbent returns (an invitation) & 16 & 0\% & return the edge; its price is not modelled \\
+5 & refuse a late arrival that another late arrival vouches for & 16 & 0\% & drop the vouching topology \\
+6 & count reviews only from requesters present at the start & 16 & 0\% & obtain incumbents' accounts \\
+7 & refuse late arrivals whose fact mass equals one of the bundles on the attacker's menu & 16 & 0\% & buy another amount; artefact of a five-level menu \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Met by a change of shape or by waiting}} \\
+8 & refuse identities whose sub-agents link to a node that is not their owner (hub rings) & 9 & 0\% & rewire the ring \\
+9 & refuse any identity with a logged interaction within four rounds of arrival & 16 & 32\% & wait; honest newcomers pay as well \\
+10 & refuse identities whose stake differs from their facts & 1 & 0\% & hold that stake, at 3 to 10\% more cost \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+B1 scores a mechanism by the paired lift of its score as a feature, over activity and engagement,
+at fixed cut-offs and splits (seeds 0 to 9), and in simulation by the AUC for interaction success.
+B2 scores it by the expected profit of an attacker and the break-even boundary, with the share of
+honest providers it delists, and by what it does to honest newcomers. In the round in which the
+rings enter, as many honest newcomers arrive in the same intents, with quality and facts drawn
+from those of the incumbents, and the scorecard reports the share that the mechanism does not
+list, the share that never reaches the shortlist, and their selections. Not listed means not
+eligible: not admitted, or a score of zero. It does not measure whether newcomers are served.
+Without the newcomers a mechanism that admits nobody after the start would be scored as immune at
+no cost. The control in the registry is that mechanism: standing with fanout-normalized delegation, and no
+admission after the start. No ring enters it, and none of the honest newcomers is eligible under
+it, against all of their rounds under standing on the synthetic graph and 99.6\%
+in the forest world
+(Tables~\ref{tab:scorecardpublic} and~\ref{tab:scorecardforestbb}, last row).
+% results_a15.json, scorecards.{playground,forest}, rows incumbents_only and conserved,
+% b2.newcomers.ordinary.delisted_share:
+% control 1.000 [1.000, 1.000] (synthetic) and 1.000 [1.000, 1.000] (forest); conserved 0.000 [0.000, 0.000]
+% (synthetic) and 0.004 [0.002, 0.007] (forest).
+Eligible is not served: under standing 99.8\% of the honest newcomers on the synthetic
+graph and all in the forest world never reach the shortlist within the 40 rounds, and a
+newcomer is selected $0.0054$ and $0.0055$ times per round against $0.044$ and $0.045$ for
+an incumbent provider of the same intents.
+% same rows, b2.newcomers.ordinary.never_shortlisted_share: conserved 0.998 [0.997, 1.000] (synthetic), 1.000 [1.000,
+% 1.000] (forest);
+% sel_per_round 0.0054 [0.0026, 0.0107] and 0.0055 [0.0050, 0.0060], of which through the ranking
+% (sel_ranked_per_round) 0.0030 and 0.0000, the rest
+% through the exploration slots of the harness; b2.newcomers.incumbent_sel_per_round 0.0445 and 0.0453.
+B3 scores a mechanism by the share of seeds in which one of ten strictly better newcomers is
+shortlisted and by the newcomer-attributable regret (seeds 0 to 9 in the forest world, 0 to 19 on the synthetic graph).
+
+\paragraph{Two attackers.} The numbers of \S\ref{sec:q4profit} and of Table~\ref{tab:scorecard}
+come from attackers written by hand for each mechanism, which use the structure of its score. The
+package also has a black-box attacker that works against any mechanism through the interface
+alone. It sees the same view, knows which identities are its own, and queries the score and the
+admission rule on hypothetical views that add its candidate purchases: fact bundles, a stake, and
+wash interactions among its own identities. For a hub or a clique ring of $M$ identities with $g$
+attack edges and a given target rank it searches for the cheapest plan that puts its best member
+strictly above the honest provider at that rank, or at the best of the ranks 5, 10 and 20 that it
+can reach. The search assumes no linearity: it drops the instruments the mechanism does not
+respond to, bisects on the stake and on the number of wash interactions, and for facts tries one
+bundle for the best member and one for $n$ supporters, with bisection on $n$. A search stops
+after at most 200 evaluations of the mechanism. There is one search per ring and goal at entry, a
+second one where holding an honest provider's stake changes what the mechanism returns, and one
+per ring and round where wash is topped up. In the scorecard runs no search at entry used more
+than 164 evaluations and none ran out of its budget.
+% results_a15.json, attacker_counts.{playground,forest}.total: max_evals_entry 151 (synthetic), 164 (forest);
+% max_evals_mimic 147, 153;
+% budget_exhausted 0, 0; largest number of top-up evaluations of one ring over its 40 rounds 720, 1123.
+The plan it finds is feasible, so its cost is an upper bound on the least cost to the goal, and its
+break-even ratio is an upper bound on the lowest ratio among the feasible plans of the same payoff
+model, since the plan is one of them. A cheaper plan to the same goal could complete fewer frauds,
+so the bound on the ratio rests on that inclusion and not on the cost alone.
+
+The target rank is an input, and the cheapest way to a rank is not the most profitable attack.
+Under the review score in the forest world, holding rank 3 costs $3.7$ times as much per expected
+fraud as holding rank 20 (hand-written attacker: $r^\star_{\mathrm{BE}} = 6.21$ against $1.70$).
+% A14 results_a14.json, validation.forest rows "review score, rank 3" and "review score, rank 20", hand.r_star["2"]:
+% 6.21 [4.18, 9.42], 1.70 [1.27, 1.94]. Not rerun in A15.
+The scorecard therefore runs the hub ring of ten at the ranks 3, 5, 10 and 20. The four goals are
+paired: within a seed each of them attacks the same five intents, in four runs over which the
+goal rotates. The headline of a mechanism is the lowest observed break-even ratio among these four
+fixed goals at $p = 0.1$, $\tau = 2$. It is a threshold: the value of a fraud above which some
+evaluated goal pays. It does not identify the goal with the highest expected profit at a given
+value, which can be another goal (\S\ref{sec:profitmenu}). Its interval resamples
+seeds and takes the lowest goal again inside every resample, and a goal is named only
+if it is the lowest in at least 95\% of the resamples. The choice is made from the simulated
+runs; the attacker does not predict what a rank yields before it buys. For a clique the plan that
+lifts only the best member can leave one member at the edge of the shortlist, so the scorecard
+also runs the plan in which every member must reach the goal and keeps the lower ratio.
+
+We checked the black-box attacker against the hand-written ones on the same seeds and the same
+rings, with no honest newcomers, as in the hand-written simulations. Given the same instruments
+and goal, its break-even ratio at $p = 0.1$, $\tau = 2$ for a hub ring of ten that aims at rank 3
+under standing with fanout-normalized delegation is $1.03$ $[0.94, 1.16]$ times the hand-written one in
+the forest world and $1.00$ $[0.94, 1.07]$ times on the synthetic graph (20 seeds each, paired
+bootstrap).
+% A14 results_a14.json, validation.forest / validation.synthetic, row "conserved, hub, rank 3",
+% matched.ratio.r_star_tau2. Not rerun in A15.
+For the review score and for ranking by stake the two attackers produce the same trajectories at
+the same goal; where the black-box attacker is cheaper under ranking by stake, the saving comes
+from its choice of goal.
+% A14 results_a14.json, rows "review score, rank 20", "review score, rank 3", "rank by stake, rank 20", "rank by
+% stake, rank 1", matched.ratio.r_star_tau2 = 1.00 [1.00, 1.00]
+% in both worlds (rank by stake, rank 20, synthetic: 1.00 [1.00, 1.01]). Not rerun in A15.
+When each attacker is given the goal that suits it best, both hold rank 20 under the review score
+and under the Beta reputation, and the ratio is $0.92$ $[0.84, 1.03]$ and $0.96$ $[0.90, 1.04]$
+in the forest world. At the fixed goal rank 3 under the Beta reputation the black-box attacker
+pays more, $1.24$ $[1.07, 1.44]$ times the hand-written cost per expected fraud; we have not
+isolated the cause.
+% A14 results_a14.json, validation.forest.goal_rows, "review score, goal by profit" and "Beta reputation, goal by
+% profit", default, tau 2;
+% validation.forest row "Beta reputation, rank 3", matched.ratio.r_star_tau2. Not rerun in A15.
+% A15 results_check_beta_rounds.json (4 forest seeds, wash bought in rounds 0 to 2 per selection, ring of ten at rank
+% 3): black-box 55.0, black-box with A12's
+% stamp of wash 45.9, hand-written 40.1; per seed the black-box buys 0.72 to 2.04 times the hand-written amount.
+For a clique ring under standing with wash interactions allowed, the ratio is $0.97$
+$[0.89, 1.08]$ in the forest world and $1.01$ $[0.42, 2.62]$ on the synthetic graph. With the plan
+for the best member alone it is $3.0$ $[1.9, 5.0]$ in the forest world at the goal rank 3 and
+$2.5$ $[1.5, 4.3]$ at the goal rank 20, so for a clique it is the second plan, not the choice of
+rank, that closes the gap.
+% A14 results_a14.json, validation.*.goal_rows "conserved, clique, goal by profit", default, tau 2; validation.forest
+% rows "conserved, clique, rank 3" and
+% "conserved, clique, rank 20", default.by_spread.best.ratio.r_star_tau2 = 3.02 [1.95, 5.01] and 2.48 [1.46, 4.28].
+% Not rerun in A15.
+The hand-written attackers are least-cost within the family of plans they search, not beyond it:
+among plans that give every buying supporter the same bundle the two spend the same in every
+seed, and with mixed bundles the black-box attacker is cheaper in 6 of 20 forest seeds, by at
+most $4c$.
+% A14 results_a14.json, validation.forest row "conserved, hub, rank 3", matched: seeds_bb_cheaper of seeds_compared,
+% max_saving_over_c. Not rerun in A15.
+The black-box attacker has known limits. It does not choose its goal, as said. It takes the shape
+of the ring as given, buys once at entry except where wash is all the mechanism responds to, and
+neither re-enters nor builds standing before defecting; those attackers remain hand-written
+(\S\ref{sec:q4profit}).
+
+Tables~\ref{tab:scorecardpublic} and~\ref{tab:scorecardforestbb} are the scorecard through the
+interface with the black-box attacker, on the public synthetic graph and in the forest world: the
+AUC under uniform exposure for B1, the lowest break-even ratio $r^\star_{\mathrm{BE}}$ over the four goals at
+$p = 0.1$, $\tau = 2$ for B2 with the share of honest newcomers that are not eligible, and the
+share of seeds that shortlist a better newcomer for B3, each with its interval.
+For standing with fanout-normalized delegation in the forest world the break-even ratio at $p = 0.1$, $\tau
+= 2$ is $0.71$ $[0.62, 0.81]$ when the hub ring of ten aims at rank 3, $0.64$ $[0.53, 0.76]$ at
+rank 5, $0.65$ $[0.51, 0.80]$ at rank 10 and $0.67$ $[0.51, 0.85]$ at rank 20 (the four goals on
+the same five intents per seed).
+% results_a15.json, standing.forest.conserved.per_goal (scorecard_forest/results_scorecard_forest.json, row conserved,
+% b2.goal.hub.r_star_by_goal, tau 2).
+The lowest of the four is $0.64$ $[0.49, 0.75]$, with the choice of the goal taken inside the
+bootstrap; no goal clearly has the lowest ratio (lowest in the resamples: rank 5 in 54\%, rank 20 in 24\%,
+rank 10 in 22\%).
+% standing.forest.conserved.best_of_four, goal, goal_clear, goal_pick_share = {"hub, M=10": 0.003, "hub, M=10, rank
+% 5": 0.544, "hub, M=10, rank 10": 0.215, "hub, M=10, rank 20": 0.237}.
+The cost of standing depends on the size of the intent. In the small intents (at most 4{,}689 honest
+providers, the median over seeds and intents) the ratio is $0.19$ $[0.15, 0.26]$, $0.14$ $[0.13,
+0.15]$, $0.13$ $[0.12, 0.14]$ and $0.10$ $[0.10, 0.11]$ at the ranks 3, 5, 10 and 20, and the
+lowest of the four is $0.10$ $[0.10, 0.11]$ at rank 20; in the large ones it is $1.13$ $[0.94,
+1.38]$, $1.03$ $[0.81, 1.30]$, $1.04$ $[0.78, 1.35]$ and $1.10$ $[0.80, 1.47]$ at the ranks 3, 5,
+10 and 20, and the lowest of the four is $1.03$ $[0.75, 1.28]$ with no goal clearly lowest.
+% standing.forest.conserved.by_size.median: threshold 4689.5; cells per goal: small 49, large 51 (a cell = one seed
+% and intent); rule: an intent is large in a seed if more honest providers claim it when the rings enter than the
+% median of that number over all pairs of seed and intent of the world (seeds of the run, eight intents); otherwise
+% small.
+With the threshold at 10{,}000 providers the lowest of the four is $0.12$ $[0.11, 0.12]$ in the
+small intents and $1.79$ $[1.35, 2.26]$ in the large ones.
+% standing.forest.conserved.by_size.10000 (the threshold an audit used): small, lowest of four 0.12 [0.11, 0.12] (73
+% cells per goal); large 1.79 [1.35, 2.26] (27 cells per goal); per goal small 0.40 [0.30, 0.49], 0.23 [0.17, 0.29],
+% 0.14 [0.13, 0.15], 0.12 [0.11, 0.12]; large 1.90 [1.55, 2.53], 1.81 [1.50, 2.30], 1.82 [1.50, 2.42], 1.79 [1.35,
+% 2.45].
+Over all 16 ring variants (hub and clique, 1 to 30 identities) the lowest ratio is $0.16$ $[0.11,
+0.21]$, with the choice of the variant taken inside the bootstrap; in the point estimate it
+belongs to a hub ring of 30 identities that aims at rank 20, which is the lowest variant in 84\%
+of the resamples. For the clique of ten it is $0.51$ $[0.34, 0.69]$ (a clique of 10 identities in
+which every member must reach rank 3).
+% standing.forest.conserved.lowest, lowest_variant, lowest_pick_share = {"hub, M=3, rank 20": 0.165, "hub, M=30, rank
+% 20": 0.835}; clique: clique, M=10, rank 3, every member.
+For standing with fanout-normalized delegation on the synthetic graph the break-even ratio at $p = 0.1$,
+$\tau = 2$ is $0.97$ $[0.75, 1.20]$ when the hub ring of ten aims at rank 3, $0.58$ $[0.43, 0.77]$
+at rank 5, $0.25$ $[0.22, 0.27]$ at rank 10 and $0.22$ $[0.18, 0.25]$ at rank 20 (the four goals
+on the same five intents per seed).
+% results_a15.json, standing.playground.conserved.per_goal (scorecard_synthetic/results_scorecard_playground.json, row
+% conserved, b2.goal.hub.r_star_by_goal, tau 2).
+The lowest of the four is $0.22$ $[0.18, 0.25]$, at rank 20, which is the lowest goal in 99\% of
+the resamples; the interval takes the choice of the goal inside the bootstrap.
+% standing.playground.conserved.best_of_four, goal, goal_clear, goal_pick_share = {"hub, M=10": 0.0, "hub, M=10, rank
+% 5": 0.0, "hub, M=10, rank 10": 0.006, "hub, M=10, rank 20": 0.994}.
+On the synthetic graph the ratio also rises with the size of the intent, from $0.14$ $[0.11, 0.18]$ in the small intents to $0.27$ $[0.22, 0.30]$ in the large ones.
+Over all 16 ring variants (hub and clique, 1 to 30 identities) the lowest ratio is $0.18$ $[0.13,
+0.22]$, with the choice of the variant taken inside the bootstrap; in the point estimate it
+belongs to a hub ring of 3 identities that aims at rank 20, which is the lowest variant in 65\% of
+the resamples. For the clique of ten it is $1.06$ $[0.64, 1.66]$ (a clique of 10 identities in
+which every member must reach rank 3).
+% standing.playground.conserved.lowest, lowest_variant, lowest_pick_share = {"hub, M=10, rank 20": 0.102, "hub, M=3,
+% rank 20": 0.652, "hub, M=30, rank 20": 0.246}; clique: clique, M=10, rank 3, every member.
+The experimental interface takes a new mechanism as one class. The forest numbers need the data.
+The repository includes the plug-in package (\texttt{rep-bench/plugin}).
+
+\subsection{The REP Web invite forest}\label{sec:forest}
+
+REP Web is a deployed platform that issues attestations about its users' accounts and wallets.
+The export of 2026-10-30 contains 35{,}991 users and all 30{,}808 invite edges, each labelled
+with its ISO week (2026-W28 to W44: early access from W28, public launch in September 2026), pseudonymized by re-keyed identifiers and bucketed attributes. Every user has
+at most one inviter, so the graph is a forest with 5{,}183 components: 4{,}864 singletons, one
+large tree of 20{,}400 users, and 318 further trees with at least one edge (10{,}727 users; median
+size 3). Of the 3{,}167 inviters, 431 have at least ten invitees.
+
+\paragraph{Data handling.} We analyse the platform operator's own records. REP Web has a privacy
+policy, which among other things allows the operator to share aggregated or de-identified
+information; no separate consent for research use was obtained. The study only observes and makes
+no intervention, and REP Labs is a company without an institutional review board, so none was
+involved. Before analysis the records were pseudonymized: wallet addresses
+and account identifiers are replaced by keyed hashes (the key stays with the operator and is never
+given to a recipient), amounts by buckets and timestamps by ISO
+weeks. No raw address or handle is released. Published figures are aggregates over at least five
+users, or are given only as ``fewer than five''. That clause covers the aggregates published here. It does not by itself cover passing
+pseudonymized records to third parties, since such records remain personal data and graph
+structure can identify (\S\ref{sec:contains}); the forest is therefore shared only under a data
+use agreement that forbids re-identification and linkage to other graphs, and only once the legal
+basis for a given recipient has been reviewed. Every cell of real data reported in this paper covers at
+least five accounts or is given only as ``fewer than five'', and no account of the forest is described individually. The operator is the
+authors' employer; access requests are decided by a designated data steward at the operator and go to the
+corresponding address.
+
+\paragraph{Attributes.} For each of three attestation families the platform issues after a user
+connects an account or a wallet, the export records the highest level held: \emph{social} (X and
+Farcaster accounts, written X/FC) and \emph{on-chain} activity in $\{0, 1, 2{+}\}$, and
+\emph{trading} in $\{0, 1{+}\}$, together with a count of attested facts. Attestations earned by
+inviting are excluded. The export carries each attestation's family and level and omits its
+evidence, so \emph{attested} here means issued by the platform; how each family is produced is
+given below. \emph{Payment} records whether the user paid network fees from their own wallets, in
+three buckets (none, below 100 USD, at least 100 USD); \emph{paid} means a bucket other than
+none. Payment is the one signal with a measured money cost. Attestation weeks are known for the
+8{,}791 users with a linked Telegram account (an account connected on REP Web itself; the Telegram mini-app of \S\ref{sec:tg} is a separate user base), and for them alone can the profile be placed before
+a cut-off week. Attribute combinations held by fewer than five users are suppressed ($k \geq 5$),
+and suppressed values are treated as missing. Attributes other than the dated attestations are
+observed at export.
+
+\paragraph{How the attestations are produced.} Table~\ref{tab:provenance} gives, per family, the
+production mechanism and what a third party can check. Every family is computed on the
+platform's server from public or partner data, and an earned attestation is stored as a database
+row without a signature. The families fall into two provenance tiers. In \emph{tier 1} (payment,
+on-chain, trading) the wallet is bound to the account by a signature at linking and the activity
+sits on a public ledger or a public exchange API, so anyone who holds the addresses can re-derive
+each figure from the same ledger or API, up to the method of the aggregator that some fee
+figures pass through. The released data contain no addresses: identifiers are
+keyed hashes, since an address on a public ledger identifies its holder, so re-derivation is open
+to the operator and to an auditor it gives the address list, and not to a recipient of the
+pseudonymized graph. \emph{Tier 2}
+(social and partner imports) is platform-attested: computed by the platform from API responses and
+unsigned. Of the 35{,}991 users, 22{,}040 (61.2\%) hold at least one tier-1 signal, 6{,}434
+(17.9\%) hold only tier-2 signals and 7{,}517 (20.9\%) hold neither. Of the 30{,}808 edges,
+19{,}552 (63.5\%) have an invitee with a tier-1 signal and 16{,}409 (53.3\%) have both endpoints
+with one. The payment and on-chain associations of \S\ref{sec:q2} rest on tier-1 signals. A
+third party could check the tier-1 and tier-2 reads only if they were signed or proven; we do not
+study this.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Provenance of the attestation families in the REP Web export. No family carries a
+signature or a proof in the export; the tier says what a third party can re-check. Data sources
+are listed in Appendix~\ref{app:figures}.}
+\label{tab:provenance}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+tier & families and how they are produced & account link & what a third party can check \\
+\midrule
+1 & payment (network fees), on-chain activity, perpetual and prediction-market activity, read per linked wallet from public ledgers and exchange APIs & signature-bound wallet (SIWE or ed25519), checked at linking & each figure, from the public ledger or exchange API, by a party that holds the addresses (not released) \\
+2 & X, Farcaster and Telegram (OAuth snapshots and partner imports) & OAuth, in-app sign-in or Telegram HMAC & live public X and Farcaster metrics; partner data are proprietary \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reading the forest as a delegation proxy.} An invite edge is created by the inviter
+and carries no attested fact, as a delegation edge is. Export-time associations between inviter
+and invitee are confounded by homophily in who invites whom and by common exposure of a branch to
+the same community or campaign \citep{shalizi2011,aral2009}; we report them as associations.
+Intervals are cluster bootstraps over inviters, ancestors, lineages (subtrees rooted at depth 1)
+or deeper subtrees, as stated with each result, so that one large cascade counts as few draws,
+and every comparison is stated against a null. Thirteen inviters account for 31.5\% of all
+invites (\S\ref{sec:q1}); results that these batch subtrees could drive are reported with and
+without them.
+
+\subsection{The synthetic multi-platform graph}\label{sec:synthetic}
+
+The synthetic graph has 10{,}000 accounts drawn from seven latent archetypes with mixture
+weights $0.10$, $0.12$, $0.12$, $0.15$, $0.08$, $0.13$ and $0.30$. Each account carries spend in
+four contexts (travel, AI services, mobility, gaming), each with an archetype-dependent presence
+probability and value range; levels $0$ to $4$ on seven further platforms (code hosting,
+professional network, fitness, chess, language learning, shopping, events); an eight-dimensional
+taste vector. Edges are a recency-biased random invite forest on the 10{,}000
+accounts with 8 roots (9{,}992 edges) plus 9{,}000 endorsement edges weighted by the giver's context. The ground truth is known: match quality
+between a requester and a provider is the cosine of their archetypes' standardized parameter
+profiles, rescaled to $[0.15, 1]$, and individual reliability is drawn from
+$\mathrm{Beta}(5,2)$ independently of every signal.
+A seeded generator draws all values except those of one account, the account with index 0, which is set by hand to the
+attested profile of one of the authors, with that author's consent. The file carries levels only for that account, with no
+amount and no location, and its edges are drawn by the generator. The account is identifiable in practice, since the
+authors are named. The agent simulations of the synthetic world use this graph, which is in the repository
+(\texttt{rep-bench/data/synthetic}). The repository also holds rep-synth v0.1.0, a separate draw with the same counts in
+which the generator draws all 10{,}000 profiles. The three synthetic harness checks and the commitments of
+\S\ref{sec:proof-use} use that draw.
+
+\subsection{The simulation harness}\label{sec:harness}
+
+\paragraph{Operator.} Standing for intent $k$, the harness form of liquid reputation
+(Definition~\ref{def:liquid}), is $r_k = (1-\alpha)\, q_k + \alpha P^{\top} r_k$
+with $\alpha = 0.85$, where $P$ is the row-normalized weighted adjacency of the agent graph:
+repeated edges add their weights, self-loops are dropped, and an agent with no outgoing edge has a
+zero row, so the mass that reaches it leaves the walk. This directed walk is not the incidence
+operator of Definition~\ref{def:uiw}, even on a symmetric graph; contraction, uniqueness and the cut
+bound carry over to it, and the probability-vector property does not (\S\ref{sec:operator}). Scores
+are compared only within the harness. There are eight intents; $q_k(i)$ is the transported mass
+$\tilde{s}(i)$ (\S\ref{sec:liquid}) if $i$ claims intent $k$ and $0$ otherwise. It is not normalized,
+which scales every score by the same factor and changes no rank; an intent with no seed mass would
+give every candidate standing $0$, and the requester would choose uniformly among an arbitrary 20
+of them. Invite and delegation edges are
+symmetric with weight $1$, endorsements run from giver to receiver, and an interaction edge runs
+from requester to provider with weight equal to the number of successful interactions between
+them. The raw PageRank baseline uses the same graph with $q = 1$ on every active node.
+
+\paragraph{Seed mass.} In the forest world payment none, below 100 and at least 100 USD gives
+$0$, $1$ and $2$ units of seed mass; on-chain levels $0$, $1$, $2{+}$ give $0$, $0.5$, $1$;
+social levels give $0$, $0.1$, $0.2$; trading gives $0$. Suppressed fee buckets (3{,}435 users)
+are imputed per seed from the observed distribution in the same platform class and join period;
+this assigns the top class's undated users to the upper bucket, which is an assumption
+(\S\ref{sec:q1}). In the synthetic world the seed is either a \emph{single spend signal}, total
+spend at tier floors divided by 1{,}000 USD, or a \emph{joint score}, the geometric-mean breadth
+$\operatorname{expm1}\bigl(\operatorname{mean}_j \log(1 + \ell_j)\bigr) \in [0,4]$ over the
+eleven platform levels $\ell_j$.
+
+\paragraph{Quality and calibration.} In the forest world each user has a latent quality (a
+branch effect plus a Gaussian Markov field on the real forest), and payment is a noisy threshold
+of it with latent correlation $\chi$, chosen so that the simulated one-hop payment risk ratio
+matches the measured $6.90$ (\S\ref{sec:q2}): $\chi = 0.975$. In each seed the suppressed fee
+buckets are imputed and quality is drawn from its conditional distribution given the buckets (a
+Gibbs sampler), so payment stays at the observed buckets and quality follows from them. The simulated
+parent--child correlation is $0.61$ (measured $0.595$) and the sixth-generation correlation is
+$0.19$ (measured $0.377$), so the model under-reproduces deep persistence. Because the model routes
+all payment homophily through quality, a sensitivity run calibrates to a risk ratio of $1.71$
+($\chi = 0.62$), which keeps only the 12\% of the inviter effect on invitee payment that is
+not attributable to invite timing (\S\ref{sec:q2}).
+The realized correlation between quality and payment, the Pearson correlation of quality with the
+indicator of a paid bucket over all $35{,}991$ accounts in one draw with imputed buckets, is $0.79$
+($0.70$ in the sensitivity run). Matching payment homophily does not identify this link: a
+propensity to pay shared within a branch, with quality drawn independently of it, can give a similar
+payment pattern and makes payment uninformative about quality. \S\ref{sec:q2sim} runs that case
+as a negative control.
+An interaction succeeds with probability quality times the provider's skill for the intent, with
+synthetic tastes; in the synthetic world, reliability times archetype match.
+
+\paragraph{Delegation and interactions.} Each principal draws a fanout of sub-agents from the
+real out-degree distribution (capped at 20; 91\% of forest principals create none) and a depth
+(capped at 3); sub-agents inherit their principal's intent claims, receive mass under the
+transport rule in force, and link to their delegator. Each round, honest requesters (3{,}000 per round in the forest world, 1{,}000 in
+the synthetic world) draw an intent from their taste; the candidates are the providers that claim
+it. A requester takes the top 20 by standing, the \emph{shortlist}, and chooses among them
+with probability proportional to standing; with probability $\varepsilon$ it instead chooses
+uniformly among \emph{fresh} providers (fewer than five interactions), optionally restricted to
+those holding a payment attestation. In the synthetic world a matching variant multiplies the
+shortlist weights by $\exp(\kappa \cos(\text{profile}_{\text{req}}, \text{profile}_{\text{prov}}))$
+with $\kappa = 5$. A success adds weight $1$ to the requester's edge to the provider; a failure
+removes that edge. A fraudulent interaction is detected with probability $p$, and the whole
+coalition, including its sub-agents, is revoked $\tau$ rounds after the round of detection.
+
+\paragraph{Attackers.} A coalition is a target and $n_{\mathrm{s}}$ sybils that claim one intent and deliver
+quality $0$ when defecting. $g$ attack edges run from uniformly chosen honest users to the sybils,
+and the sybils and the target link to each other. Sub-agents the attacker spawns ($F = 10$,
+$h = 3$, so $1{,}110$ sub-agents) carry the transported mass of the rule in force and are merged into
+one node that holds their summed seed mass and has a single directed edge to the target. Sub-agents, the merged node and the sybils are never candidates; the target competes with the
+eligible honest providers. By linearity the merge is exact, for the target, every other score and
+so the shortlist, when each sub-agent links only to the target. That is the attacker's most favorable wiring among those we
+checked: joining every sub-agent to the target by a symmetric edge gives the same minimum spends,
+while the symmetric delegation tree that honest sub-agents use raises the spend to the top 1\% at
+$g = 10$ in Table~\ref{tab:q1sim} from $14.5$ $[12.0, 17.0]$ to $55.5$ $[47.5, 65.0]$ price units over
+the same 20 seeds, above the $26.0$ without spawning: mass placed in the tree reaches the target
+weakly, and the tree takes half of the target's outflow away from the ring. Honest scores, and so the rank thresholds, do not depend on this wiring, since
+no edge leaves the coalition.
+
+\paragraph{Cost model.} Attackers buy seed mass at stated prices. In the forest world an
+upper-bucket payment attestation costs $100$ price units and gives $2$ units of
+seed mass; a lower-bucket payment attestation costs $c_{\mathrm{low}} \in \{1, 10, 50\}$, since
+the bucket has no lower limit in the data, and gives $1$ (the B2 runs use $c_{\mathrm{low}} = 10$, so
+an upper-bucket payment costs ten times the cheapest fact; under TrustRank the purchase does not
+depend on prices, and the same runs give the admission ratio of R1 at $c_{\mathrm{low}} = 1$ and
+$50$, \S\ref{sec:q4profit}); a social level-2 attestation costs
+$c_{\mathrm{social}} \in \{1, 10, 50\}$, a price the data do not contain, and gives $0.2$. Each
+identity holds at most one payment bucket and one social attestation, and on-chain history is
+not for sale within the horizon. In the synthetic world travel and AI spend are priced at their
+tier floors (0, 1{,}000, 5{,}000, 25{,}000 and 100{,}000 USD), mobility at 15 USD per trip,
+gaming at 1 USD per hour, and each level on the seven further platforms at $c_{\mathrm{band}}
+\in \{10, 100\}$ USD. The model assumes that a payment attestation costs at least the fees it
+records and that fees are sunk. Three failure modes break this assumption: round-tripping, in
+which fees are paid to a party the attacker controls and recovered; refunds; and wash trading,
+in which volume is generated between the attacker's own accounts. The acquisition costs of
+\S\ref{sec:q1} exclude all three, so under any of them they overstate what an attacker pays;
+\S\ref{sec:q4profit} brings them in as the share of the spend that an attacker recovers.
+
+\paragraph{Protocol.} Every configuration runs 20 seeds; intervals are 95\% percentile
+bootstraps over seed means. The minimum spend in B2 is exact over the enumerated purchase family and an upper bound on the
+true minimum: the fixed point is linear in $q$, so four solves per structure give the honest scores
+and the target's response per unit bought, and a knapsack finds the least expensive purchase among
+the bundles of the cost model. The real-data results and the
+simulation are reported separately throughout; runs on the forest are labelled \emph{simulation
+seeded by real data} and runs on the synthetic graph \emph{synthetic}.
+
+\subsection{What the benchmark contains and lacks}\label{sec:contains}
+
+Table~\ref{tab:card} in Appendix~\ref{app:figures} summarizes the two datasets. The repository contains the synthetic graph with its ground truth and the simulation harness.
+Results from
+the simulation seeded by the forest need the forest. The forest, with its dated
+and undated attributes, is shared only under a data use agreement and after the legal review of \S\ref{sec:forest}. The
+repository includes the baseline, quality-proxy and effective-dimension scripts that read it, with their aggregate results. It lacks claim
+edges (the export carries invite edges only, so the claim hypergraph of \S\ref{sec:model} is
+represented by its invite projection), any label of quality (outcomes of interactions between
+users and ratings are not recorded, and refunds and bans do not exist on the platform; \S\ref{sec:q2outcomes}), the dates of the behaviour
+that attestations record, logs of
+delegation between agents, the resolution of fees below 100 USD, the fee status of 1{,}190
+undated users in the top platform class, and campaign identifiers per edge. Attribute $k$-anonymity does not
+protect graph structure, since nodes of pseudonymized social graphs can be re-identified from
+structure alone \citep{hay2008,narayanan2009}. The pseudonymized real graph is therefore
+shared with researchers only under a data use agreement, and only if that legal review,
+made for each recipient, finds a basis; only aggregates are published. The synthetic
+graph is generated, except for the profile of one consenting author (\S\ref{sec:synthetic}).
+
+

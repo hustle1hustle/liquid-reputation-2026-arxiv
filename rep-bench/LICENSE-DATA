@@ -1,0 +1,30 @@
+Licensing by directory
+
+Copyright 2026 REP Labs
+
+1. Code: Apache License 2.0 (see LICENSE)
+
+  - every .py, .c and .sh file in this package (core/, baselines/, referral/, bandits/,
+    attack_profit/, lockin/, cohort_feedback/, reentry/, scorecard/, milk/, kdistinct/,
+    freshwindow/, examples/, scripts/)
+  - requirements.txt
+
+2. Data, tables and text: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+  - data/synthetic/            the synthetic graph (graph_export.public.json)
+  - results/                   aggregate result tables (csv)
+  - configs/                   seeds, grids and the published calibration (json)
+  - documentation (*.md, CITATION.cff)
+
+You are free to share and adapt this material for any purpose, including commercially, provided
+you give appropriate credit, provide a link to the license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+3. Not in this package
+
+The pseudonymized REP Web invite forest is not part of this package and is not covered by either
+licence. It is shared with researchers under a data use agreement only (see README.md).
+
+To cite this work, see CITATION.cff.

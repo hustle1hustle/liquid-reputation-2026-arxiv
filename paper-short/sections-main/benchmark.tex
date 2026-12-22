@@ -1,0 +1,107 @@
+% sections-main/benchmark.tex: main body, Section 3. The protocol card is extracted verbatim from
+% sections/benchmark.tex at build time (build_main.sh) with the label tab:m-protocol.
+
+\section{The benchmark}\label{sec:m-benchmark}
+
+The benchmark has three questions (Algorithm~\ref{alg:m-evaluator}; protocol card in Appendix Table~\xref{tab:m-protocol}) and three resources. Following the evaluation practice of \citet{li2010,li2011}, the protocols are simple and the
+baselines are strong and standard, so that a negative result is informative.
+
+
+\paragraph{Data access.} Three of the observed samples are read from public ledgers: the wallet histories behind
+part of the attestations, an agent registry and an agent-payment protocol. The reason is access. The purchases that
+motivate the paper are made by personal agents on card rails and checkout protocols, and for those we know of no
+public transaction-level data; what has been published is aggregate, like the index cited in \S\xref{sec:intro}.
+Registrations and payments on a public ledger are recorded one by one, with times, counterparties and amounts, the
+records are large and open, and any reader can read them again, so a test can be declared in advance and rerun. We
+use the ledgers as open data; the commerce tests of \S\xref{sec:m-b1} use marketplace datasets.
+
+\paragraph{The real invite forest.} REP Web is a deployed platform that issues attestations about
+its users' accounts and wallets. The export of 2026-10-30 contains 35{,}991 users and all 30{,}808
+invite edges, each labelled with its ISO week, with bucketed payment and attestation levels and
+attestation weeks for 8{,}791 users. Every user has at most one inviter, so the graph is a forest
+with 5{,}183 components. An invite hop is created by the inviter and carries no fact of its own,
+which gives it the structure of a delegation hop; we use it as a proxy, and no logs of delegation
+between agents were measured. The forest has no claim edges, no label of quality and no dates of the
+behaviour that attestations record. The attestations are computed by the platform from public ledgers,
+exchange APIs and platform APIs (Appendix~\xref{sec:forest}).
+
+\paragraph{Data handling.} The data were pseudonymized before analysis, under the platform's terms and
+privacy policy, and the study only observes. Published figures are aggregates over at least five users.
+
+
+\paragraph{The synthetic graph.} The synthetic graph has 10{,}000 accounts drawn from seven latent
+archetypes, spend in four contexts, levels $0$ to $4$ on seven further platforms, a taste vector,
+a recency-biased invite forest (9{,}992 edges) and 9{,}000 endorsement edges. The ground truth is
+planted: match quality is the cosine of archetype profiles, rescaled to $[0.15, 1]$, and
+individual reliability is drawn from $\mathrm{Beta}(5,2)$ independently of every signal. A seeded generator
+draws every profile except one, which is set by hand to the attested profile of one of the authors, with that author's consent and as levels only
+(Appendix~\xref{sec:synthetic}).
+
+\paragraph{The harness.} Standing runs with $\alpha = 0.85$ on the agent graph, per intent, seeded
+by transported mass. Each round, honest requesters (3{,}000 per round in the forest world, 1{,}000
+in the synthetic world) draw an intent; a requester takes the top 20 by standing, the
+\emph{shortlist}, and chooses among them in proportion to standing, or with probability
+$\varepsilon$ chooses a fresh provider. A fraudulent interaction is detected with probability $p$,
+and the coalition is revoked $\tau$ rounds after the round of detection. Attackers buy seed mass
+at stated prices. The cheapest seed-bearing fact, a lower-bucket payment attestation, costs $c$,
+and every reported run sets $c = 10$ price units, so an extraction of $x = 1$, $10$ and $100$ price
+units per fraud is $0.1c$, $c$ and $10c$; an upper-bucket payment attestation costs $10c$ and gives
+twice the seed mass. A hand-written attacker searches the bundles of these facts for a given ring
+shape and goal, so its least spend is exact within that family and an upper bound on the true
+minimum. If a fact costs the payment it attests, the bucket floors put the price of
+the cheapest fact below 100 USD and a price unit below 10 USD; prices are stated choices of the
+harness, not measured costs of fraud. All prices scale together, so a result in price units can be read as a multiple
+of what one fraud takes: where a fraud takes $x = 10$ price units, an identity price of 20 is two frauds' worth
+and one of 137 to 244 is about 14 to 24 frauds' worth. If a fraud took \$50, a price unit would be \$5 and an identity price of 20 would be \$100; the \$50 is an
+illustration and not a measured ticket.
+Every configuration runs 20 seeds unless stated. Seeds 0 to 19 are development seeds; the headline cells were rerun on held-out seeds 100 to
+119, declared before the run: 12 of 13 predicted cells hold (Table~\xref{tab:heldout}; the exception is in \S\xref{sec:m-b2}), and the conflict of \S\xref{sec:m-joint} keeps its sign at all three delays. Results on the platform's records are labelled \emph{real data}, runs of the
+simulator on the forest \emph{simulation seeded by real data}, and runs on the synthetic graph
+\emph{synthetic} (full description in Appendix~\xref{sec:harness}).
+
+\begin{algorithm}[tbp]
+\caption{The benchmark evaluator for one mechanism (Appendix~\xref{sec:algorithms} gives the mechanism, the
+arrivals-included subsample, the black-box attacker and one joint round).}\label{alg:m-evaluator}
+\small
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item Input: a mechanism (a \texttt{score} method and an optional admission rule), a world (the forest, or
+    the synthetic graph), seeds.
+  \item B1: for each cut-off week $T$, compute the mechanism's score from facts dated by $T$; fit a base
+    model (activity, engagement) and the base plus the score on stratified splits; report the paired AUC
+    lift with its interval and minimum detectable lift. On the synthetic graph, score against true success
+    under uniform exposure.
+  \item B2: for each ring shape and goal, let the attacker (hand-written or black-box) buy standing; run the
+    rounds with detection probability $p$ and revocation delay $\tau$; record the least spend, the frauds
+    and the profit, and report the break-even value of a fraud $r^\star_{\mathrm{BE}}$ in units of $c$.
+  \item B3: enter ten better newcomers into one intent; run 200 rounds of selection by the policy over the
+    mechanism's scores, under capacity; record when the best newcomer reaches the top 20, whether one is
+    selected, and matching quality against standing.
+  \item Aggregate over seeds: means with 95\% percentile bootstrap intervals (Wilson for shares of seeds);
+    rerun the headline cells on held-out seeds.
+\end{enumerate}
+\end{algorithm}
+
+\paragraph{Plug-in interface and attackers.} A mechanism enters as one registered class with a
+\texttt{score} method and an optional admission rule. It receives a read-only view of what a
+deployed mechanism could observe, never the simulator or its ground truth. The attack-profit
+results of \S\xref{sec:m-b2} come from attackers written by hand for each mechanism; the experimental implementation
+also has a \emph{black-box} attacker that works against any mechanism through the interface
+alone, searches for the cheapest plan to a target rank, and gives an upper bound on the least
+cost. The interface is not a sandbox: a mechanism written to game the scorecard (Table~\xref{tab:m-scorecardpublic}) can keep
+rings out more cheaply than it could in the world (Table~\xref{tab:limits}), so a row that reads ``never''
+means that this attacker found no way in, not that none exists. The scorecard compares mechanisms written in good faith, on known seeds.
+
+The repository includes the synthetic graph, the simulation harness with the plug-in package, the black-box attacker and the
+scorecard scripts, three synthetic harness checks and selected results. Runs in the forest world also need the forest.
+
+\paragraph{Limits of the benchmark.} On the synthetic graph B1 is scored against
+true success under uniform exposure, the condition of randomized logging, and the evaluator recovers an
+effect when one is planted: correlating reliability with a provider's own facts at $0.6$ raises the B1
+AUC of seed mass alone by $0.058$ (Appendix~\xref{sec:validity}). In the default graph reliability is
+independent of every signal, so the B1 column there cannot rank graph mechanisms, and the real data have
+no randomized exposure, which is why B1 stays open on them. There is one draw of the
+synthetic graph, and its generator is not released, so the synthetic intervals measure simulation
+noise only. Re-entry and the attacker that builds standing first are hand-written and not on the
+interface. An exploration wrapper scores B3 through the interface with exploration: for liquid reputation it
+moves the better newcomer from 0 of 20 seeds to 20 of 20 (Appendix~\xref{sec:validity}).
+

@@ -1,0 +1,66 @@
+% preamble.tex: packages, theorem environments and the few macros shared by every section file.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{rotating}
+\usepackage{afterpage}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\usepackage{enumitem}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[hyphens]{url}% lets long URLs in the references break at hyphens
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=1.5em
+
+% Theorem environments: one counter, numbered within sections (A.1, B.2, ... in the appendices).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{designrule}[theorem]{Design rule}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{counterexample}[theorem]{Counterexample}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Indented statement with a rule on the left.
+\newenvironment{callout}{\begin{leftbar}}{\end{leftbar}}
+% \signalclaim: the P1 statement about the signal, in one place so it can be softened or removed when the
+% repeat-deal test (open-commerce H1) lands (2026-12-04). Never "transactions beat ratings".
+\newcommand{\signalclaim}{the signal we read is the transaction: a repeat deal with an independent counterparty, in its context}
+% \resultslot{what}: a reserved place for a result that has not landed (2026-12-04); renders as a bracketed note.
+\newcommand{\resultslot}[1]{\textsf{[result slot: #1]}}
+% algorithm float for pseudo-code boxes (2026-12-04).
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+% Title in one place (working title, 2026-12-04).
+\newcommand{\papertitle}{Liquid Reputation for a World of Agents}
+\newcommand{\papersubtitle}{Newcomer Exploration, Revocation, and the Cost of Re-entry}
+\newcommand{\paperdate}{22 December 2026}
+% Affiliations, one macro each (2026-12-04): change one line when an author confirms. Valko is never REP Labs.
+\newcommand{\affilREP}{REP Labs}
+\newcommand{\affilValko}{Inria, Paris}
+\newcommand{\affilSumanov}{Independent researcher}

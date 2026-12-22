@@ -1,0 +1,21 @@
+% sections-app/limits_table.tex: the named-limits table. The rows come
+% from sections-app/_limits_rows.tex, read with the primitive input because \input does not work inside tabularx.
+\makeatletter\providecommand{\limitsrows}{\@@input sections-app/_limits_rows.tex }\makeatother
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Named limits of the plug-in interface: rules a mechanism can apply that keep rings out more
+cheaply than they could in the world. Synthetic graph, seeds 0 and 1, 16 ring variants, experimental package; for comparison, plain standing is never selected in 1 of 16 variants and the review score
+in 0. ``never'': ring variants of 16 never selected through the ranking. Not listed: share of
+honest newcomers' rounds made ineligible by the rule. Rows 1 to 3 use simulator bookkeeping that a
+deployed rule would not observe; rows 4 to 10 use observable information. The last column is the authors' judgement and
+was not measured. Script: \texttt{rep-bench/plugin/limits.py}.}
+\label{tab:limits}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+ & rule a mechanism can apply & never & not listed & status or counter \\
+\midrule
+\limitsrows
+\bottomrule
+\end{tabularx}
+\end{table}

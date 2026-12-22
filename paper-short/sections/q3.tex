@@ -1,0 +1,441 @@
+% q3.tex: Section 7, B3 cold start.
+
+\section{B3: how fast are better newcomers discovered?}\label{sec:q3}
+
+A newcomer starts with its seed mass and no interaction history; under the dangling convention
+of \S\ref{sec:operator} an agent with no active claim receives exactly its seed mass. We ask how a
+newcomer of higher quality surfaces against incumbents with long histories, and what the
+selection rule does to the data along the way: once standing decides who is selected, it decides
+which outcomes are observed, and observed successes raise the standing of whoever was selected
+\citep{perdomo2020,lakkaraju2017}. The real export has no interactions, so the evidence is
+simulation, supported by spectral facts about the real forest (\S\ref{sec:bandits},
+Appendix~\ref{app:spectral}). The headline results are in \S\ref{sec:q3loop}: at equal quality a
+randomized head start decides who is shortlisted and who is observed, logged data misstate the
+validity of the score, and discovery needs exploration that lasts and remembers.
+\S\ref{sec:q3sim} sets up the design they use. Its first result, that standing alone shortlists
+none of ten strictly better newcomers, is a floor that follows from the design, since a newcomer
+has no history and the shortlist is ranked by a score that counts history, and it holds for
+every ranker setting we ran in the forest world, not for standing alone (0 of 10 seeds under each
+of twelve, Table~\ref{tab:scorecardb13}, for newcomers that buy nothing; under ranking by stake a
+newcomer that buys a stake enters, which is a purchase and not discovery). In Table~\ref{tab:scorecardsyn} the synthetic graph has one exception, a review score whose prior for an unreviewed
+provider is optimistic there and which shortlists a newcomer in 9 of 10 seeds
+(Table~\ref{tab:scorecardsyn}); what the design
+measures is how much exploration, of which kind, lifts a mechanism off that floor, and the metric
+that isolates it is the part of regret attributable to newcomers.
+
+\subsection{Simulation: strictly better newcomers under capacity}\label{sec:q3sim}
+
+\paragraph{Design.} Both worlds of \S\ref{sec:benchmark} are used: the simulation seeded by the
+real invite forest and the synthetic multi-platform graph, with fanout-normalized delegation ($w = 0.5$),
+10 seeds and a horizon of 200 rounds after entry. After 10 warm-up rounds under standing, ten
+newcomers enter one intent with one claim and seed mass $1.2$, each invited by a random user. An
+incumbent $j$ serves requester $i$ with success probability $p_{ij} = 0.9\, Q_j\, s_{jk}\,
+\mathrm{fit}(i, j)$, with quality $Q_j$, skill $s_{jk}$ in intent $k$ and profile fit. Every
+newcomer succeeds with probability $q_{\mathrm{new}} = b_{\max} + 0.05$ for every requester, where
+$b_{\max}$ is the best eligible incumbent's $0.9\,Q_j s_{jk}$ at entry ($b_{\max} = 0.896$ in the
+forest world, $0.894$ in the synthetic one), so a newcomer is the best provider for every request.
+The gap is small relative to the crowd near the top: $162$ incumbents (forest) and $123$
+(synthetic) lie within $0.05$ of $b_{\max}$, and the top 20 by standing hold a median of $333$ and
+$147$ interactions (measured as 155 on the synthetic graph in the runs of
+\S\ref{sec:q3loop}). Each provider serves at most $\theta$ selections per intent per round ($\theta = 25$ in
+the forest world, $\theta = 9$ in the synthetic one), for every policy and for the oracle; overflow is
+redrawn by the same policy. Two factors vary. The history scale $\psi \in \{0.1, 1\}$ thins the
+incumbents' attested record (edge weights and bandit counts) binomially at entry. The exit
+threshold $X \in \{5, \infty\}$ sets how many interactions a newcomer keeps its fresh status for;
+incumbents are fresh while they have fewer than five.
+
+\paragraph{Policies.} \emph{Standing} picks among the top 20 by standing in proportion to
+standing. \emph{Paid-gated $\varepsilon$} does so and with probability $0.05$ picks uniformly
+among fresh providers that hold a payment attestation. \emph{Thompson sampling} and \emph{UCB} keep
+a Beta posterior per provider and intent with four pseudo-observations of mean $0.2 + 0.7$ times
+the standing percentile, and an optimistic mean of $0.9$ for fresh providers; UCB adds
+$\sqrt{\ln(N_k + 1)/(n + 4)}$.
+ The \emph{reserved slot} sends $10\%$ of selections to fresh
+providers, weighted by seed mass (forest world) or seed mass times profile fit (synthetic).
+\emph{SpectralUCB} \citep{valko2014} and \emph{spectral Thompson sampling} \citep{kocak2014} run
+in a reduced-basis variant: the features are the $k = 50$ eigenvectors of smallest eigenvalue of
+the normalized Laplacian of the agent graph, computed once at entry from a graph that already
+contains the newcomers' invite edges; the prior precision is the diagonal of those eigenvalues plus
+$\lambda = 0.01$, and the exploration scale (the UCB width, the Thompson scale) is fixed at $1$ in
+place of the confidence radius of the analysis.
+At entry the agent graph is connected, since interaction edges join the trees of the forest (checked
+on 3 seeds in each world), so eigenvalue $0$ is simple and the basis holds the 50 smoothest modes of
+one graph.\footnote{The cutoff at $50$ splits no block of equal eigenvalues: on the agent graph at
+entry $\lambda_{51} - \lambda_{50}$ is $3 \times 10^{-5}$ to $3 \times 10^{-4}$ (3 seeds in each
+world), and on the pooled tree of \S\ref{sec:smoothness} $\lambda_{50} = 0.0217$ and $\lambda_{51} =
+0.0224$. Gaps this small are close to the eigensolver's tolerance of $10^{-4}$, and on 2 of the 6
+agent graphs the computed basis differs from the exact 50 smallest modes in 1 to 3 directions.
+Recomputing it exactly leaves every shortlisting outcome of the spectral learners unchanged and
+moves their regret per selection by at most $2.2\%$.} A newcomer's quality is set independently of its inviter, so a smoothness prior is wrong
+at the newcomers by construction. The spectral rows below are therefore a test of this truncated
+variant on this design and not of spectral learning. The \emph{capacity-capped oracle} assigns each round's
+requests to the highest true $p_{ij}$ subject to capacity. It is attainable by a policy and serves
+as the zero-regret reference.
+
+\paragraph{Measures.} A newcomer is shortlisted when it reaches standing rank 20. The ten newcomers
+are equally good, so ``the best newcomer'' below is the best ranked of them, and the event is that
+at least one is shortlisted. A shortlist place is not a selection: an exploring policy selects
+outside the shortlist, and a newcomer can be selected without being shortlisted
+(\S\ref{sec:q3loop}). A median of rounds to the shortlist is taken over all seeds, a seed that
+never reaches it counting as later than the horizon, and is given when at least half the seeds
+reach it. Regret is the
+oracle's value on the realised requests minus the expected value of the policy's choices, in
+expected successes, summed over intents and 200 rounds. The newcomer-attributable part is a lower
+bound: the oracle routes $N = \min(\text{requests}, 10\theta)$ of the intent's requests per round to
+newcomers, and if a policy gives them $m < N$, we charge $q_{\mathrm{new}} - p$ on the $N - m$
+non-newcomer selections of highest $p$. Table~\ref{tab:q3} and Figure~\ref{fig:q3} in
+Appendix~\ref{app:figures} give the results.
+
+\begin{table}[tbp]
+\centering\small
+\caption{B3 in simulation: ten newcomers $0.05$ better than the best eligible incumbent, 200
+rounds after entry, 10 seeds. Top 20: seeds (of 10) in which the best newcomer reaches standing
+rank 20, at history scale $\psi = 0.1$ / $\psi = 1$. Rank: mean standing rank of the best newcomer at
+round 200. Quality: mean success probability of all matches. Regret: regret per selection against
+the capacity-capped oracle, the zero-regret reference; its value is computed greedily and slightly
+underestimates the optimum on the synthetic graph, so the oracle policy's own measured regret there
+is $-0.004$. Rank, quality and regret at $\psi = 1$.
+Newcomers stay fresh ($X = \infty$) unless marked $X = 5$; those rows are at $\psi = 1$.}
+\label{tab:q3}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{simulation seeded by real data} & \multicolumn{4}{c}{synthetic} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+policy & top 20 & rank & quality & regret & top 20 & rank & quality & regret \\
+\midrule
+standing & 0 / 0 & 4{,}096 & 0.667 & 0.226 & 0 / 0 & 918 & 0.412 & 0.423 \\
+paid-gated $\varepsilon = 0.05$ & 4 / 2 & 27 & 0.669 & 0.224 & 2 / 1 & 418 & 0.409 & 0.425 \\
+Thompson sampling & 6 / 6 & 325 & 0.550 & 0.343 & 10 / 10 & 1 & 0.438 & 0.397 \\
+UCB & 1 / 0 & 2{,}066 & 0.577 & 0.316 & 10 / 10 & 11 & 0.416 & 0.418 \\
+reserved slot 10\% & 6 / 4 & 24 & 0.666 & 0.226 & 0 / 0 & 529 & 0.420 & 0.414 \\
+SpectralUCB, $k = 50$ & 2 / 0 & 4{,}131 & 0.600 & 0.293 & 1 / 1 & 740 & 0.460 & 0.375 \\
+spectral Thompson, $k = 50$ & 2 / 0 & 4{,}056 & 0.571 & 0.322 & 1 / 2 & 841 & 0.461 & 0.373 \\
+capacity-capped oracle & 10 & 4 & 0.893 & 0 & 10 & 5 & 0.839 & $-$0.004 \\
+\addlinespace
+paid-gated $\varepsilon$, $X = 5$ & 0 & 3{,}271 & 0.666 & 0.227 & 0 & 500 & 0.409 & 0.425 \\
+Thompson, $X = 5$ & 6 & 665 & 0.550 & 0.342 & 10 & 1 & 0.437 & 0.397 \\
+reserved slot, $X = 5$ & 0 & 2{,}770 & 0.661 & 0.231 & 0 & 491 & 0.420 & 0.414 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\paragraph{Forest world.} Standing shortlists the best newcomer in 0 of 10 seeds and gives newcomers
+0 selections. The reserved slot shortlists the best newcomer within 200 rounds in 6 of 10 seeds at
+$\psi = 0.1$ and 4 at $\psi = 1$, ends with the best newcomer at mean rank 20 and 24, and keeps matching quality at
+$0.666$ against $0.667$ for standing. Thompson sampling also reaches 6 of 10, with a median of 83
+($\psi = 0.1$) and 147 ($\psi = 1$) rounds to the shortlist, and its optimistic prior over all fresh
+providers lowers matching quality to $0.550$. Paid-gated $\varepsilon$ reaches 4 and 2 of 10, UCB
+1 and 0, and the spectral learners 2 of 10 at $\psi = 0.1$, within the first 9 rounds and followed by
+a fall back to rank about $3{,}400$, and none at $\psi = 1$. When newcomers leave the fresh pool after
+five interactions, the reserved slot and paid-gated $\varepsilon$ shortlist none (52.6 and 73.7
+newcomer selections over 200 rounds, against $9{,}475$ and $6{,}010$ when they stay fresh); Thompson
+sampling, whose posterior keeps the newcomers' successes, still reaches 6 of 10. The oracle
+shortlists a newcomer in every seed within 25 rounds (median 9.5).
+
+These counts are over 10 seeds; Table~\ref{tab:freshwindow} in \S\ref{sec:q3loop} repeats the main
+cells with 20 seeds and intervals.
+
+\paragraph{Synthetic world.} Thompson sampling and UCB shortlist the best newcomer in all 10
+seeds at both history scales, and Thompson sampling gives newcomers $35\%$ of the intent's
+selections against $4\%$ for UCB, while raising matching quality above standing ($0.438$ against
+$0.412$). The reserved slot and paid-gated $\varepsilon$ reach 0 to 2 of 10: with seed mass and
+profile fit as weights, the reserved slot spreads over the fresh providers and gives the newcomers
+about 24 selections in 200 rounds. The spectral learners reach 1 or 2 of 10 and have the lowest
+regret of the learned policies, from better matching among incumbents.
+
+\paragraph{Where the regret is.} Over the 200 rounds total regret grows almost linearly for every
+policy. It is
+dominated by the gap between the incumbents a policy selects and the best incumbents under
+capacity, and not by cold start
+(Figure~\ref{fig:q3}C, D). The newcomer-attributable part, a lower bound, is $5.6\%$ to $7.6\%$ of
+total regret in the forest world and $5.8\%$ to $10.3\%$ in the synthetic one across policies, and the rest is
+incumbent mismatch under capacity. The loss from cold start is concentrated on the ten newcomers
+and small in aggregate, so total regret ranks policies by how they match incumbents more than by
+how they treat newcomers. The oracle serves every request of a round under capacity, so this
+regret is neither the regret of a single-play bandit nor a test of the bound of SpectralUCB.
+
+\paragraph{Prior sensitivity.} The shortlist counts are stable in the prior for fresh providers (Table~\ref{tab:q3prior}, Appendix~\ref{app:moved}).
+
+
+
+\subsection{The feedback loop: lock-in, selective labels and the price of exploration}\label{sec:q3loop}
+
+The runs below keep the design of \S\ref{sec:q3sim} ($\psi = 1$, newcomers stay fresh, 10 seeds,
+200 rounds) and vary the share $\varepsilon \in \{0, 0.01, 0.02, 0.05, 0.1, 0.2\}$ of selections
+reserved for fresh providers, with Thompson sampling for comparison
+(Table~\ref{tab:lockin}).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Lock-in and the price of exploration in the design of Table~\ref{tab:q3} ($\psi = 1$, newcomers stay fresh, 200 rounds after entry, 10 seeds). Rows: share $\varepsilon$ of selections reserved for fresh providers ($\varepsilon = 0$ is standing alone) and Thompson sampling. Top-20 share: share of the intent's selections that go to the current top 20 by standing. Distinct: providers of the intent that receive at least one selection. $\rho$: Spearman correlation between standing and true success probability over eligible providers at round 200. Shortlisted: seeds (of 10) in which the best newcomer reaches standing rank 20; rounds: median round of doing so, given when at least half the seeds do. Quality: mean success probability of all matches. Regret: per selection against the capacity-capped oracle. The first three measures are for the newcomers' intent.}
+\label{tab:lockin}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & top-20 share & distinct & $\rho$ & shortlisted & rounds & quality & regret \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{simulation seeded by real data} (mean 10{,}461 eligible providers in the intent)} \\
+$\varepsilon = 0$ (standing) & 0.886 & 35 & 0.635 & 0 & -- & 0.667 & 0.226 \\
+$\varepsilon = 0.01$ & 0.879 & 900 & 0.637 & 0 & -- & 0.665 & 0.228 \\
+$\varepsilon = 0.02$ & 0.872 & 1{,}322 & 0.638 & 0 & -- & 0.662 & 0.230 \\
+$\varepsilon = 0.05$ & 0.852 & 1{,}326 & 0.640 & 0 & -- & 0.664 & 0.228 \\
+$\varepsilon = 0.1$ & 0.818 & 1{,}340 & 0.640 & 4 & -- & 0.666 & 0.226 \\
+$\varepsilon = 0.2$ & 0.769 & 1{,}359 & 0.639 & 10 & 58 & 0.671 & 0.222 \\
+Thompson sampling & 0.033 & 5{,}761 & 0.679 & 6 & 147 & 0.550 & 0.343 \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{synthetic} (mean 2{,}582 eligible providers in the intent)} \\
+$\varepsilon = 0$ (standing) & 0.987 & 36 & 0.062 & 0 & -- & 0.412 & 0.423 \\
+$\varepsilon = 0.01$ & 0.974 & 292 & 0.066 & 0 & -- & 0.412 & 0.422 \\
+$\varepsilon = 0.02$ & 0.962 & 518 & 0.064 & 0 & -- & 0.414 & 0.420 \\
+$\varepsilon = 0.05$ & 0.932 & 1{,}043 & 0.077 & 1 & -- & 0.416 & 0.418 \\
+$\varepsilon = 0.1$ & 0.880 & 1{,}643 & 0.096 & 0 & -- & 0.420 & 0.414 \\
+$\varepsilon = 0.2$ & 0.783 & 1{,}999 & 0.130 & 4 & -- & 0.428 & 0.406 \\
+Thompson sampling & 0.321 & 2{,}445 & 0.282 & 10 & 57 & 0.438 & 0.397 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lock-in.} Under standing alone, 35 of $10{,}461$ eligible providers in the newcomers'
+intent receive any selection in 200 rounds in the forest world, and 36 of $2{,}582$ on the
+synthetic graph. The top 20 take 89\% and 99\% of selections, and 15\% and 21\% of the top 20
+changes between entry and round 200. Of the providers strictly better than the median top-20
+incumbent, 98\% are never selected in either world. The loop does not degrade the correlation
+between standing and true quality; it freezes it (forest $0.638$ at entry, $0.635$ at round 200),
+where Thompson sampling raises it to $0.679$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/b3_headstart.pdf}
+\caption{Self-reinforcement at equal quality, 10 seeds. Incumbents within $0.01$ of the median
+quality of the entry top 20, outside the top 20, are assigned at random to a head start of $h$
+interactions. Top: share of each group in the top 20 by standing at round 200, by $h$ and policy.
+Bottom: selections received over the 200 rounds. Left: simulation seeded by real data; right:
+synthetic.}
+\label{fig:headstart}
+\end{figure}
+
+\paragraph{Is the advantage caused by the loop?} To separate lock-in from quality, 30 incumbents
+per seed of nearly equal true quality (within $0.01$ of the median of the entry top 20, and outside
+it) were assigned at random to a head start of $h \in \{0, 50, 100, 200, 400\}$ interactions, with
+outcomes drawn from their true success probability (Figure~\ref{fig:headstart}). For scale, the
+entry top 20 hold a median of 333 interactions in the forest world. Under standing alone, a head
+start of 400 raises the probability of being in the top 20 at round 200 by $0.57$ $[0.32, 0.82]$
+in the forest world and $0.73$ $[0.60, 0.85]$ on the synthetic graph, against none at $h \le 100$
+in the forest world. The advantage compounds in exposure: the treated providers go on to receive
+$1{,}284$ and $942$ selections on average, against $0$ and $2$ for untreated providers of the same
+quality. Two effects should be kept apart. The place in the ranking comes from the history term
+of the operator: a head start adds attested edges, so standing moves at treatment by construction,
+and under Thompson sampling the place persists ($+0.47$ in the forest world) with no selections at
+all. What the loop adds under standing is exposure: the place is paid out in selections, which
+renew it. At equal quality, then, an early advantage decides who is shortlisted and who is
+observed. A reserved slot of 10\% does not undo it ($0.53$ and $0.72$), since its pool is fresh
+providers.
+
+\paragraph{Selective labels.} A platform sees outcomes only for the providers it selected, so the
+predictive validity it can measure from its log is not the validity of the score. In the forest
+world under standing alone, the rank correlation between standing and the logged success rate over
+the 37 providers with a logged outcome (the log includes the warm-up rounds) is $0.22$, against $0.64$ between standing and true quality over all
+eligible providers: the log understates validity by $0.42$ $[0.31, 0.54]$, a restriction of range.
+On the synthetic graph, where standing is close to uninformative (true correlation $0.06$), the log
+overstates it by $0.20$ $[0.09, 0.31]$, because observed successes raise the standing of whoever
+was selected. The sign of the bias thus depends on how informative the score is, which is the
+quantity being estimated. A reserved slot does not remove the forest bias (about $-0.36$ at every
+$\varepsilon$): the log grows to about $1{,}340$ providers with a handful of noisy outcomes each.
+Thompson sampling logs $5{,}791$ providers and shrinks it to $-0.07$
+(Table~\ref{tab:sellabels}, Appendix~\ref{app:figures}). The simulated B1 result of
+\S\ref{sec:q2sim} is measured on such a log and carries this bias; the real-data results of
+\S\ref{sec:q2} do not, since no selection by standing was in force when the export was drawn.
+
+\paragraph{The price of exploration.} Table~\ref{tab:freshwindow} gives the discovery of the best
+newcomer with 20 seeds and Wilson intervals, for two fresh windows: newcomers that never leave the
+exploration pool ($X = \infty$) and newcomers that leave it after five interactions, as incumbents
+do ($X = 5$). The window decides the answer. With an unlimited window, discovery in the forest
+world has a threshold in $\varepsilon$: up to $\varepsilon = 0.05$ the best newcomer is never
+shortlisted within 200 rounds, at $\varepsilon = 0.1$ it is in 9 of 20 seeds, and at $\varepsilon =
+0.2$ in 19 of 20, at a median of 57 rounds and with matching quality $0.003$ $[0.000, 0.005]$
+above standing alone, because the newcomers then serve a large share of requests at a higher
+success rate. That favourable case rests on a closed pool, which drains to the ten newcomers. With
+a window of five interactions no reserved share up to 20\% shortlists the best newcomer in any of
+20 seeds (Wilson upper bound $0.16$), at a cost of $0.006$ in matching quality: a newcomer
+receives about five selections and drops out before its record can carry it. At $\varepsilon =
+0.2$ the newcomers are selected within the first two rounds in every one of the 20 seeds; what
+fails is the shortlist, not the first exposure. A replay of these runs also records successful deals: call a newcomer served once it has at
+least one successful deal in the intent after entry. At $\varepsilon = 0.2$ the reserved slot serves all 10 newcomers in
+20/20 seeds under either window, the first in round 1 or 2, but they make a median of $51.5$ successful deals per run with a
+window of five and $12{,}060$ with an unlimited one. Thompson sampling over all providers also serves all 10 in 20/20 seeds
+(median first round $10$; $5.9$ of ten by round 40), with the arrivals-included subsample of 200 the first success
+occurs in round 1 in all 20 runs and all ten newcomers have succeeded by round 40, the uniform subsample serves one newcomer in 2/10 seeds ($0.2$ of ten on average), and standing alone serves
+none (0/20). A pool that also
+retains providers whose own logged success is in the top decile recovers 1 of 20. Thompson
+sampling, which keeps a posterior per provider, shortlists the best newcomer in 14 of 20 seeds
+under either window and gives up $0.114$ of matching quality. On the synthetic graph the reserved
+slot costs nothing and discovers little (5 of 20 seeds at $\varepsilon = 0.2$ with an unlimited
+window, none with a window of five), and Thompson sampling discovers in every seed at a median of
+about 60 rounds with the highest quality. Even at $\varepsilon = 0.2$ the reserved slot in the
+forest world leaves 91\% of the better providers unselected, because established providers outside
+the top 20 are not in its pool. With outcomes delayed by 5 and 20 rounds, Thompson sampling on the
+synthetic graph shortlists 6 and 23 rounds later; the forest runs with delay cover four seeds and
+are inconclusive. Exploration therefore has to last and to remember: a share of selections alone
+finds newcomers only as long as the pool never forgets them.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Newcomer discovery by fresh window $X$ (interactions after which a newcomer leaves the fresh pool; incumbents leave after five) in the design of Table~\ref{tab:lockin} ($\psi = 1$, 200 rounds after entry). Shortlisted: seeds in which the best newcomer (the best ranked of ten equally good newcomers) reaches standing rank 20, of the seeds run, with the Wilson 95\% interval of the share; a shortlist place, not a selection. Rounds: median round of doing so over the seeds run, a seed that never does counting as later than round 200, given when at least half the seeds do. $\Delta$ quality: matching quality minus standing alone, paired by seed, with a 95\% bootstrap interval. Retaining slot: a reserved slot whose pool also keeps providers whose posterior mean success (own logged outcomes, Beta$(1,1)$ prior) is in the top decile of the intent, taken over all eligible providers or, in the rows marked so, over those with a logged outcome; at $X = \infty$ no newcomer leaves the pool, so it was not run there. Standing alone does not read the fresh pool.}
+\label{tab:freshwindow}
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$X = 5$} & \multicolumn{3}{c}{$X = \infty$} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+policy & shortlisted & rounds & $\Delta$ quality & shortlisted & rounds & $\Delta$ quality \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{simulation seeded by real data}} \\
+$\varepsilon = 0$ (standing) & 0/20 [0.00, 0.16] & -- & 0 & 0/20 [0.00, 0.16] & -- & 0 \\
+reserved slot, $\varepsilon = 0.1$ & 0/20 [0.00, 0.16] & -- & $-0.006$ $[-0.007, -0.005]$ & 9/20 [0.26, 0.66] & -- & $-0.001$ $[-0.003, +0.000]$ \\
+reserved slot, $\varepsilon = 0.2$ & 0/20 [0.00, 0.16] & -- & $-0.006$ $[-0.007, -0.005]$ & 19/20 [0.76, 0.99] & 56.5 & $+0.003$ $[+0.000, +0.005]$ \\
+retaining slot, $\varepsilon = 0.1$ & 0/13 [0.00, 0.23] & -- & $-0.003$ $[-0.004, -0.001]$ & -- & -- & -- \\
+retaining slot, $\varepsilon = 0.2$ & 1/20 [0.01, 0.24] & -- & $+0.003$ $[+0.001, +0.005]$ & -- & -- & -- \\
+retaining slot (decile of logged), $\varepsilon = 0.1$ & 3/15 [0.07, 0.45] & -- & $+0.004$ $[+0.002, +0.005]$ & -- & -- & -- \\
+retaining slot (decile of logged), $\varepsilon = 0.2$ & 1/20 [0.01, 0.24] & -- & $+0.014$ $[+0.012, +0.015]$ & -- & -- & -- \\
+Thompson sampling & 14/20 [0.48, 0.85] & 133.5 & $-0.114$ $[-0.120, -0.109]$ & 14/20 [0.48, 0.85] & 120.5 & $-0.114$ $[-0.120, -0.109]$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{synthetic}} \\
+$\varepsilon = 0$ (standing) & 0/20 [0.00, 0.16] & -- & 0 & 0/20 [0.00, 0.16] & -- & 0 \\
+reserved slot, $\varepsilon = 0.1$ & 0/20 [0.00, 0.16] & -- & $+0.010$ $[+0.008, +0.011]$ & 0/20 [0.00, 0.16] & -- & $+0.010$ $[+0.008, +0.011]$ \\
+reserved slot, $\varepsilon = 0.2$ & 0/20 [0.00, 0.16] & -- & $+0.015$ $[+0.013, +0.017]$ & 5/20 [0.11, 0.47] & -- & $+0.018$ $[+0.016, +0.019]$ \\
+retaining slot, $\varepsilon = 0.1$ & 0/20 [0.00, 0.16] & -- & $+0.009$ $[+0.007, +0.011]$ & -- & -- & -- \\
+retaining slot, $\varepsilon = 0.2$ & 1/20 [0.01, 0.24] & -- & $+0.020$ $[+0.018, +0.021]$ & -- & -- & -- \\
+retaining slot (decile of logged), $\varepsilon = 0.1$ & 0/20 [0.00, 0.16] & -- & $+0.010$ $[+0.008, +0.011]$ & -- & -- & -- \\
+retaining slot (decile of logged), $\varepsilon = 0.2$ & 2/20 [0.03, 0.30] & -- & $+0.020$ $[+0.018, +0.023]$ & -- & -- & -- \\
+Thompson sampling & 20/20 [0.84, 1.00] & 66 & $+0.024$ $[+0.019, +0.029]$ & 20/20 [0.84, 1.00] & 59.5 & $+0.025$ $[+0.020, +0.030]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+
+\paragraph{Graph structure.} A newcomer could borrow information from its position in the graph
+if quality were smooth on it and the effective dimension $d$ were small \citep{valko2014,kocak2014}.
+On the real forest payment is smoother than a degree-matched null ($z = -28.6$), but components and
+sibling leaves keep $d \ge 543$ against $\sqrt{T} = 100$ at $T = 10^4$ (Observation~\ref{lem:obstruction},
+\S\ref{sec:effdim}). In the simulation the newcomers carry little weight in the 50 smoothest
+eigenvectors of the normalized Laplacian: their median feature norm is $0.0016$ against $0.021$ for the top 20 (forest, $\psi = 1$); rescaling the basis equalizes the two norms and shortlists a newcomer in at most 2 of 10 seeds in that world (below). On a simulated bandit on
+the real graph whose rewards are smooth on it by construction, SpectralUCB with 50 eigenvectors has the
+lowest regret (\S\ref{sec:bandits}, Appendix~\ref{sec:q3replay}); whether real interaction outcomes are
+this smooth needs an outcome per interaction.
+
+\paragraph{Spectral learners and the many-armed regime.} Two further sets of runs separate what
+the learners above fail at (Table~\ref{tab:spectralmanyarm}). First, the spectral learners.
+Tuning the ridge parameter and the width on held-out seeds lowers their regret per selection in
+the forest world from $0.293$ and $0.322$ to $0.276$ and does not make them surface a newcomer,
+and neither does a basis of $k = 200$. In the normalized basis a pendant newcomer has almost no
+coordinate (feature norm $0.0016$), but that scaling is not what keeps it out. With the same
+eigenvectors as random-walk features $D^{-1/2}U_k$, or with the 50 smoothest eigenvectors of the
+combinatorial Laplacian $D - A$, both with a constant first column that carries the intercept, its
+feature norm equals that of the top 20 ($0.0043$ in the forest world), and the learners shortlist a
+newcomer in 1 or 2 of 10 seeds in the forest world and in 3 or 4 of 10 on the synthetic graph,
+against 0 and 1 or 2 with the normalized basis; the Wilson intervals overlap, and matching quality
+stays below standing alone in the forest world ($-0.104$ to $-0.073$). This is consistent with the
+smoothness prior being wrong at the newcomers: no truncated basis we ran represents a newcomer that
+departs from its neighbours; a full basis, on about
+$54{,}000$ nodes, was not run, and on a small tree with known means a full basis does find a best arm
+that lies outside the retained modes (Appendix~\ref{sec:fullbasis}). Giving each newcomer its own indicator coordinate makes both
+spectral learners shortlist one in 10 of 10 seeds in both worlds, at a median of 8 rounds in the
+forest world. That coordinate is an arrival label and not graph information: a coordinate shared
+by all fresh providers does nothing. Second, the number of arms. With about ten thousand
+providers and about 75{,}000 selections in 200 rounds, under capacity limits, this is a many-armed regime \citep{wang2008,carpentier2015}, where playing a subsample is the known remedy, and the
+cost of $0.11$ in matching quality that Thompson sampling pays goes with the number of arms: Thompson sampling on a uniform subsample of 200 providers has matching quality
+$0.113$ \emph{above} standing alone, and shortlists a newcomer only when one happens to be drawn:
+in 2 of 10 seeds, exactly those whose subsample contains a newcomer, which happens with
+probability about $0.29$ per seed. A subsample of 200 that always includes the arrivals does both:
+a newcomer is shortlisted in 20 of 20 seeds (Wilson interval $[0.84, 1.00]$), the same ten seeds
+among them, at a median of 12 rounds, with matching quality $0.127$ above standing alone, and in
+10 of 10 seeds on the synthetic graph; the ten newcomers then take $72\%$ of the intent's
+selections. Paired on seeds 0 to 9, which it, the uniform subsample and standing alone all ran, it
+shortlists a newcomer in 8 seeds where the uniform subsample does not and in none where only the
+uniform one does: an exact McNemar test on the discordant seeds gives $p = 0.008$, and the
+Clopper--Pearson 95\% interval for the share of discordant seeds it wins is $[0.63, 1.00]$; against
+standing alone it wins all 10 ($p = 0.002$, $[0.69, 1.00]$). In the forest world a newcomer is
+selected at least once in exactly the seeds in which one is shortlisted, for each of standing
+alone, both subsamples of 200 and SpectralUCB with and without indicators; the newcomers' mean
+share of the intent's selections is $0$, $2\%$, $72\%$, $0$ and $69\%$. The result is concentrated
+in the conditions of the design: a quality gap of $0.05$ over every incumbent, at most 25
+selections per provider and round in the intent, and an optimistic prior mean of $0.9$ for fresh
+providers. It is the best policy we found in both worlds, with two conditions. The subsample is
+drawn once at entry and kept for 200 rounds, so $10{,}251$ of the $10{,}451$ eligible providers of
+the intent are selected only through overflow; a deployment would have to redraw it. And it
+needs the arrival label, which the platform supplies from the round of registration, and which is
+free and perfectly informative here only because these runs have no whitewashers.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Repairs of the spectral learners and subsample-then-explore baselines in the design of Table~\ref{tab:q3} ($\psi = 1$, newcomers stay fresh, 200 rounds after entry; seeds as given per cell). Shortlisted: seeds in which a newcomer reaches standing rank 20, with the Wilson 95\% interval of the share; the event is that of Table~\ref{tab:freshwindow}. Rounds: median round of doing so over the seeds run, a seed that never does counting as later than round 200, given when at least half the seeds do. $\Delta$ quality: mean success probability of all matches minus that of standing alone, paired by seed. Spectral rows: reduced-basis spectral ridge UCB and Thompson sampling with width 1 on the $k$ smallest eigenvectors of the normalized Laplacian of the agent graph at entry, prior precision eigenvalue $+\,0.01$; random-walk features: the same eigenvectors as $D^{-1/2}U_k$ with unit-norm columns; combinatorial Laplacian: the $50$ smallest eigenvectors of $D - A$, prior precision eigenvalue $+\,0.01$, the basis of \citet{valko2014} truncated at $50$. In the last two the first column is constant and serves as the intercept; the same seeds and entry states as the rows above. Indicators: one extra coordinate per newcomer, prior mean 0 and prior precision 1. Subsample: a fixed subset of $s$ providers per intent drawn once at entry, uniformly or with the ten arrivals always included, on which the UCB or Thompson sampling of Table~\ref{tab:q3} runs; overflow beyond the subset's capacity is served by standing.}
+\label{tab:spectralmanyarm}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{simulation seeded by real data} & \multicolumn{3}{c}{synthetic} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+policy & shortlisted & rounds & $\Delta$ quality & shortlisted & rounds & $\Delta$ quality \\
+\midrule
+standing alone & 0/10 [0.00, 0.28] & -- & 0 & 0/10 [0.00, 0.28] & -- & 0 \\
+Thompson sampling & 6/10 [0.31, 0.83] & 147 & $-0.117$ & 10/10 [0.72, 1.00] & 57 & $+0.026$ \\
+UCB & 0/10 [0.00, 0.28] & -- & $-0.090$ & 10/10 [0.72, 1.00] & 149.5 & $+0.004$ \\
+\addlinespace
+SpectralUCB, $k = 50$ & 0/10 [0.00, 0.28] & -- & $-0.067$ & 1/10 [0.02, 0.40] & -- & $+0.048$ \\
+spectral Thompson, $k = 50$ & 0/10 [0.00, 0.28] & -- & $-0.096$ & 2/10 [0.06, 0.51] & -- & $+0.049$ \\
+SpectralUCB, $k = 50$, random-walk features & 1/10 [0.02, 0.40] & -- & $-0.082$ & 3/10 [0.11, 0.60] & -- & $+0.053$ \\
+spectral Thompson, $k = 50$, random-walk features & 2/10 [0.06, 0.51] & -- & $-0.073$ & 4/10 [0.17, 0.69] & -- & $+0.050$ \\
+SpectralUCB, $k = 50$, combinatorial Laplacian & 1/10 [0.02, 0.40] & -- & $-0.104$ & 4/10 [0.17, 0.69] & -- & $+0.048$ \\
+spectral Thompson, $k = 50$, combinatorial Laplacian & 2/10 [0.06, 0.51] & -- & $-0.100$ & 4/10 [0.17, 0.69] & -- & $+0.046$ \\
+SpectralUCB, $k = 50$ + newcomer indicators & 10/10 [0.72, 1.00] & 8 & $-0.041$ & 10/10 [0.72, 1.00] & 5 & $+0.092$ \\
+spectral Thompson, $k = 50$ + newcomer indicators & 10/10 [0.72, 1.00] & 8 & $-0.064$ & 10/10 [0.72, 1.00] & 5 & $+0.092$ \\
+SpectralUCB, $k = 50$ + fresh coordinate & 0/3 [0.00, 0.56] & -- & $-0.129$ & 1/10 [0.02, 0.40] & -- & $+0.063$ \\
+spectral Thompson, $k = 50$ + fresh coordinate & 0/3 [0.00, 0.56] & -- & $-0.119$ & 2/10 [0.06, 0.51] & -- & $+0.050$ \\
+SpectralUCB, $k = 200$ & 0/3 [0.00, 0.56] & -- & $-0.052$ & -- & -- & -- \\
+spectral Thompson, $k = 200$ & 0/3 [0.00, 0.56] & -- & $-0.013$ & -- & -- & -- \\
+\addlinespace
+subsample $s = 50$, uniform, Thompson & 1/10 [0.02, 0.40] & -- & $-0.013$ & 4/10 [0.17, 0.69] & -- & $+0.068$ \\
+subsample $s = 200$, uniform, Thompson & 2/10 [0.06, 0.51] & -- & $+0.113$ & -- & -- & -- \\
+subsample $s = 20$, arrivals included, Thompson & 10/10 [0.72, 1.00] & 7 & $-0.058$ & 10/10 [0.72, 1.00] & 4 & $+0.061$ \\
+subsample $s = 50$, arrivals included, Thompson & 10/10 [0.72, 1.00] & 7 & $+0.010$ & 10/10 [0.72, 1.00] & 6 & $+0.107$ \\
+subsample $s = 200$, arrivals included, Thompson & 20/20 [0.84, 1.00] & 12 & $+0.127$ & 10/10 [0.72, 1.00] & 11 & $+0.114$ \\
+subsample $s = 50$, uniform, UCB & -- & -- & -- & 4/10 [0.17, 0.69] & -- & $+0.055$ \\
+subsample $s = 50$, arrivals included, UCB & 10/10 [0.72, 1.00] & 9 & $+0.004$ & 10/10 [0.72, 1.00] & 6.5 & $+0.095$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Whitewashing.}\label{sec:q3whitewash} Any exposure routed to fresh providers also
+reaches fresh identities that hold the same attestations \citep{friedman2001}; the gate on a
+fresh-pool policy sets the price of entry for both, and an arrival label is given to an identity
+that registers again as to a genuine newcomer. The runs above have no whitewashers. An earlier
+version of the design has them and crosses seven policies with their presence on the same 20
+seeds: the standing rule of \S\ref{sec:q3sim}, ten newcomers of quality $0.95$, and coalitions of
+five that are detected with probability $p = 0.1$ per selection, revoked $\tau = 3$ rounds later
+and re-enter at once as fresh identities. In the forest world the coalitions' share of the
+intent's selections over 200 rounds is $1.7\%$ under standing, $1.8\%$ under uniform
+$\varepsilon = 0.05$ over fresh providers, $4.2\%$ under Thompson sampling, $5.2\%$ under a reserved
+slot of 10\% and $5.5\%$ under UCB; paired by seed against standing the differences are $0.000$
+$[-0.001, 0.001]$, $0.025$ $[0.008, 0.040]$, $0.034$ $[0.030, 0.040]$ and $0.037$ $[0.026,
+0.048]$. On the synthetic graph Thompson sampling gives them $13.1\%$ against $1.3\%$ under
+standing ($0.118$ $[0.101, 0.130]$). Their presence lowers matching quality in the intent by
+$0.011$ $[0.005, 0.018]$ under standing and by $0.037$ $[0.023, 0.052]$ under Thompson sampling in
+the forest world. Exploration that reaches fresh identities thus also routes traffic to returning
+ones, by an amount that depends on the policy. In that design discovery is rare (Thompson sampling
+shortlists a newcomer in 2 of 20 seeds without whitewashers and in none with them), so it does not
+measure what an exploration policy gains in discovery for the exposure it gives returning
+identities; nor do these runs vary a defense, since detection and revocation are fixed. That
+comparison, on the design of the runs above, is open (\S\ref{sec:conclusion}).
+
+\paragraph{Summary.} Without exploration, selection by standing locks in an early advantage at
+equal quality, leaves nearly all better providers unobserved, and biases the validity a platform
+can read from its own log. Discovery of strictly better newcomers needs explicit exploration
+capacity that lasts and a memory of what it finds. The best policy found explores a small
+subsample that always includes arrivals, and it depends on knowing who has just arrived. OP2 (\S\ref{sec:bandits},
+Appendix~\ref{sec:problems}) states what a positive result for graph learners would require.

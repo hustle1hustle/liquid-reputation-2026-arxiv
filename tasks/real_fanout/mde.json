@@ -1,0 +1,383 @@
+{
+  "label": "REAL-DERIVED (REP Web, pseudonymized). Aggregate metrics only.",
+  "formula": "MDE = (t_{0.975,J-1} + t_{0.80,J-1}) * sqrt((1/J + n_test/n_train) * s^2); s^2 = split-to-split variance of the paired AUC lift (Nadeau-Bengio corrected)",
+  "alpha": 0.05,
+  "power": 0.8,
+  "outcomes": {
+    "invites": {
+      "2026-W38": {
+        "evaluated_users": 8143,
+        "positives": 250,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0012,
+          "sd_over_splits": 0.00893,
+          "se_corrected": 0.00937,
+          "mde": 0.0295,
+          "mde_exact_nct": 0.0295,
+          "mde_q2_rule": 0.0395,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0037,
+          "sd_over_splits": 0.01319,
+          "se_corrected": 0.01384,
+          "mde": 0.0435,
+          "mde_exact_nct": 0.0436,
+          "mde_q2_rule": 0.0535,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": -0.0034,
+          "sd_over_splits": 0.01363,
+          "se_corrected": 0.0143,
+          "mde": 0.045,
+          "mde_exact_nct": 0.045,
+          "mde_q2_rule": 0.055,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": -0.033,
+          "sd_over_splits": 0.03353,
+          "se_corrected": 0.03517,
+          "mde": 0.1106,
+          "mde_exact_nct": 0.1108,
+          "mde_q2_rule": 0.1206,
+          "sd_source": "recovered from the 95% interval"
+        }
+      },
+      "2026-W39": {
+        "evaluated_users": 8482,
+        "positives": 158,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": -0.0066,
+          "sd_over_splits": 0.01033,
+          "se_corrected": 0.01083,
+          "mde": 0.0341,
+          "mde_exact_nct": 0.0341,
+          "mde_q2_rule": 0.0441,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0011,
+          "sd_over_splits": 0.01888,
+          "se_corrected": 0.0198,
+          "mde": 0.0623,
+          "mde_exact_nct": 0.0624,
+          "mde_q2_rule": 0.0723,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": -0.0073,
+          "sd_over_splits": 0.01041,
+          "se_corrected": 0.01092,
+          "mde": 0.0343,
+          "mde_exact_nct": 0.0344,
+          "mde_q2_rule": 0.0443,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": -0.0347,
+          "sd_over_splits": 0.02137,
+          "se_corrected": 0.02241,
+          "mde": 0.0705,
+          "mde_exact_nct": 0.0706,
+          "mde_q2_rule": 0.0805,
+          "sd_source": "recovered from the 95% interval"
+        }
+      },
+      "2026-W40": {
+        "evaluated_users": 8550,
+        "positives": 112,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": -0.0175,
+          "sd_over_splits": 0.02116,
+          "se_corrected": 0.02219,
+          "mde": 0.0698,
+          "mde_exact_nct": 0.0699,
+          "mde_q2_rule": 0.0798,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": -0.0034,
+          "sd_over_splits": 0.02265,
+          "se_corrected": 0.02376,
+          "mde": 0.0747,
+          "mde_exact_nct": 0.0748,
+          "mde_q2_rule": 0.0847,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": -0.0249,
+          "sd_over_splits": 0.02293,
+          "se_corrected": 0.02405,
+          "mde": 0.0756,
+          "mde_exact_nct": 0.0757,
+          "mde_q2_rule": 0.0856,
+          "sd_source": "recovered from the 95% interval"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": -0.068,
+          "sd_over_splits": 0.02605,
+          "se_corrected": 0.02732,
+          "mde": 0.0859,
+          "mde_exact_nct": 0.086,
+          "mde_q2_rule": 0.0959,
+          "sd_source": "recovered from the 95% interval"
+        }
+      }
+    },
+    "new_award": {
+      "2026-W38": {
+        "evaluated_users": 8143,
+        "positives": 6582,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0272,
+          "sd_over_splits": 0.00396,
+          "se_corrected": 0.00415,
+          "mde": 0.0131,
+          "mde_exact_nct": 0.0131,
+          "mde_q2_rule": 0.0231,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0323,
+          "sd_over_splits": 0.00511,
+          "se_corrected": 0.00536,
+          "mde": 0.0169,
+          "mde_exact_nct": 0.0169,
+          "mde_q2_rule": 0.0269,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": 0.0087,
+          "sd_over_splits": 0.01141,
+          "se_corrected": 0.01197,
+          "mde": 0.0377,
+          "mde_exact_nct": 0.0377,
+          "mde_q2_rule": 0.0477,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": 0.0118,
+          "sd_over_splits": 0.01203,
+          "se_corrected": 0.01262,
+          "mde": 0.0397,
+          "mde_exact_nct": 0.0397,
+          "mde_q2_rule": 0.0497,
+          "sd_source": "per-split lifts"
+        }
+      },
+      "2026-W39": {
+        "evaluated_users": 8482,
+        "positives": 6408,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0273,
+          "sd_over_splits": 0.00234,
+          "se_corrected": 0.00245,
+          "mde": 0.0077,
+          "mde_exact_nct": 0.0077,
+          "mde_q2_rule": 0.0177,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0285,
+          "sd_over_splits": 0.00289,
+          "se_corrected": 0.00303,
+          "mde": 0.0095,
+          "mde_exact_nct": 0.0095,
+          "mde_q2_rule": 0.0195,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": 0.0128,
+          "sd_over_splits": 0.00969,
+          "se_corrected": 0.01016,
+          "mde": 0.032,
+          "mde_exact_nct": 0.032,
+          "mde_q2_rule": 0.042,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": 0.0129,
+          "sd_over_splits": 0.0088,
+          "se_corrected": 0.00923,
+          "mde": 0.029,
+          "mde_exact_nct": 0.0291,
+          "mde_q2_rule": 0.039,
+          "sd_source": "per-split lifts"
+        }
+      },
+      "2026-W40": {
+        "evaluated_users": 8550,
+        "positives": 6101,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0082,
+          "sd_over_splits": 0.00229,
+          "se_corrected": 0.0024,
+          "mde": 0.0075,
+          "mde_exact_nct": 0.0076,
+          "mde_q2_rule": 0.0175,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0082,
+          "sd_over_splits": 0.00184,
+          "se_corrected": 0.00193,
+          "mde": 0.0061,
+          "mde_exact_nct": 0.0061,
+          "mde_q2_rule": 0.0161,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": 0.001,
+          "sd_over_splits": 0.00454,
+          "se_corrected": 0.00476,
+          "mde": 0.015,
+          "mde_exact_nct": 0.015,
+          "mde_q2_rule": 0.025,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": -0.002,
+          "sd_over_splits": 0.00461,
+          "se_corrected": 0.00484,
+          "mde": 0.0152,
+          "mde_exact_nct": 0.0152,
+          "mde_q2_rule": 0.0252,
+          "sd_source": "per-split lifts"
+        }
+      }
+    },
+    "new_onchain_trading_award": {
+      "2026-W38": {
+        "evaluated_users": 8143,
+        "positives": 4907,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0364,
+          "sd_over_splits": 0.00576,
+          "se_corrected": 0.00604,
+          "mde": 0.019,
+          "mde_exact_nct": 0.019,
+          "mde_q2_rule": 0.029,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0423,
+          "sd_over_splits": 0.00568,
+          "se_corrected": 0.00595,
+          "mde": 0.0187,
+          "mde_exact_nct": 0.0188,
+          "mde_q2_rule": 0.0287,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": 0.0065,
+          "sd_over_splits": 0.00674,
+          "se_corrected": 0.00707,
+          "mde": 0.0222,
+          "mde_exact_nct": 0.0223,
+          "mde_q2_rule": 0.0322,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": 0.0109,
+          "sd_over_splits": 0.00642,
+          "se_corrected": 0.00673,
+          "mde": 0.0212,
+          "mde_exact_nct": 0.0212,
+          "mde_q2_rule": 0.0312,
+          "sd_source": "per-split lifts"
+        }
+      },
+      "2026-W39": {
+        "evaluated_users": 8482,
+        "positives": 4185,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0344,
+          "sd_over_splits": 0.005,
+          "se_corrected": 0.00525,
+          "mde": 0.0165,
+          "mde_exact_nct": 0.0165,
+          "mde_q2_rule": 0.0265,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0373,
+          "sd_over_splits": 0.00382,
+          "se_corrected": 0.00401,
+          "mde": 0.0126,
+          "mde_exact_nct": 0.0126,
+          "mde_q2_rule": 0.0226,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": 0.0013,
+          "sd_over_splits": 0.01104,
+          "se_corrected": 0.01158,
+          "mde": 0.0364,
+          "mde_exact_nct": 0.0365,
+          "mde_q2_rule": 0.0464,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": 0.0075,
+          "sd_over_splits": 0.01058,
+          "se_corrected": 0.0111,
+          "mde": 0.0349,
+          "mde_exact_nct": 0.035,
+          "mde_q2_rule": 0.0449,
+          "sd_source": "per-split lifts"
+        }
+      },
+      "2026-W40": {
+        "evaluated_users": 8550,
+        "positives": 3450,
+        "splits": 10,
+        "att_over_engagement|logreg": {
+          "observed_lift": 0.0129,
+          "sd_over_splits": 0.00268,
+          "se_corrected": 0.00281,
+          "mde": 0.0088,
+          "mde_exact_nct": 0.0088,
+          "mde_q2_rule": 0.0188,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_engagement|gbt": {
+          "observed_lift": 0.0165,
+          "sd_over_splits": 0.00224,
+          "se_corrected": 0.00235,
+          "mde": 0.0074,
+          "mde_exact_nct": 0.0074,
+          "mde_q2_rule": 0.0174,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|logreg": {
+          "observed_lift": -0.0085,
+          "sd_over_splits": 0.00418,
+          "se_corrected": 0.00438,
+          "mde": 0.0138,
+          "mde_exact_nct": 0.0138,
+          "mde_q2_rule": 0.0238,
+          "sd_source": "per-split lifts"
+        },
+        "att_over_best_without_att|gbt": {
+          "observed_lift": -0.0058,
+          "sd_over_splits": 0.00228,
+          "se_corrected": 0.0024,
+          "mde": 0.0075,
+          "mde_exact_nct": 0.0075,
+          "mde_q2_rule": 0.0175,
+          "sd_source": "per-split lifts"
+        }
+      }
+    }
+  }
+}

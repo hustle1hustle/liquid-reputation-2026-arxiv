@@ -1,0 +1,76 @@
+% app_proofs.tex: Appendix A, proofs.
+
+\section{Proofs}\label{app:proofs}
+
+The operator proofs are standard \citep[cf.][]{langville2004} and are included so that the statements of \S\ref{sec:model} can be checked directly; the remaining proofs are elementary. Throughout, $\alpha \in (0,1)$, $q$ is a probability vector, $P$ is row-stochastic (nonnegative entries, unit row sums; for $P_\nu$ this is Lemma~\ref{lem:stochastic}), the fixed point satisfies $r = (1-\alpha)\, q + \alpha P^{\top} r$, and $F(x) = (1-\alpha)\, q + \alpha P^{\top} x$. All norms are $\ell_1$.
+
+\paragraph{The basic estimate.} For nonnegative $P$ with row sums at most $1$ (row-stochastic, or the substochastic matrix of the harness) and any vector $v$,
+\[
+  \lVert P^{\top} v \rVert_1 = \sum_{b} \Bigl\lvert \sum_{a} P(a,b)\, v_a \Bigr\rvert \;\le\; \sum_{a} \lvert v_a \rvert \sum_{b} P(a,b) \;\le\; \lVert v \rVert_1 ,
+\]
+with equality in the last step when $P$ is row-stochastic. Hence
+\begin{equation}
+  \lVert F(x) - F(y) \rVert_1 = \alpha\, \lVert P^{\top}(x - y) \rVert_1 \;\le\; \alpha\, \lVert x - y \rVert_1 . \label{eq:contraction}
+\end{equation}
+If $P$ is row-stochastic and $x$ is a probability vector, then $F(x)$ is nonnegative and its entries sum to $(1-\alpha) + \alpha \sum_a x_a \sum_b P(a,b) = 1$, so $F$ maps the simplex $\Delta(\mathcal{A})$ into itself.
+
+\paragraph{Proof of Lemma~\ref{lem:stochastic}.} Nonnegativity holds because $\operatorname{we}_\nu \ge 0$, $\deg_\nu(a) > 0$ off $D_\nu$, and $z(f) \ge 1$ whenever $B_{af} = 1$. For $a \notin D_\nu$, $\sum_b P_\nu(a,b) = \sum_f B_{af}\frac{\operatorname{we}_\nu(f)}{\deg_\nu(a)} \sum_b \frac{B_{bf}}{z(f)} = \sum_f B_{af}\frac{\operatorname{we}_\nu(f)}{\deg_\nu(a)} = 1$; dangling rows are unit vectors.
+
+\paragraph{Proof of Proposition~\ref{prop:fixedpoint}.} By \eqref{eq:contraction}, $F_\nu$ is a contraction with constant $\alpha < 1$ on the complete space $(\mathbb{R}^{\mathcal{A}}, \lVert\cdot\rVert_1)$, so by the Banach fixed-point theorem it has a unique fixed point $r^*_{\nu,q}$, the limit of the iterates from any start. Iterating from a point of the simplex stays in the simplex, which is closed, so the limit is a probability vector.
+
+\paragraph{Proof of Proposition~\ref{prop:cost}.} For $b \notin D_\nu$, $(P_\nu^{\top} x)(b) = \sum_{f} \frac{B_{bf}}{z(f)}\, g_f$ with $g_f = \sum_{a} B_{af} \frac{\operatorname{we}_\nu(f)}{\deg_\nu(a)}\, x_a$, where only active incidences contribute; for $b \in D_\nu$, $b$ has no active incidence, so the claim sum vanishes and $(P_\nu^{\top} x)(b) = x_b$. After preprocessing (incidence lists of $I_\nu$, the weights $\operatorname{we}_\nu(f)/\deg_\nu(a)$ and $1/z(f)$, and the vector $(1-\alpha)q$), one application costs: computing all $g_f$, at most $M_\nu$ multiplications and $M_\nu$ additions; distributing $g_f/z(f)$ to the participants, at most $M_\nu$ multiplications and $M_\nu$ additions (dangling coordinates are copied); forming $(1-\alpha)q + \alpha h$, $n$ multiplications and $n$ additions. The total is at most $4M_\nu + 2n \le 4M + 2n$, each incidence and each agent is touched a constant number of times, so indexed work is $O(M_\nu + n)$, and the incidence lists, per-claim weights and vectors take $O(M + n + m)$ storage.
+
+\paragraph{Proof of Proposition~\ref{prop:convergence}.} Since $r^*_{\nu,q} = F_\nu^t(r^*_{\nu,q})$, \eqref{eq:contraction} gives $\lVert r_t - r^*_{\nu,q} \rVert_1 \le \alpha^t \lVert r_0 - r^*_{\nu,q} \rVert_1 \le 2\alpha^t$, because the $\ell_1$ distance between two probability vectors is at most $2$. If $\epsilon \ge 2$, zero iterations suffice; otherwise $2\alpha^t \le \epsilon$ exactly when $t \ge \log(2/\epsilon)/(-\log\alpha)$, which gives $T_\epsilon$.
+
+\paragraph{Proof of Theorem~\ref{thm:perturbation}.} Fixed points exist and are unique for both $(P, q)$ and $(P', q')$ by the argument for Proposition~\ref{prop:fixedpoint}, which uses only row-stochasticity. Subtracting the two fixed-point equations,
+\begin{gather*}
+  r' - r = (1-\alpha)(q' - q) + \alpha P'^{\top}(r' - r) + \alpha (P' - P)^{\top} r ,
+  \quad\text{that is,}\\
+  (I - \alpha P'^{\top})(r' - r) = (1-\alpha)(q' - q) + \alpha (P' - P)^{\top} r .
+\end{gather*}
+By the basic estimate, $\lVert \alpha P'^{\top} \rVert_1 \le \alpha < 1$ as an operator norm, so $I - \alpha P'^{\top}$ is invertible with the Neumann series $\sum_{k \ge 0} (\alpha P'^{\top})^k$, and $\lVert (I - \alpha P'^{\top})^{-1} \rVert_1 \le \sum_{k \ge 0} \alpha^k = 1/(1-\alpha)$. Therefore
+\[
+  \lVert r' - r \rVert_1 \le \frac{1}{1-\alpha}\Bigl( (1-\alpha)\lVert q' - q \rVert_1 + \alpha \bigl\lVert (P' - P)^{\top} r \bigr\rVert_1 \Bigr)
+  = \lVert q' - q \rVert_1 + \frac{\alpha}{1-\alpha} \bigl\lVert (P' - P)^{\top} r \bigr\rVert_1 .
+\]
+Every coordinate obeys the same bound, since $\lvert r'_a - r_a \rvert \le \lVert r' - r \rVert_1$; if $q' = q$ and $(P' - P)^{\top} r = 0$ the right-hand side vanishes and $r' = r$.
+
+\paragraph{Proof of Proposition~\ref{prop:warm}.} $P'$ is row-stochastic by assumption, so $F'$ is an $\alpha$-contraction by \eqref{eq:contraction}, and $r'^{*} = F'^{\,t}(r'^{*})$. Hence $\lVert F'^{\,t}(r^*) - r'^{*} \rVert_1 \le \alpha^t \lVert r^* - r'^{*} \rVert_1$. By Theorem~\ref{thm:perturbation} with $q' = q$, $\lVert r'^{*} - r^* \rVert_1 \le \frac{\alpha}{1-\alpha} \lVert (P' - P)^{\top} r^* \rVert_1 = \frac{\rho}{1-\alpha}$, and the two inequalities give the claim.
+
+\paragraph{Proof of Proposition~\ref{prop:warmlocal}.} Rows outside $S$ agree, so $(P' - P)^{\top} r^* = \sum_{a \in S} r^*_a \bigl(P'(a,\cdot) - P(a,\cdot)\bigr)^{\top}$, and since $r^* \ge 0$ and each row is a probability vector,
+\[
+  \bigl\lVert (P' - P)^{\top} r^* \bigr\rVert_1 \;\le\; \sum_{a \in S} r^*_a \bigl\lVert P'(a,\cdot) - P(a,\cdot) \bigr\rVert_1 \;\le\; 2\, r^*(S).
+\]
+Multiplying by $\alpha$ gives $\rho \le 2\alpha\, r^*(S)$.
+
+\paragraph{Proof of Remark~\ref{thm:materialize}.} Materialized claim by claim, an active claim $f$ yields one directed record for each ordered pair of its participants, $z(f)^2$ in all, and each dangling agent one self-loop, so there are $C_\nu$ records; an edge-list iteration reads each record once and writes $n$ coordinates, which costs $\Theta(C_\nu + n)$. The incidence cost is Proposition~\ref{prop:cost}, and $M_\nu = \sum_{f:\,\operatorname{we}_\nu(f)>0} z(f)$ because every active incidence lies on exactly one active claim.
+
+\paragraph{Proof of Lemma~\ref{lem:cut}.}\label{app:cut} For $S \subseteq \mathcal{A}$, summing the fixed-point equation over $S$ and using $r \ge 0$ (Proposition~\ref{prop:fixedpoint}) and $P(a, S) \le 1$ for $a \in S$,
+\[
+  r(S) = (1-\alpha)\, q(S) + \alpha \sum_{a} r_a P(a, S) \;\le\; (1-\alpha)\, q(S) + \alpha\, r(S) + \alpha \sum_{u \notin S} r_u P(u, S),
+\]
+so $r(S) \le q(S) + \frac{\alpha}{1-\alpha} \sum_{u \notin S,\, v \in S} r_u P(u,v)$: the mass of a coalition is at most its seed mass plus a multiple of the rank-weighted cut into it.
+
+\paragraph{Proof of the bound in Lemma~\ref{rule:conserved}.} Consider one fact of mass $1$ at $v_0$ and set all other seed masses to $0$; by linearity of $\tilde{s}$ in $s$ this isolates the mass derived from that fact. Let $A_g$ be the total mass at generation $g$ below $v_0$, with $A_0 = 1$. Under fanout-normalized delegation a node $u$ with $F_u \ge 1$ delegates passes $w\,\tilde{s}(u)/F_u$ to each, that is $w\,\tilde{s}(u)$ in total, and a node without delegates passes nothing, so $A_g \le w A_{g-1}$, with equality when every node of generation $g - 1$ has a delegate. Hence $A_g \le w^g$, $A_g = 0$ beyond the depth $h$ of the tree, and $\sum_{g \ge 1} A_g \le \sum_{g=1}^{h} w^g \le w/(1-w)$, with equality in the first inequality when every path below $v_0$ reaches depth $h$. With the two-hop cut only $g \in \{1, 2\}$ contribute, giving $w + w^2$. Under geometric inheritance on the complete $F$-ary tree of depth $h$, generation $g$ has $F^g$ nodes, each receiving $w^g$, so the total is $\sum_{g=1}^{h} (Fw)^g$.
+
+\paragraph{Proof of Observation~\ref{lem:obstruction}.} For the unweighted combinatorial Laplacian, $L$ has one zero eigenvalue per connected component (the indicator of the component). Two pendant vertices $a, b$ with a common neighbour $u$ satisfy $L(e_a - e_b) = e_a - e_b$, since rows $a$ and $b$ of $L$ are $e_a^{\top} - e_u^{\top}$ and $e_b^{\top} - e_u^{\top}$ and row $u$ annihilates $e_a - e_b$; a vertex with $j$ pendant neighbours gives $j - 1$ independent such vectors, and summing over the $n_{\mathrm{a}}$ vertices adjacent to pendant vertices gives at least $n_{\mathrm{p}} - n_{\mathrm{a}}$ independent eigenvectors with eigenvalue $1$, the bound of \citet{faria1985}. The eigenvalues $0$ and $1$ are distinct, so at least $n_{\mathrm{c}} + n_{\mathrm{p}} - n_{\mathrm{a}}$ eigenvalues of $L + \gamma I$ are at most $1 + \gamma$, and $\lambda_i \le 1 + \gamma$ for $i \le n_{\mathrm{c}} + n_{\mathrm{p}} - n_{\mathrm{a}}$. For $i \le \min(n_{\mathrm{c}} + n_{\mathrm{p}} - n_{\mathrm{a}},\ 1 + \lfloor B_T/(1+\gamma) \rfloor)$, $(i-1)\lambda_i \le (i-1)(1+\gamma) \le B_T$, so $d \ge i$.
+
+\paragraph{Proof of the Laplacian identity of Appendix~\ref{sec:problems}.} Both sides have diagonal entry $\sum_{f \ni a} \operatorname{we}_\nu(f)\,(z(f)-1)/z(f)$ and off-diagonal entry $-\sum_{f \ni a,b} \operatorname{we}_\nu(f)/z(f)$, since $\deg_\nu(a) = \sum_{f \ni a} \operatorname{we}_\nu(f)$ and, including $a = b$,
+\[
+  (BW_\nu D_{\mathcal{F}}^{-1}B^{\top})_{ab} = \textstyle\sum_{f \ni a,b} \operatorname{we}_\nu(f)/z(f) .
+\] A sum of nonnegative multiples of $(e_a - e_b)(e_a - e_b)^{\top}$ is positive semidefinite, and on non-dangling rows
+\[
+  D_{\mathcal{A},\nu}^{+}(D_{\mathcal{A},\nu} - L_\nu) = D_{\mathcal{A},\nu}^{+} B W_\nu D_{\mathcal{F}}^{-1} B^{\top} = \widehat{P}_\nu .
+\]
+
+\paragraph{Proof of the sybil-robust remark of OP2-N.} The attacked Laplacian is $L_H \oplus L_S + E$ with $E \succeq 0$ of rank at most $g$, a sum of $g$ terms $\omega_j (e_{u_j} - e_{v_j})(e_{u_j} - e_{v_j})^{\top}$ with $\omega_j \le \omega$. Adding a positive semidefinite matrix does not decrease any eigenvalue, and $d$ is nonincreasing in the eigenvalues, so $d_{H+S} \le d(L_H \oplus L_S)$. By Weyl's interlacing for rank-$g$ updates, $\lambda_i(L_H \oplus L_S + E) \le \lambda_{i+g}(L_H \oplus L_S)$, so $d_{H+S} \ge d(L_H \oplus L_S) - g$. For the disjoint union, the number of eigenvalues below any level is the sum of the two counts; since $d \le k$ if and only if $k\lambda_{k+1} > B_T$, this gives $\max(d_H, d_S) \le d(L_H \oplus L_S) \le d_H + d_S$. Finally, $\mu^{\top} E \mu = \sum_j \omega_j (\mu_{u_j} - \mu_{v_j})^2 \le g \omega$ for $\mu \in [0,1]^n$.
+
+\paragraph{Proof of Remark 1 of OP2-C.}\label{app:cohortproofs} The differences $e_a - e_b$ span the hyperplane $V_0 = \{x : \mathbf{1}^{\top}x = 0\}$; every row $\mathbf{1}_{S_j}$ has $\mathbf{1}^{\top}\mathbf{1}_{S_j} = \lvert S_j\rvert > 0$, so lies outside $V_0$, and $V_0 + \mathbb{R}\,\mathbf{1}_{S_j} = \mathbb{R}^N$. For the norms, $e_i = \bar h_j - \lvert S_j\rvert^{-1}\sum_{l \in S_j}(e_l - e_i)$ for any cohort $j$, so $\kappa_i \le 1 + \lvert S_j\rvert^{-1}\sum_{l \in S_j}\kappa_{li} \le 1 + \max_l \kappa_{li}$. In the two-cohort design $R \cup \{a\}$, $R \cup \{b\}$, $\kappa_{ab} = \sqrt{2}(\lvert R\rvert + 1)$.
+
+\paragraph{Proof of Remark 2 of OP2-C.} Let $H_\varphi$ hold the rows the learner can observe. Since $\operatorname{row}(H_\varphi) = (\ker H_\varphi)^{\perp}$ and $e_a - e_b \notin \operatorname{row}(H_\varphi)$, there is $v \in \ker H_\varphi$ with $v_a \ne v_b$; say $v_a > v_b$. Take $\mu^0$ in the interior of the box with $\mu^0_a = \mu^0_b$ above all other coordinates. For $\varepsilon > 0$ small enough, $\mu^{\pm} = \mu^0 \pm \varepsilon v$ lie in the box, keep $a$ and $b$ above every other arm, and give the same law of every observation, because $H_\varphi\mu^+ = H_\varphi\mu^-$ and the law of the noise does not depend on $\mu$. Arm $a$ is best under $\mu^+$ and $b$ under $\mu^-$, each by $\varepsilon(v_a - v_b)$ over the other. The law of the action sequence is the same under both, and $N_a + N_b \le T$ for the numbers of plays, so the two regrets sum to at least $\varepsilon(v_a - v_b)\,T$: regret is linear in $T$ on one of the two instances.
+
+\paragraph{Local observability in OP2-C.} On the box every pair of arms is neighbouring: the cells $\{\mu : \mu_a = \max_i \mu_i\}$ and $\{\mu : \mu_b = \max_i \mu_i\}$ meet in a set of dimension $N-1$ on which no third arm is optimal. Local observability for the pair requires $e_a - e_b \in \operatorname{span}\{\bar h_{\varphi(a)}, \bar h_{\varphi(b)}\}$. Comparing coordinates outside $\{a, b\}$, this holds only if $\varphi(a) = R \cup \{a\}$ and $\varphi(b) = R \cup \{b\}$ with $a, b \notin R$; for $k \ge 2$, $R$ is nonempty, and for $r \in R$ the pair $(a, r)$ fails, since $r \in \varphi(a)$. Global observability requires every $e_a - e_b$ in the span of the released rows, which by Remark 1 applied to $H_\varphi$ is $\operatorname{row}(H_\varphi) = \mathbb{R}^N$. For finite linear games that are globally but not locally observable, \citet[Theorem~11]{kirschner2020} give minimax regret of order $T^{2/3}$ up to logarithms under $\lVert\mu\rVert_2 \le 1$; after rescaling by $1/\sqrt{N}$ the box lies in the unit ball, so the upper bound applies with constants depending on $N$. The lower bound on the box is conjecture (iii) of \S\ref{sec:bandits} and is not claimed.
+
+\paragraph{Proof of Remark~\ref{prop:binds}.} The policy domain is convex. If an optimum left \eqref{eq:deter} slack, then by continuity of its left side the constraint would hold on a neighbourhood of that optimum, which would therefore be a local, hence global, minimizer of the convex $C_{\mathrm{def}} + L_{\mathrm{hon}}$ over the domain, contradicting the assumption that no unconstrained minimizer satisfies \eqref{eq:deter}.
+
+\clearpage

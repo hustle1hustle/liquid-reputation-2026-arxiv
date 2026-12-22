@@ -1,0 +1,263 @@
+{
+ "label": "SYNTHETIC",
+ "meta": {
+  "n": 10000,
+  "seed": "0x524550000001",
+  "real_claims": 20144,
+  "log_root": "aaee0cd21b7b997691b11e6c321a0dd5577c4d0cfd44ce453fcb22c6384f6c2d",
+  "log_sample": 2500,
+  "append_ms": 7813,
+  "per_leaf_us": 3125.2,
+  "extrap_full_ms": 62954,
+  "inclusion_ok": true,
+  "note": "All 10,000 profiles are synthetic. Replaying the seeded generator reproduces every profile, including node 0 and its published numeric sample, with no personal profile as input. Real crypto (rep-commit/rep-identity/aggregate). the 4 registered contexts are sealed + logged; extra platforms are roadmap-context bands for matching."
+ },
+ "pedersen": {
+  "scheme": "pedersen-bn254-g1-v1",
+  "G": "0100000000000000000000000000000000000000000000000000000000000000",
+  "H": "faf12ec83c48affe336bd51b8a0e3ebbc34f5dd201340f0c5aabdb0fa7d42fad",
+  "encoding": "arkworks compressed G1, 32 bytes little-endian x, top bit = y is the larger root"
+ },
+ "samples": [
+  {
+   "u": 0,
+   "ctype": "travel",
+   "v": 7900576,
+   "tier": 4,
+   "c": "0f8cd43a57c246e731dd1642d54bd995ef3b0bb11f816ab656de18749b27c20c",
+   "r": "1c6f4a682492fecc8c5f996d8a3bd0e87529a9010b99626cc8d8a6913a89071a",
+   "rs": "91c08fe456be6e08162ff27e522c177bb465e69cd28a0a93abf9126639371415",
+   "opens": true
+  },
+  {
+   "u": 6,
+   "ctype": "mobility",
+   "v": 1101,
+   "tier": 3,
+   "c": "f2c743c6e9bbb1a72cb1be9c1aa72b76b43b1b2c687a60df53678b9e7901359b",
+   "r": "f5ad7ce9792cb051aa872e3e82a66bfd6149f27a010a8ed94d99caceede44d5c",
+   "rs": "da4b8e534edc94a6518e595c844079faefe257ceaabfeff07cd014522148b517",
+   "opens": true
+  },
+  {
+   "u": 11,
+   "ctype": "gaming",
+   "v": 847,
+   "tier": 2,
+   "c": "9f82dd86513499d0aad7ef2a94b2f1ae3687b78738089b848455c5df2e396d02",
+   "r": "a45e381ed5fa3357f16424d6bce3f2e6b455a987538388634658e2111324d9d5",
+   "rs": "b87c3e3926ae37fe6cf7c3414b2f66ae43ef9ae6f2adae4f8c3cb679b4a1ba1b",
+   "opens": true
+  },
+  {
+   "u": 18,
+   "ctype": "travel",
+   "v": 401451,
+   "tier": 2,
+   "c": "a6c62ffb500433dda13d2b4c1e92ec58fb576abef1aeceeda5651f72450f770c",
+   "r": "ffbb77dd13e2259b8993ddbe288f3149f9d9577cbe44c9cc514d11a5cdbd5924",
+   "rs": "e883e6925cd3374af43939397e89a0b4d933372bf485aeab93c3d824d9cfe00a",
+   "opens": true
+  },
+  {
+   "u": 27,
+   "ctype": "ai_spend",
+   "v": 54598,
+   "tier": 1,
+   "c": "7f6002c57c49010cb4e4ee3743821980bb682396ab41d4502052d5b92768ef81",
+   "r": "a29dccbf0fbeee06fce14b03511f15e9b3a78f89fac4209a25762897b8a6d645",
+   "rs": "9ad2ca198968044c3d90c7f1c0ecb87f61a89f29e156fe7788a1fb2f8401b904",
+   "opens": true
+  },
+  {
+   "u": 33,
+   "ctype": "gaming",
+   "v": 1192,
+   "tier": 3,
+   "c": "0cd9bfdb95a15da1fafc8dd23a127c87e6cacb06d17e70e5aa13148d1bbe9b8e",
+   "r": "e8a29ea97e4e3ba7f5a66f5915e10a841d81d89f05065f26d84b65d62c12e9d7",
+   "rs": "bdb457513d8b36cf8e8726f97653a0d223e383e654f35bf635ed263d523f4c1a",
+   "opens": true
+  },
+  {
+   "u": 41,
+   "ctype": "ai_spend",
+   "v": 272194,
+   "tier": 2,
+   "c": "044cf4da903e8286c9ed5b031503a95d5a45722eaa05708b943d4d34864bc682",
+   "r": "07e782e29616d301b14a7a5abdec3ed447e2666b11904d94020ce49d168c5882",
+   "rs": "b859ecc118e34c961e8a9508ecb1f2e8ab49544f031ca96d970822e202dbc300",
+   "opens": true
+  },
+  {
+   "u": 49,
+   "ctype": "gaming",
+   "v": 925,
+   "tier": 2,
+   "c": "1958598989d3548aaa17409dbdfe838227d85787dae9e4216df265ec16287886",
+   "r": "d2460f4c96ebc8348350124831eb8751c2cc0ccf66c0b4ab1d1981c1104edccf",
+   "rs": "61fd7973331ab684a7af6619be60ad61797d8c203de96dd84e006607d60cd619",
+   "opens": true
+  },
+  {
+   "u": 56,
+   "ctype": "mobility",
+   "v": 855,
+   "tier": 3,
+   "c": "5d0b9fc3e18496fad254c16e0c95e05e6bf17b85d201b3f2065c8aa9bc02950a",
+   "r": "f522cb306b11e326592d83b5af0be5351528d5da145d4ced45c2eabc298bbc26",
+   "rs": "63ace5b347f61eb7a5d168252c2fed378cc8d2a7327651fc68b36978005ed52a",
+   "opens": true
+  },
+  {
+   "u": 63,
+   "ctype": "gaming",
+   "v": 1881,
+   "tier": 3,
+   "c": "f7f506dbc19fd8b36405b67db736365555cc33c6b90b0020a72660c99843e72c",
+   "r": "70fa1a2c2afdf445cb7459b63b33976c2653d2d95857fd701ae714f2f183eece",
+   "rs": "f0e9a8d1defd9ea9f38ba6a893c0797c54a6a2ed1fc0eeec8e949d820537aa26",
+   "opens": true
+  },
+  {
+   "u": 70,
+   "ctype": "ai_spend",
+   "v": 41007,
+   "tier": 1,
+   "c": "d832845e0250eae8d574894ddfafc14c81f167712a55e548c5f13dde96bf3b27",
+   "r": "8c40326df405ce72eb7288abc5963de9c2ea11a5b2a759ba0df5323775e56a31",
+   "rs": "e1316cd9b12dd8d2d65a58f8d6957f5d110b325919ca9d5c284319963cd5df11",
+   "opens": true
+  },
+  {
+   "u": 77,
+   "ctype": "mobility",
+   "v": 510,
+   "tier": 3,
+   "c": "2f300933c8e10b1eb83c2dda49ea740a5c2c16efbed1b46a350f7eebdd0769a7",
+   "r": "62ac3151c12ed76bc00d6204eb2591cc05f365d4af7fe5041f07440fa52ae83d",
+   "rs": "284cf205157bdecb063084a09739152f1662651362c55408bab00ca579467e26",
+   "opens": true
+  },
+  {
+   "u": 83,
+   "ctype": "ai_spend",
+   "v": 53451,
+   "tier": 1,
+   "c": "af5d7000e7f2063f475c329819a3187c1f1f92d9c8dcb9384ac3241378edaa96",
+   "r": "a9bf5619800ec0bb20a788bb216742ab9cb5b5a60f2c3f961ff986c62a636a79",
+   "rs": "309fbac8412014298a64a4221a6a77485ee443da895535cfd6ef11d5041cd01d",
+   "opens": true
+  },
+  {
+   "u": 92,
+   "ctype": "ai_spend",
+   "v": 54066,
+   "tier": 1,
+   "c": "13b4ab6cc16a4fc5ce662abee5f12ba229742149b49525730ab47d663be9f114",
+   "r": "2f773469538d20402ee69548a5c803fadf1186b33b309f8d99ea57c7969dd0ef",
+   "rs": "f5fa6b3079aecfbda180280c96f9c9c8fefaa075f947fc53e1f3aeb7497c3907",
+   "opens": true
+  },
+  {
+   "u": 101,
+   "ctype": "travel",
+   "v": 5705011,
+   "tier": 4,
+   "c": "e3e4aac61186901952a018a91dad6c97720caa90f775ca2cf0927196d365e712",
+   "r": "0c16ace6bca5e07bed5a81384a627a80b6090a01c96f01296be1610c9dde9668",
+   "rs": "10a68120d43a38d3f0e61d349c2ad44e8947c17c2c1ed27adeca10ea5939b20a",
+   "opens": true
+  },
+  {
+   "u": 108,
+   "ctype": "ai_spend",
+   "v": 51463,
+   "tier": 1,
+   "c": "a6b46902f397401016970428ed1990d9a3c725b5785366c819cfc1dfabaa9ea0",
+   "r": "3c2879dc111310898523358132eb05ee16a0cdaaa80082b0d9ea0f19c690ad28",
+   "rs": "1755f7cc19973541fb5ad5d359c8ee2c2d346a4964bfdc506ba602229e409617",
+   "opens": true
+  },
+  {
+   "u": 115,
+   "ctype": "travel",
+   "v": 4550233,
+   "tier": 4,
+   "c": "7836f0c29abc4c23f9598334fe86c161985f848f740d94fdcacd807841812c03",
+   "r": "f11fcd2f47c6ed6a342c147f299571234f27d6e79a66cd7815e7a5f495173639",
+   "rs": "1f8b8896f2fedd26f24f336bfaaa0ac274a0b6d091983c65dc493052dbd28707",
+   "opens": true
+  },
+  {
+   "u": 124,
+   "ctype": "mobility",
+   "v": 390,
+   "tier": 2,
+   "c": "b4994bc4ae5e9900b9645ee2ce5a8a87673065671a72332a8aa049dad748669a",
+   "r": "8315294baf70ee0ebcdd331ab75de41164bd19c64e157e5534b9038f2d886998",
+   "rs": "b908ffeda925d4a8933c422d5b85b6e0f266573e72b8dbbde85af345961e9806",
+   "opens": true
+  },
+  {
+   "u": 137,
+   "ctype": "ai_spend",
+   "v": 942661,
+   "tier": 3,
+   "c": "fb81a1f1a00ee71a5a946ffecf1345bc3a36578fcf2cd6d2ec064a08ff61c997",
+   "r": "be9a7b1667d9b5df49ce59fff01683de9cfb3cbf68e89eb74264dc2c946e3b99",
+   "rs": "13223690cca4adaed2e86759436ff73feaf124104ffb6c9c134c442a94687021",
+   "opens": true
+  },
+  {
+   "u": 146,
+   "ctype": "travel",
+   "v": 6671962,
+   "tier": 4,
+   "c": "6eeafdca56a03b61dcc62472dfd44fbf264d9e0d4aa753031d5eadf63ef32eac",
+   "r": "0aa5f8afa4a5f5fd258e0139e0b516d860e498a6d8601002493f52a10b1e5b1a",
+   "rs": "615905f0a10be203231b9aa916bcfd313fd6703a1aa265b55b41ff8013f98826",
+   "opens": true
+  },
+  {
+   "u": 152,
+   "ctype": "travel",
+   "v": 6384471,
+   "tier": 4,
+   "c": "062d58a7585dccb7993b21958195c09cebdf9bf5709a53c4098230585f48fa1f",
+   "r": "14c68321117fef3fa59d5998732d2defb98c6395dc043a498dbc16e4b38bd5d0",
+   "rs": "008208bd767178a049000278e931863667586df1018a3b2987787e0aa107390e",
+   "opens": true
+  },
+  {
+   "u": 160,
+   "ctype": "mobility",
+   "v": 338,
+   "tier": 2,
+   "c": "38d13e5f04f22fdf11c664e3c16c79f96b2947d2f23c101f381e501e438577ac",
+   "r": "9004e0e38804082c97aec2a30b910c8f908de55c8e364c2e52db647e8d7aaaf5",
+   "rs": "a98fd074a28809df7d53e56b3192c182e61560127f3d2411ebd830e108f9532d",
+   "opens": true
+  },
+  {
+   "u": 167,
+   "ctype": "gaming",
+   "v": 1379,
+   "tier": 3,
+   "c": "1f35e8f0fdb9220ef291e4176136c2f5ac64cdfe9270a9ceab70e720dc89e982",
+   "r": "3c7ebd6a2afed4c69d92d14e6d5d7c13a100cc4448b74203882ceed6b82735de",
+   "rs": "3bab847f121e00d2e3da38229a74af3423442d6b1d3fea229cffb67f5045911a",
+   "opens": true
+  },
+  {
+   "u": 175,
+   "ctype": "mobility",
+   "v": 501,
+   "tier": 3,
+   "c": "b5093c5f8341d86e11237f83caef592e10a5ee3bdb36613cb56acf288940ee83",
+   "r": "c52e297746a45d3f3573b101af5c29fd9d80a312d4c34debe36a7002215ef5a6",
+   "rs": "f4665812121746cba375bd34ee9973e6e6a94251fec4423f4888ef667349042e",
+   "opens": true
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# Preserve the archived bytes checked by check_histories.py.
+artifact/honesty/report/records.csv -text whitespace=cr-at-eol

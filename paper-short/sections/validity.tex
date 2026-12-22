@@ -1,0 +1,155 @@
+% sections/validity.tex (2026-12-04): development and held-out seeds, and the benchmark's own validity checks.
+% SIMULATED (forest world = simulation seeded by real data) and SYNTHETIC (public instance).
+\subsection{Held-out seeds and validity checks}\label{sec:validity}
+
+\paragraph{Development and held-out seeds.} Every reported cell was developed on seeds 0 to 19. The headline
+cells were then rerun, with their producing scripts unchanged, on seeds 100 to 119, declared before the
+first held-out run with the rule that a cell holds if its held-out estimate lies inside the development
+interval, or within one held-out interval width of it, with an unchanged sign (Table~\ref{tab:heldout}).
+Every headline cell holds except one: the loss of the repeated attack under the funder mark with free persons
+and immediate revocation is not established on held-out seeds. The joint interaction of R2 and R3 has the same sign at every delay on held-out seeds and is at least as large there, and one secondary cell is not
+confirmed: the ring's share under the subsample alone. The repeated attack with the funder mark loses on
+the development seeds under immediate revocation with free persons, and on the held-out seeds its interval
+crosses zero, so that loss is not established; the rule's claim rests on the priced person.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. Development seeds 0 to 19 against held-out seeds 100 to 119, 95\%
+percentile bootstrap over seeds, Wilson for shares of seeds. Break-even values in units of $c$, $p = 0.1$,
+$\tau = 2$ unless stated. SUB-200: Thompson sampling on a subsample of 200 that always includes the arrivals.}
+\label{tab:heldout}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+cell & development (seeds 0--19) & held-out (seeds 100--119) \\
+\midrule
+R1, TrustRank, seeds of mass $\geq 1$, hand-written attacker & 0.334 [0.279, 0.422] & 0.331 [0.28, 0.395] \\
+R1, TrustRank, seeds of mass $\geq 2$, hand-written attacker & 3.11 [2.63, 3.84] & 3.25 [2.68, 4.04] \\
+R1, seed-paired ratio, hand-written attacker & 9.31 [7.58, 11.5] & 9.83 [8.27, 12.1] \\
+R1, TrustRank, mass $\geq 1$ / $\geq 2$, black-box attacker & 0.295 [0.274, 0.319] / 2.46 [2.27, 2.68] & 0.307 [0.281, 0.33] / 2.42 [2.19, 2.7] \\
+R1, seed-paired ratio, black-box attacker & 8.34 [7.71, 9.09] & 7.88 [7.22, 8.75] \\
+R3, SUB-200, newcomer shortlisted & 20/20 [0.84, 1.00] & 20/20 [0.84, 1.00] \\
+R3, Thompson over all providers, newcomer shortlisted & 14/20 & 17/20 \\
+R3, SUB-200 against a uniform subsample, discordant seeds & 8 / 0, exact McNemar $p = 0.0078$ & 13 / 0, $p = 0.000244$ \\
+first attack under standing, $\tau = 2$ & 0.835 [0.548, 1.1] & 0.623 [0.347, 0.95] \\
+first attack under standing, $\tau = 0$ & 2.03 [1.32, 2.72] & 1.51 [0.84, 2.27] \\
+joint, R2 $\times$ R3 on ring share, TS, $\tau = 2$ (points) & $+9.5$ [$+6.1$, $+12.8$] & $+13.7$ [$+10.4$, $+16.3$] \\
+joint, R2 $\times$ R3 on ring share, SUB, $\tau = 2$ (points) & $+16.5$ [$+12.3$, $+20.2$] & $+23.0$ [$+19.4$, $+25.9$] \\
+joint, R2 $\times$ R3 on ring share, TS, $\tau = 0$ (points) & $+26.2$ [$+18.6$, $+33.4$] & $+37.5$ [$+30.7$, $+42.8$] \\
+joint, R2 $\times$ R3 on ring share, SUB, $\tau = 0$ (points) & $+54.7$ [$+41.6$, $+66.8$] & $+72.7$ [$+61.4$, $+81.2$] \\
+joint, R2 $\times$ R3 on ring share, TS, $\tau = 10$ (points) & $+2.9$ [$+2.0$, $+3.7$] & $+4.2$ [$+3.4$, $+4.9$] \\
+joint, R2 $\times$ R3 on ring share, SUB, $\tau = 10$ (points) & $+4.1$ [$+2.8$, $+5.5$] & $+5.3$ [$+4.1$, $+6.6$] \\
+joint, SUB alone, R2 off, change in ring share (points) & $+2.1$ [$+1.2$, $+3.0$] & $+0.3$ [$-0.4$, $+1.1$], not confirmed \\
+joint, whitewasher's share, TS / SUB & $19.8\%$ / $33.8\%$ & $24.5\%$ [19.9, 28.6] / $39.7\%$ [33.5, 45.4] \\
+R2, repeated attack with the funder mark, free persons, $\tau = 0$ (per round) & $-138$ [$-263$, $-25$] & $-53.6$ [$-150$, $+21.3$], sign not established \\
+R2, same, $\tau = 2$ & $0.1$ [$-34$, $31$] & $26.9$ [$-15.2$, $65.0$], sign open \\
+R2, same, $\tau = 10$ & $68.5$ & $63.8$ [$46.1$, $79.7$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Simulation seeded by real data, forest world. Baseline ladder for B3: development seeds 0 to 19 and held-out
+seeds 100 to 119, 20 each; 55 stored development runs reused after an exact gate. Quality: matching quality minus
+standing alone, paired by seed, 95\% bootstrap.}
+\label{tab:ladder}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+policy & dev shortlisted / selected & held-out shortlisted / selected & quality, dev & quality, held-out & regret per selection, held-out \\
+\midrule
+standing (top 20) & 0 / 0 & 0 / 0 & 0 & 0 & 0.2252 [0.2179, 0.2319] \\
+uniform over eligible & 0 / 20 & 0 / 20 & $-0.1928$ [$-0.1973$, $-0.1887$] & $-0.1939$ [$-0.1983$, $-0.1892$] & 0.4191 [0.4137, 0.4239] \\
+reserve 0.2, $X = \infty$ & 19 / 20 & 18 / 20 & $+0.0027$ [$+0.0002$, $+0.0052$] & $-0.0001$ [$-0.0017$, $+0.0016$] & 0.2253 [0.2182, 0.2321] \\
+UCB (prior 0.9) & 0 / 20 & 0 / 20 & $-0.0898$ [$-0.0937$, $-0.0861$] & $-0.0913$ [$-0.0955$, $-0.0871$] & 0.3165 [0.3103, 0.3217] \\
+Thompson, all providers & 14 / 20 & 17 / 20 & $-0.1142$ [$-0.1195$, $-0.1091$] & $-0.1163$ [$-0.1216$, $-0.1109$] & 0.3415 [0.3355, 0.3467] \\
+SUB-200 & 20 / 20 & 20 / 20 & $+0.1270$ [$+0.1188$, $+0.1340$] & $+0.1161$ [$+0.1072$, $+0.1240$] & 0.1091 [0.1039, 0.1145] \\
+capacity-capped oracle & 20 / 20 & 20 / 20 & $+0.2299$ [$+0.2224$, $+0.2370$] & $+0.2253$ [$+0.2184$, $+0.2320$] & $-0.0001$ [$-0.0001$, $-0.0001$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Declared predictions: the oracle shortlists in every seed with the highest quality, uniform and UCB select a newcomer
+in every seed and shortlist none, and the pooled order of shortlisting is as predicted (held). One prediction failed
+on one row: the reserved slot's small quality gain on development seeds, $+0.0027$ $[+0.0002, +0.0052]$, is $-0.0001$
+$[-0.0017, +0.0016]$ on held-out seeds. The falsifier of the B3 statement, an exploring row that shortlists no more
+than standing on held-out seeds, did not fire.
+
+\paragraph{Validity of the evaluator.} On the synthetic graph B1 is scored against true success under
+uniform exposure, which is the condition of randomized logging. The evaluator recovers an effect when one
+is planted: with provider reliability correlated with its own seeded facts at $0.6$ instead of $0$, the
+B1 AUC of seed mass alone rises by $0.058$ and that of liquid reputation by $0.039$, while PageRank, which
+reads no facts, does not move; per-cell intervals are under $0.002$ AUC wide over 5 draws of the
+reliability field and 4 seeds each. In that dial reliability depends on a provider's own facts only, and
+the walk then ranks below its own seed (by $0.0158$ AUC at $0.6$); when reliability also depends on the
+neighbours' seeded facts, the walk recovers a small part of it: a neighbour correlation of $0.6$ raises its AUC by $0.004$, and it
+beats its seed there by $0.008$, short of the declared margin of $0.01$. A probe run after these results were read
+(exploratory) shows the signal was there to be read: the mean seeded fact of a provider's neighbours, read through
+the same interface, beats seed mass alone by $0.044$ $[0.0435, 0.0446]$ AUC in that cell when reliability depends on
+the neighbours' facts only, against $0.008$ for the walk, and falls below seed mass alone when reliability depends on
+a provider's own facts. The real data have no randomized
+exposure, which is why B1 stays open there.
+
+\paragraph{Compute.} Simulations ran on one laptop with 11 cores and 18 GB of memory, through a queue that
+admits a bounded number of jobs at once. The exceptions are the jobs of \S\xref{sec:honmenu} that ran on x86 cloud
+machines. The language-model markets also call hosted models. One run of the joint simulator, 200 rounds after entry, takes
+about 5 minutes on one core. 
+
+\paragraph{Grids and selected values.} Table~\ref{tab:grids} lists the swept grids and the value each
+headline uses. Values were fixed on the development seeds and not tuned on the held-out ones.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Swept grids and the values the headlines use. Seeds 0 to 19 for development, 100 to 119 held out.}
+\label{tab:grids}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+parameter & grid & headline value \\
+\midrule
+detection probability $p$ & 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1 & 0.1 \\
+revocation delay $\tau$ (rounds) & 0, 1, 2, 5, 10, 20 & 2 (also 0 and 10) \\
+value of a fraud $x$ (units of $c$) & 1, 10, 100 & break-even reported \\
+target rank & 3, 5, 10, 20 & lowest break-even of the four \\
+ring shapes & sixteen, of 1 to 30 identities & hub ring of ten \\
+mark threshold $\theta$ & 0.01, 0.05, 0.10 & 0.05 \\
+damping $\alpha$; delegation share $w$ & fixed & 0.85; 0.5 \\
+capacity per provider and round & fixed & 25 \\
+arrival prior mean; subsample size & 0.7, 0.8, 0.9; 100, 200, 400 (joint run) & 0.9; 200 \\
+seeds & 0--19; 100--119 & 20 per cell \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exploration through the interface.} \emph{Synthetic.} An exploration wrapper feeds any
+mechanism's ranking to standing alone, to Thompson sampling over all providers or to the
+arrivals-included subsample of 200. For liquid reputation a better newcomer is shortlisted and selected in
+0 of 20 seeds under standing alone and in 20 of 20 under either exploring policy (exact McNemar $p = 2 \times
+10^{-6}$ each).
+All nine mechanisms have run through the wrapper. Seven move from 0 of 20 seeds with a newcomer selected
+to 20 of 20 under either exploring policy (liquid reputation, seed mass alone, rank by stake, TrustRank,
+PageRank, degree and EigenTrust; exact McNemar $p = 2 \times 10^{-6}$ each). Two are not separated, because
+they already select newcomers without exploration: the review score (16 of 20 to 20 of 20, $p = 0.125$) and
+the Beta score with half-life 20 (17 of 20 to 20 of 20, $p = 0.25$). The declared prediction, separation for
+liquid reputation and at least five of the nine, held.
+
+\paragraph{Reproduction audit.} A reproduction pass rebuilt the
+synthetic-world results from a clean copy with no network and no private data, on the pinned
+library versions: of 445 cells compared, 441 were bit-identical to the values behind this paper,
+one was equal at printed precision and three differed and were corrected here. A separate, earlier pass
+rebuilt the standalone simulators on other library versions, with items equal at printed
+precision. The repository guide \texttt{REPRODUCE.md} covers commands and limitations. The fresh-window table
+(Table~\xref{tab:freshwindow}) is counted as rebuilt by the authors only: its cells were obtained in that
+earlier pass through a driver script, and the original commands have been run in no independent pass. No independent pass has covered what was added later: the scorecards through the
+plug-in interface (Tables~\xref{tab:scorecardpublic}, \xref{tab:scorecardpublicb2},
+\xref{tab:scorecardforestbb} and~\xref{tab:scorecardforestbbb2}), the probe and the limits of the
+interface (Tables~\xref{tab:probe} and~\xref{tab:limits}), the comparison of the black-box attacker
+with the hand-written ones in \S\xref{sec:interface}, and the spectral and many-arm table
+(Table~\xref{tab:spectralmanyarm}). These were rebuilt by the authors only; an audit reran the
+synthetic scorecard on two seeds and found its 84 per-seed files identical to the stored ones. Three
+Monte Carlo analyses that share a random stream with the forest block match to about two digits
+from the synthetic-world package.

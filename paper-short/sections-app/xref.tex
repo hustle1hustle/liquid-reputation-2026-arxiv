@@ -1,0 +1,8 @@
+% sections-app/xref.tex: one cross-reference command for the three builds.
+% \xref{label} resolves to the label in this build if it is defined here, and otherwise to the same label in
+% the supplementary results (liquid-reputation-supp.pdf, read through xr-hyper with the prefix S-), whose
+% tables, figures and sections are numbered S1, S2, ...
+\externaldocument[S-]{liquid-reputation-supp}
+\makeatletter
+\DeclareRobustCommand{\xref}[1]{\@ifundefined{r@#1}{\ref{S-#1}}{\ref{#1}}}
+\makeatother

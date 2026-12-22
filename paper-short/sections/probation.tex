@@ -1,0 +1,96 @@
+% sections/probation.tex (2026-12-04): probation, a rule that removes the R2 x R3 interaction. SIMULATED (forest world).
+% Input by the technical report and by Appendix D of the main builds, after sections/joint.
+\subsubsection*{Probation}\label{sec:probation}
+
+\emph{Simulation seeded by real data.} Probation inside R3: an arrival serves at most one deal per round in a
+context until it has three successful deals there, and two failed deals before that suspend it in the context,
+a probation $(c_0, g, n) = (1, 3, 2)$. Nine variants, the stored rule set and eight rules, were declared before any
+forest run and screened on seeds 0 to 4 at $\tau = 2$ with R2 on, in three cells each (Table~\ref{tab:probvariants});
+the selection rule, declared with them, reads the returner's share of selections first and payoff second. With
+every rule off the new code reproduces the stored joint runs element by element on ten cells. The chosen rule was
+then run on development seeds 0 to 19, and its predictions for held-out seeds 100 to 119 were written before
+those runs.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data. The nine declared variants on the screen (seeds 0 to 4, $\tau = 2$, R2 on).
+Share: returner share of selections for the hub ring under Thompson sampling over all providers (TS), the hub ring
+under the subsample (SUB) and an edgeless zero-spend returner under the subsample. $\pi^*$: break-even identity
+price in price units with every identity charged, same three cells. Served: honest newcomers served within 40 rounds, TS / SUB.}
+\label{tab:probvariants}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+variant & rule & share & $\pi^*$ & served & verdict \\
+\midrule
+base & stored rule set & 10.4\% / 18.0\% / 3.8\% & 151 / 208 / 233 & 66\% / 100\% & the conflict \\
+T1 & one deal per round until 3 successes & 0.2\% / 0.4\% / 0.1\% & 9 / 26 / 53 & 68\% / 100\% & share removed \\
+T3 & same, three deals per round & 0.4\% / 1.2\% / 0.2\% & 17 / 27 / 71 & 66\% / 100\% & share removed \\
+P1 & T1 and suspension after 2 failed deals & 0.1\% / 0.1\% / 0.0\% & 6 / 12 / 19 & 68\% / 100\% & chosen \\
+P2 & 2 per round, 5 successes, suspension after 3 & 0.3\% / 0.6\% / 0.1\% & 13 / 20 / 36 & 60\% / 100\% & dominated by P1 \\
+D1 & P1 with label loss in place of suspension & 0.2\% / 0.1\% / 0.0\% & 9 / 12 / 19 & 68\% / 100\% & slightly weaker under TS \\
+L & a mark burns the label of linked identities & 7.9\% / 0.1\% / 3.8\% & 139 / 50 / 233 & 66\% / 100\% & edgeless returner untouched \\
+E & adaptive prior for strangers & 0.1\% / 0.4\% / 0.3\% & 22 / 36 / 108 & 32\% / 100\% & honest newcomers lose service \\
+T1x & T1 and a label expiring after 10 selections & 0.3\% / 1.4\% / 0.3\% & 9 / 27 / 57 & 68\% / 100\% & newcomers leave the explored pool \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Development and held-out seeds.} With probation the ring's share under both rules is $0.1\%$ and $0.1\%$
+(TS and SUB), against $10.3\%$ and $20.8\%$ without it, and the interaction $I_{23}$ is $+0.1$ $[+0.0, +0.2]$ and $+0.1$
+$[+0.1, +0.2]$ points. On held-out seeds (Table~\ref{tab:probheld}) the shares are $0.1\%$ and $0.2\%$, against
+$14.5\%$ and $26.1\%$ without it, and $I_{23}$ is $+0.1$ $[-0.0, +0.2]$ and $+0.1$ $[+0.0, +0.2]$ points. Exploration
+keeps its benefit: the subsample serves all ten newcomers within 40 rounds, and Thompson sampling serves $74.5\%$ of
+them on held-out seeds, $7.5$ $[2.5, 14.0]$ points more than without probation, with mean success $+0.103$
+$[+0.081, +0.123]$ (TS) and $+0.243$ $[+0.208, +0.270]$ (SUB) above the stored rule set. A ring that registers a new
+identity after every strike-out keeps $1.3\%$ and $3.5\%$ of selections ($1.5\%$ and $4.1\%$ held-out), and a voluntary
+whitewasher with free identities keeps $2.5\%$ and $3.6\%$ ($3.1\%$ and $4.2\%$ held-out, against $24.5\%$ and $39.7\%$
+without probation) and still earns $12{,}324$ and $18{,}178$ price units over 200 rounds while identities are free. The
+observed frauds per identity fall to $1.23$ and $1.82$ (against $15.39$ and $23.31$), and an identity price
+of 20, the sufficient price $x\ell_0$ of Proposition~\ref{prop:freshstart}(v), gives every tested returner a negative mean payoff: the highest pooled break-even price is about $19.73$, for the edgeless returner on held-out seeds under the subsample, where 15 of 20 seeds pay exactly zero at 20 and the mean is $-3.0$ price units per run (the edgeless
+returner, $16.9$ and $19.3$ on development seeds and $18.2$ and $19.7$ held-out; the whitewasher, $10.4$ and $11.0$), against 137 to 244 without probation on development seeds ($136.5$ and $232.2$ for the edgeless returner, $185.1$ and $243.8$ for the whitewasher; $119.9$ to $243.0$ held-out), every identity charged. Without probation the edgeless returner is the stored zero-spend returner, whose star edges carry no standing. Against the
+re-registering ring the mark's collateral under the subsample rises to $22.7$ $[0.75, 45.7]$ honest persons per run
+($7.75$ $[0.10, 22.75]$ held-out). About 2\% of honest newcomers are suspended (0.05 to 0.35 of ten per run), and
+under Thompson sampling $27\%$ of them complete probation within 40 rounds ($37\%$ held-out).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulation seeded by real data, held-out seeds 100 to 119, $\tau = 2$, 20 seeds, 95\% percentile bootstrap,
+paired. Returner share of selections; R2 on unless stated. $\pi^*$: break-even identity price with every identity
+charged. Without probation the edgeless returner is the stored zero-spend returner, whose star edges carry no standing.}
+\label{tab:probheld}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+returner & R3 & stored rule set & with probation \\
+\midrule
+hub ring to rank 3 & TS & 14.5\% [11.5, 16.9] & 0.1\% [0.1, 0.2] \\
+hub ring to rank 3 & SUB & 26.1\% [22.5, 29.0] & 0.2\% [0.1, 0.2] \\
+zero-spend, no edges & TS / SUB & 0.6\% / 3.5\% & 0.1\% / 0.1\% \\
+ring that re-registers every struck-out identity & TS & not in the stored menu & 1.5\% [1.2, 1.9] \\
+same & SUB & not in the stored menu & 4.1\% [3.5, 4.7] \\
+voluntary whitewasher, identities free, R2 off & TS & 24.5\% [20.1, 28.3] & 3.1\% [2.5, 3.6] \\
+same & SUB & 39.7\% [33.5, 45.5] & 4.2\% [3.6, 4.8] \\
+\addlinespace
+$I_{23}$ on returner share (points) & TS / SUB & $+13.7$ / $+23.0$ & $+0.1$ [$-0.0$, $+0.2$] / $+0.1$ [$+0.0$, $+0.2$] \\
+$\pi^*$, edgeless returner / whitewasher & TS / SUB & 119.9 / 223.3; 185.1 / 243.0 & 18.2 / 19.7; 10.4 / 11.0 \\
+newcomers served within 40 rounds & TS & 67.0\% & 74.5\%, paired $+7.5$ [$+2.5$, $+14.0$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Predictions and verdicts.} H1 (share): held for the hub ring and the edgeless returner; held for the
+re-registering ring under Thompson sampling; \emph{failed} for it under the subsample, where $4.1\%$ is above the level
+of R2 alone and above the predicted 3\%: a returner that keeps re-registering is bounded by its slots times the cap
+per round, not removed. H2 (interaction): held. H3 (discovery kept): held. H4 (honest cost): held in 8 of 10 cells,
+with 0.30 and 0.35 newcomers struck out per run in two cells against a limit of 0.3. H5 (payoff): a break-even price of
+at most 20 held and the payoff at a price of 100 is below zero everywhere; the whitewasher's predicted share (at most
+3\%) and price (at most 10) were missed. No falsifier fired. Not tested on held-out seeds: $\tau = 0$, a late honest
+cohort, and a cap without suspension. The alternatives that fail on the screen: a mark that burns the label of
+linked identities is evaded by a returner with no edges; an adaptive prior for strangers removes the returner and
+halves the honest newcomers served under Thompson sampling (32\% against 66\%, five seeds). Adding a label that
+expires after 10 selections to the cap (T1x) does no better against the ring than the cap alone and takes the honest
+newcomers out of the explored pool; without the cap an expiring label leaves the interaction unchanged
+(Appendix~\xref{sec:joint}).

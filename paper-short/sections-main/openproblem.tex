@@ -1,0 +1,70 @@
+% sections-main/openproblem.tex: main body, Section 5. Formal statements and proofs in Appendix (sections/bandits.tex).
+
+\section{An open problem: exposure under cohort feedback}\label{sec:m-open}
+
+Exposure for newcomers (B3) is a bandit on a graph. Spectral bandits \citep{valko2014,kocak2014}
+and their variant with group-average observations \citep{hanawal2015} are the natural tools, and
+their guarantees rest on smoothness of the reward on the graph and a small effective dimension. A
+platform that releases outcomes only as cohort aggregates adds a third condition. The platform
+studied here publishes no cohort averages today; the release rule below is a proposal, chosen to
+match the suppression rule of its export, and we pose the question it raises.
+
+\paragraph{What the real forest supports.} \emph{Real data}, on the largest tree of the forest
+with sibling leaves pooled ($3{,}280$ nodes). Observed payment is smoother than a degree-matched null ($z =
+-28.6$, 44\% of the centred signal's energy in the 50 smoothest eigenvectors); this describes a
+realized signal and not a mean service quality, and it fixes no regret rate. For future
+inviting (78 to 171 positives) the test has little power, and a planted-rate control shows the data
+neither confirm nor exclude comparable smoothness (Appendix~\xref{sec:smoothness}). With the
+combinatorial Laplacian, unit weights and $\gamma = 1$, the pendant vertices of the largest tree
+keep the effective dimension of the analysis of SpectralUCB at $d \ge 543$ against $\sqrt{T} = 100$ at $T = 10^4$; $d$ depends on
+the scale of the weights, and under the normalized Laplacian that the learners of \S\xref{sec:m-b3}
+use, $d \ge 362$ on every graph. This makes the $\widetilde{O}(d\sqrt{T})$ bound of SpectralUCB vacuous; it
+does not rule out a gain, since the $\sqrt{dT}$ scaling of the elimination variant is informative
+with $d = 786$ for the same Laplacian, weights and $\gamma$ on the pooled tree against $N = 3{,}280$
+arms, and on a graded instance on that tree SpectralUCB on 50 eigenvectors of the combinatorial
+Laplacian, with its regularization and width tuned on held-out seeds, has pseudo-regret $827$ against $4{,}562$ for UCB1
+(Appendix~\xref{sec:effdim}; supplement Table~\ref{S-tab:replay2}). On the invite forest of the Telegram sample the test detects no smoothness of retention ($z =
+-0.16$ at the one exploratory cut-off where it detects a planted smooth rate in half of the draws),
+so the data neither confirm nor exclude it (Appendix~\xref{sec:tg}).
+
+\paragraph{Two observation models.} In the \emph{exposure model} a trusted platform sees every
+outcome and publishes, for a declared cohort of at least $k$ agents, the sum and count of the
+outcomes of its members' exposures, so the released mean is weighted by exposures that the
+learner's own policy sets. In the \emph{background model} every member of the cohort produces a
+fresh outcome in the round, and a learner that exposes an agent observes the unweighted average
+over the members of its cohort. The two leak differently. In the exposure model a mean published
+after each exposure reveals that outcome by differencing in time
+\citep{denning1979,dinur2003,ganta2008}, and published counts reveal the fact and time of an
+exposure; a minimum cohort size is a suppression rule and gives no guarantee under repeated
+release. A rule that publishes only when a window covers at least $k_d$ distinct agents protects
+little in simulation: a third party who sees only the publications estimates the top tenth of
+agents with an error of $0.007$ to $0.12$, against $0.45$ from the prior, with one of two fixed
+estimators, and an optimal estimator would do at least as well (supplement
+\S\ref{S-sec:cohortproblem}).
+
+\paragraph{The question.} Under such a release rule, what is the least worst-case regret of a
+learner whose publications keep every estimator of the best agent's mean, computed by a third
+party who knows the policy, at root mean squared error at least $\eta$ under a stated prior
+(Problem~\xref{prob:cohort})? The answer would be a function of $T$, the effective dimension, $k$,
+$k_d$, the batch $m$, the delay $D$ and the geometry of the cohort family. The error floor is an
+average over the prior, a weaker protection than the worst-case regret traded against it;
+event-level differential privacy of the release stream under continual observation
+\citep{dwork2010,shariff2018} is the formal variant, which we pose and have not studied. A
+requester who observes its own outcomes is outside the model.
+
+\paragraph{What is proved.} Only for the background model on the box $[0,1]^N$, without the
+smoothness constraint (Appendix~\xref{sec:cohortproblem}). If some difference $e_a - e_b$ of arms
+lies outside the row space of the cohort rows the learner observes, two mean vectors with
+different best arms give the same law of observations, and every learner has regret linear in $T$
+on one of them. If every difference lies inside, that row space is all of $\mathbb{R}^N$, so the
+population cohort means determine every individual mean; this is identifiability, not a guarantee
+that a finite adaptive policy reconstructs them. In that case explore-then-commit has regret of
+order $T^{2/3}$ with an explicit constant in the cohort geometry
+(Proposition~\xref{prop:twothirds}), and for cohorts of at least two members the protocol is a
+linear partial-monitoring game that is globally but not locally observable
+\citep{bartok2014,kirschner2020}. Open: a matching lower bound on the box; any statement for the
+smooth class, where \citet{hanawal2015} keep the spectral rate because the learner chooses which
+groups to probe, while here the platform fixes them; the frontier between regret and $\eta$ in the
+exposure model, including whether a release rule can hide which member of a cohort is the leader;
+and whether interaction outcomes are smooth on a claim graph at all, which needs an outcome per
+interaction.

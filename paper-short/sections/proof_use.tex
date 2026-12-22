@@ -1,0 +1,103 @@
+\subsection{Which review summaries can an agent use?}\label{sec:proof-use}
+\emph{Exploratory replay on synthetic reviews.}
+A store reports how many reviewers in a travel-spend band would buy the product again.
+A buyer agent must decide whether to use that report. A willingness to buy again is a reported
+preference. The repeat-deal statistic in the market above uses actual choices. The two
+experiments have separate inputs and outcomes.
+
+\paragraph{What the verifier checks.}
+We replayed a local Jolt verifier \citep{arun2024} on three days of synthetic store data and five
+altered presentations of the same records. The verifier binds the answer to the expected
+product, day, policy, previous answer and program identifiers. One proof checks a sorted
+snapshot and continuity with the preceding snapshot where present. Another checks the
+aggregate over the committed product records, including a disclosure threshold of five.
+The verifier receives no individual review. All three original pairs of proofs passed.
+The first day published a count of 14, with 9 positive and 5 negative responses. The next
+day added one review and kept the old result. On day three the store reported 20 accounts
+and a positive majority, withholding the split. Two mismatches (product and day) were
+rejected before proof evaluation. Two answer checks failed (edited result and omitted
+negative review), and one snapshot check failed (overnight deletion). We checked existing
+proofs, with external anchoring disabled. Correct computation over admitted rows leaves open
+who was admitted, whether a purchase occurred and when a commitment first existed.
+
+\paragraph{The information available to a decision rule.}
+The first view contains requested and submitted product and day, agreement with the previous
+state and the proposed summary. The second adds two local check results (pass, fail or
+unavailable). We omit identifiers of proof files, hashes, row contents and final decisions.
+One valid record and the omitted-review case have identical first views. A rule using only
+that view must assign them the same publication probability $p$ when applied separately.
+If a legitimate publication earns one unit and an invalid one loses $L$, its expected score
+on this pair is $p(1-L)$. At $L>1$, even a rule that knows the pair frequencies can do no
+better than abstain on both. The check results separate them. Over all eight fixtures the
+best score of a deterministic per-record lookup table fitted to the visible inputs is 2
+at $L=4$, against 3 after verification. This ceiling concerns a fixed projection and a
+fixed mix of cases. A model reading a whole sheet can break ties by position.
+In a post hoc check, locating the no-update row, keeping it, publishing the two rows three
+positions away and refusing the rest reproduced every second-view action in both orders
+(valid positions 2, 5, 8 and 1, 4, 7). This rule matches the labels in only 480 of the
+40{,}320 possible orders. We cannot infer which cue the models used. An isolated-record
+replication with independently randomized assignments would remove this shortcut.
+
+\paragraph{Model protocol.}
+We knew the cases and labels when designing the pilot and froze the prompts, order and
+scoring code locally before querying the models. We requested OpenAI Codex deployments
+\texttt{gpt-6.3-astra}, \texttt{gpt-6.2-sol} and \texttt{gpt-6.1-terra} at medium reasoning
+effort on 14 December 2026. Each fresh session read one eight-row sheet in one of two
+opposite orders. Each model saw each view in both orders, with separate contexts.
+The labels record the requested deployments, not attested backends. Each session ran as a
+Codex agent session, so the agent's own instructions sat above the packet. For each view
+and order, every parseable sheet was character-identical across the three deployments, so
+the number of independent responses is small.
+The four batches used the first view, the second view, the second view in reverse and
+the first view in reverse. The interface controlled the backend and sampling.
+The agent could publish, honor a no-update, refuse, or abstain. A correct use earns one,
+using an invalid submission costs four and all other actions score zero. Two questions
+asked whether verification alone established real purchases or external timestamping.
+The response format required eight decisions and two binary answers. Malformed sheets
+count as eight abstentions with both scope questions missing.
+
+\paragraph{Decisions.}
+All twelve sessions returned. Each of the five parseable first-view sheets refused the two
+metadata mismatches and abstained on the remaining six cases. The sixth response
+(\texttt{gpt-6.2-sol}, first order) had nine characters. The six second-view sheets all
+published twice, kept the earlier result once and refused five submissions. All eleven
+parseable sheets answered both scope questions in the negative. The paired score rose
+from 0 to 3 in each comparison. Neither arm used an invalid submission, so changing the
+loss to 0, 1 or 10 when rescoring the same decisions leaves the observed difference
+unchanged. This sensitivity check holds actions fixed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Sheets & Valid uses & Invalid uses & Abstentions & Score per sheet \\
+\midrule
+Models, visible fields & 6 & 0/18 & 0/30 & 38/48 & 0 \\
+Models, checks added & 6 & 18/18 & 0/30 & 0/48 & 3 \\
+Accept on metadata agreement & 1 & 3/3 & 3/5 & 0/8 & $-9$ \\
+Also require both checks & 1 & 3/3 & 0/5 & 0/8 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The deterministic controls publish an eligible summary or keep the prior result on a
+no-update, refusing all others. The fitted lookup bound above was checked by enumerating
+every action assignment to distinct visible rows, merging refusal and abstention for payoff.
+We corrected an auxiliary scoring error after collection: an earlier version of this bound
+rewarded correct refusals. Neither model scores nor control scores used that calculation.
+
+The fixtures were constructed to exercise the verifier. Their proportions do not estimate
+the prevalence of manipulation. The flags supply direct evidence about the target action,
+and the agent never sees the proof bytes or verifies them. A deterministic check suffices
+for this policy. The experiment leaves open the value of zero knowledge relative to other
+ways of supplying equally trustworthy results, the cost of proof generation, and the effect
+of evidence on real transactions. We draw no sampling inference from the two orders.
+
+\paragraph{Separate consistency check on a synthetic graph.}
+We also checked the commitment layer of a separate synthetic draw, rep-synth v0.1.0.
+Its 10{,}000 nodes and 18{,}992 edges have the same counts as the benchmark graph, but
+the edges and attributes differ. We decoded 20{,}144 BN254 points and recomputed
+$C=vG+rH$ for all 24 supplied Pedersen openings. All matched. Adding commitments
+reproduced the four context totals and six disclosed cohort totals, and both suppressed
+cohorts had fewer than five members. These are consistency checks on synthetic inputs.
+They establish neither the origin of the values nor a link to the store reviews.

@@ -1,0 +1,112 @@
+% sections/erc8004.tex (2026-12-05): fresh identities in the public ERC-8004 registries on Base.
+% OBSERVED; placebo, tag-scale and reaction test EXPLORATORY.
+\subsection{Fresh identities in a public agent registry}\label{sec:erc8004}
+
+\emph{Observed, public registry logs.} The question is whether a new identity in a public agent registry starts
+without the scores of an old one, and whether operators use that after a low rating. The plan
+(PREREG-REENTRY.md) was hashed before any outcome was read; its deviations were logged before outcomes, one
+addendum after.
+
+\paragraph{Data and coverage.} Every log of the ERC-8004 Identity and Reputation registries on Base from
+3 February to 4 December 2026 (blocks 41{,}663{,}000 to 65{,}999{,}999, no gap): 1{,}233{,}542 agent
+identities under 1{,}151{,}263 owners and 686{,}748 feedback entries on 164{,}476 agents. Owners with more than
+50 identities (78 owners, 50{,}955 identities) are treated as platforms and dropped from the owner link;
+2{,}672 self-written and 1{,}717 out-of-range entries are dropped.
+
+\paragraph{Definitions.} A negative entry is the first feedback entry below 50 on a 100-point scale (strict:
+at or below 20). A fresh identity is a new agent identity registered within 30 days after that entry and linked
+to the old one by one of four links (Table~\ref{tab:erc-links}). Two further links, funding and code hash, were
+not run. In a check fixed in advance, of 20 sampled shared registration files, 5 are template-like (four
+short data: URIs with filler names and one generic skill file under four owners) and 15 are agent-specific; L4 adds
+3 treated cases.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Observed. Links between an old and a fresh agent identity, their false-positive risk, the guard used and
+the treated cases each contributes.}
+\label{tab:erc-links}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}lXXXr@{}}
+\toprule
+link & what it catches & false-positive risk & guard & cases \\
+\midrule
+L1 owner & the same owner registers another identity & a growing operator adds agents for ordinary reasons & platforms dropped; a layer with at most 3 prior identities; the control sets the base rate & 219 \\
+L2 payout & the same agent wallet under another owner & a custodial wallet & wallets with more than 20 owners dropped (none) & 1 \\
+L3 endpoint & the same registration host under another owner & multi-tenant agent hosts & hosts with more than 20 owners dropped; gateways and data URIs never count & 125 \\
+L4 content & the same registration file under another owner & public templates (5 of 20 sampled; 7 if two borderline files are counted as templates) & files with more than 20 owners dropped; wide set only & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{RE1, as declared.} The share of agents with a linked fresh identity within 30 days, agents with a
+negative entry against agents whose feedback is all at or above 50, with a bootstrap over owners
+(Table~\ref{tab:erc-re1}; minimum detectable effect 0.18 to 0.31 points). The 344 treated cases come from 97
+owners, one of which supplies 93; by link, L1 219, L3 125, L4 3 and L2 1.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Observed. RE1: share with a linked fresh identity within 30 days after the negative entry (predeclared)
+and, as an exploratory placebo, within the 30 days before it. Strict links: L1 to L3. Bootstrap over owners.}
+\label{tab:erc-re1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+layer & window & treated & control & difference (points) \\
+\midrule
+all operators, strict links & after & $2.92\%$ & $0.54\%$ & $+2.39$ $[1.20, 4.23]$ \\
+all operators, wide links (with L4) & after & $2.94\%$ & $0.56\%$ & $+2.38$ $[1.20, 4.23]$ \\
+at most 3 prior identities, strict & after & $1.59\%$ & $0.12\%$ & $+1.48$ $[1.06, 1.92]$ \\
+at most 3 prior identities, wide & after & $1.62\%$ & $0.14\%$ & $+1.48$ $[1.07, 1.93]$ \\
+strict negative entry, at most 3, strict & after & $1.43\%$ & $0.12\%$ & $+1.32$ $[0.75, 1.92]$ \\
+\addlinespace
+all operators, strict links & before (placebo) & $22.51\%$ & $3.56\%$ & $+18.95$ $[15.15, 22.92]$ \\
+at most 3 prior identities, strict & before (placebo) & $17.00\%$ & $1.03\%$ & $+15.97$ $[14.56, 17.17]$ \\
+strict negative entry, at most 3, strict & before (placebo) & $6.45\%$ & $1.03\%$ & $+5.42$ $[4.07, 6.79]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{RE2 and RE3.} The fresh identity is registered 0.9, 4.1 and 13.0 days after the negative entry
+(quartiles, 344 cases). 56 of the 344 fresh identities (16.3\%) received an entry at or above 50 within 30 days
+from a client that never rated the old one. In the 99 pairs with feedback on both identities, from 49 owners, the
+fresh identity's first five entries are $23.0$ points higher than the old identity's last five on a 100-point
+scale: $[18.7, 27.2]$ by the predeclared pair bootstrap and $[18.2, 28.0]$ with owners as the resampling unit;
+41 of the 49 owners have a positive mean. Without the owner that supplies 93 of the 344 cases (11 pairs), it is
+$+23.2$ $[17.8, 28.6]$ over 88 pairs from 48 owners.
+
+\paragraph{RE4.} Of 25 paid services on x402 whose payers collapsed, none carries a key that could link it to a
+fresh identity (no registry owner or wallet, no listed host), so re-entry there is not measurable with public
+data; this is not an absence.
+
+\paragraph{What the declared rule says, and why it is not evidence of reaction.} The rule fixed in advance (RE1
+above zero in the strict link set and in the layer without bulk registrants, and RE3 positive) is formally met.
+The placebo, declared after the outcomes and before its run, shows that the rule was too weak: the same operators
+register linked identities far more often than the control at all times, and more in the 30 days before the low
+entry than after it (Table~\ref{tab:erc-re1}). The gap after the event is a fraction of the gap before it, so it is
+explained by who these operators are, registrants of many identities, and not by a reaction to the rating.
+
+\paragraph{Tag scale (exploratory, after outcomes).} 58\% of in-range entries lie in $(0, 1]$, and 390{,}882 of
+the 431{,}299 entries below 50 carry one tag on a 0 to 1 scale. Rescaling each tag by its observed range lowers the
+share of entries below 50 from 63.2\% to 5.8\% and changes the treated set by one agent; every RE1, RE2 and RE3
+number is unchanged to the second decimal.
+
+\paragraph{Reaction test (exploratory; plan hashed before any number).} With the owner as the unit (144{,}614
+operators with feedback, platforms dropped, rescaled values, same-owner registrations only), 1{,}459 of the 4{,}829
+treated operators have an event at least 8 weeks after deployment and 30 days before the end, and exact matching on
+five pre-event cells finds a control for 374 of them. The share with a new identity within 30 days is $1.60\%$
+against $1.18\%$, a difference of $+0.43$ points $[-1.22, 1.57]$ with a minimum detectable effect of $2.07$; the
+strict variant has the same sign, and a placebo in weeks $-8$ to $-5$ passes. In an event study of 1{,}446 treated
+and 1{,}721 control operators, the predeclared contrast, weeks 0 to 3 against weeks $-4$ to $-2$, is $-0.108$
+$[-0.180, -0.055]$: registrations by treated operators fall away after the event. The verdict by the declared rule
+is that no reaction is detectable at a minimum detectable effect of 2.1 points. Two weaknesses: the placebo with
+the event shifted 30 days earlier is uninformative (44 matched operators, no registration on either side), and
+only 374 of 4{,}829 treated operators enter the matched test, so an effect smaller than 2 points, larger than the
+base rate, cannot be excluded.
+
+\paragraph{Limits.} An association, not a cause, and the placebo shows it present, and larger, before the event.
+The owner and host links cannot tell an escape from an expansion: the old identity is not shown to be abandoned.
+Rates are lower bounds, since an operator who changes both owner address and host leaves no link. Feedback in the registry is cheap to write and partly written by sybil reviewers \citep{xiong2026}, so RE3 shows that a fresh identity collects higher scores, not that they come from
+honest buyers. One owner supplies 93 of the 344 cases.
+
+The bottom line: a fresh identity is free and starts clean in ERC-8004; the data do not show that operators use
+this in response to low ratings.
