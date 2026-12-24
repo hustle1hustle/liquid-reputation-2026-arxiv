@@ -1,8 +1,8 @@
 # Liquid Reputation for a World of Agents
 
 Companion repository to "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of
-Re-entry" (Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov; arXiv link
-once live). See [REPRODUCE.md](REPRODUCE.md) for the available checks and their limits. The pseudonymized REP Web invite forest is not in this repo. It is available to researchers under a data use agreement (see DATACARD.md). Machine-checked Lean sources: `artifact/lean/`. Held-out outputs behind the abstract's headline numbers: `artifact/heldout/`.
+Re-entry" (Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov;
+[arXiv:2612.38047](https://arxiv.org/abs/2612.38047)). See [REPRODUCE.md](REPRODUCE.md) for the available checks and their limits. The pseudonymized REP Web invite forest is not in this repo. It is available to researchers under a data use agreement (see DATACARD.md). Machine-checked Lean sources: `artifact/lean/`. Held-out outputs behind the abstract's headline numbers: `artifact/heldout/`.
 
 - The paper: [`paper-short/liquid-reputation-main.pdf`](paper-short/liquid-reputation-main.pdf). The main PDF has 81 pages. The accompanying technical report has 145 pages:
   [`paper-short/liquid-reputation-supp.pdf`](paper-short/liquid-reputation-supp.pdf). Builds and checks: [`paper-short/README.md`](paper-short/README.md).
@@ -171,7 +171,10 @@ How we decide what can leave our infrastructure: [PRIVACY.md](PRIVACY.md).
   title  = {Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry},
   author = {Max Choly and Denis Dubynin and Michal Valko and Carina Sadova and Vasily Sumanov},
   year   = {2026},
-  note   = {arXiv identifier to be added once assigned}
+  eprint = {2612.38047},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.MA},
+  url    = {https://arxiv.org/abs/2612.38047}
 }
 ```
 

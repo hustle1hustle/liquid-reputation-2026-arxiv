@@ -32,4 +32,5 @@ preferred-citation:
     - given-names: Vasily
       family-names: Sumanov
   year: 2026
-  notes: "arXiv identifier to be added once assigned"
+  doi: "10.48550/arXiv.2612.38047"
+  url: "https://arxiv.org/abs/2612.38047"
