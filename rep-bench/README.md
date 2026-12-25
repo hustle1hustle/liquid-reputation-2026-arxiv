@@ -1,20 +1,21 @@
 # rep-bench
 
-Simulation harness and benchmark graph for the paper "Liquid Reputation for a World of Agents:
-Newcomer Exploration, Revocation, and the Cost of Re-entry". Authors and citation: `../CITATION.cff`.
+Simulation harness and benchmark graph for [Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry](https://replabs.si/research/liquid-reputation)
+by Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov.
 
 Table, figure and section numbers in this directory follow the build of 12 November 2026. The LaTeX label
 next to each number identifies the item in the current technical report.
 
-The benchmark scores a reputation mechanism on three questions, in one simulation loop:
+The benchmark asks three questions in one simulation loop.
 
-- **B1. Does standing predict future quality?** Scores are fitted before a cut-off and scored on
-  the outcomes after it. In simulation: the AUC of the score for interaction success.
-- **B2. Does attacking it pay?** The expected profit of an attacker who acquires standing at least
-  cost, defects, and is detected and revoked with some probability and delay.
-- **B3. How fast are better newcomers discovered?** When selection by standing decides which
-  outcomes are observed, how many rounds pass before a strictly better newcomer is shortlisted, and
-  what exploration costs.
+- **B1. Does standing predict later outcomes?** We use information available at the cutoff to
+  predict what happens next. In simulation, we measure AUC for interaction success.
+  REP Web records provide proxies such as a new connection.
+- **B2. Does an attack pay?** We estimate expected profit after the cost of acquiring standing
+  and find where the attacker breaks even as detection probability and revocation delay vary.
+- **B3. How quickly does a better newcomer reach the shortlist?** We count rounds until a newcomer
+  better than every incumbent ranks in the top 20 by standing. We track selection, service
+  (at least one successful deal) and the effect of exploration on matching quality separately.
 
 Section 9 of the paper adds an open direction: exposure as a bandit on a graph when outcomes are
 released only as delayed cohort averages over at least k agents. The cohort-feedback simulators
@@ -165,9 +166,9 @@ least-cost plan that puts the ring's best member strictly above the honest provi
 rank (falling back to rank 5, 10, 20), for hub and clique rings of M identities with g attack
 edges. The goal is an input: the scorecard runs the hub ring of ten at the goals rank 3, 5, 10 and
 20, every goal on the same five intents within a seed, and reports, per mechanism, the lowest
-break-even ratio over the four (the highest expected profit at the evaluation point), with the
-choice of the goal taken inside the bootstrap, next to the fixed goals. Its queries run in a
-forked child process, so that a mechanism learns nothing from being queried.
+observed break-even ratio over the four alongside the fixed goals. The scorecard repeats
+the choice in each bootstrap resample. The attacker's queries run in a forked child process,
+so that a mechanism learns nothing from being queried.
 
 - Search: probes that drop instruments the mechanism does not respond to; then, one instrument at
   a time, bisection on the wash count and on the stake, and for facts the plans "bundle a for the
@@ -193,9 +194,9 @@ forked child process, so that a mechanism learns nothing from being queried.
   classes `MSim`, `B1Sim`, `B3Sim`. Those scripts are unchanged and regenerate the same outputs.
 - **The ring.** Hub and clique topologies, their size and the number of attack edges are given to
   the attacker, not searched.
-- **The attacker's goal.** The target rank is an input; the scorecard, not the attacker, takes the
-  goal with the highest expected profit from the simulated runs, and names it only where it is
-  the best in at least 95% of the bootstrap resamples.
+- **The attacker's goal.** The target rank is an input. The scorecard picks the goal with the
+  lowest observed break-even ratio and requires at least 95% of bootstrap resamples
+  to agree before naming it.
 - **Re-entry, identities bound to persons, build-then-milk** (`reentry/`, `milk/`) and the
   **exploration policies** of the newcomer designs are written against the simulator classes and
   have not been ported to the interface.
@@ -337,7 +338,7 @@ are in each directory's `README.md` and in the docstring of each script.
 
 ## Citation
 
-See `CITATION.cff`. The arXiv identifier is a placeholder until it is assigned.
+[arXiv:2612.38047](https://arxiv.org/abs/2612.38047) · [DOI:10.48550/arXiv.2612.38047](https://doi.org/10.48550/arXiv.2612.38047) · [BibTeX](../README.md#cite) · [CITATION.cff](../CITATION.cff)
 
 ## Licence
 

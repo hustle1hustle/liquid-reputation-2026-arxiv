@@ -1,8 +1,11 @@
 # Liquid Reputation for a World of Agents
 
-Companion repository to "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of
-Re-entry" (Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov;
-[arXiv:2612.38047](https://arxiv.org/abs/2612.38047)). See [REPRODUCE.md](REPRODUCE.md) for the available checks and their limits. The pseudonymized REP Web invite forest is not in this repo. It is available to researchers under a data use agreement (see DATACARD.md). Machine-checked Lean sources: `artifact/lean/`. Held-out outputs behind the abstract's headline numbers: `artifact/heldout/`.
+Companion repository to [Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry](https://replabs.si/research/liquid-reputation)
+by Max Choly, Denis Dubynin, Michal Valko, Carina Sadova, Vasily Sumanov.
+
+[arXiv:2612.38047](https://arxiv.org/abs/2612.38047) · [DOI:10.48550/arXiv.2612.38047](https://doi.org/10.48550/arXiv.2612.38047) · [CITATION.cff](CITATION.cff)
+
+See [REPRODUCE.md](REPRODUCE.md) for the available checks and their limits. The pseudonymized REP Web invite forest is not in this repo. It is available to researchers under a data use agreement (see DATACARD.md). Machine-checked Lean sources: `artifact/lean/`. Held-out outputs behind the abstract's headline numbers: `artifact/heldout/`.
 
 - The paper: [`paper-short/liquid-reputation-main.pdf`](paper-short/liquid-reputation-main.pdf). The main PDF has 81 pages. The accompanying technical report has 145 pages:
   [`paper-short/liquid-reputation-supp.pdf`](paper-short/liquid-reputation-supp.pdf). Builds and checks: [`paper-short/README.md`](paper-short/README.md).
@@ -42,15 +45,18 @@ A file-and-line pointer for a number that is not in the abstract: the break-even
 
 ## Three benchmark questions and five findings
 
-The benchmark asks three questions of any reputation rule: does standing predict a later outcome (B1), what does
-acquiring and exploiting standing pay (B2), and how fast is a better newcomer found (B3). Costs are in units of c,
-the price of the cheapest seed-bearing fact. Simulation seeded by real data unless stated; held-out seeds 100 to 119.
+- **B1.** Does standing predict later outcomes?
+- **B2.** What profit can an attacker expect from acquiring standing and then defecting?
+- **B3.** How many rounds does a strictly better newcomer need to reach the shortlist? The benchmark tracks selection and service (a successful deal) separately.
+
+Costs are in units of c, the price of the cheapest seed-bearing fact. Unless stated otherwise,
+the simulations are seeded by real data. The held-out seeds are 100 to 119.
 
 | finding | headline (from the paper's Appendix A) |
 |---|---|
 | R1: admit only costly facts | break-even 0.33c to 3.11c, ratio 9.3 [7.6, 11.5] (9.83 held-out); reverses on the synthetic graph |
 | R2: bind to a person, mark funders | at a delay of two rounds a re-entering ring loses 168 [125, 219] per round once a person costs 10c; with free persons under immediate revocation the loss is not established on held-out seeds |
-| R3: explore, arrivals included | a better newcomer found in 20 of 20 seeds, and in 20 of 20 held-out |
+| R3: explore, arrivals included | a better newcomer shortlisted in 20 of 20 seeds, and in 20 of 20 held-out |
 | the first attack pays | under standing above 0.84c (0.623c held-out) while persons are free |
 | the rules conflict | R2 x R3 on the ring's share: +9.5 [+6.2, +12.9] points (+13.7 held-out); with probation +0.1 (held-out +0.1) |
 
@@ -168,13 +174,14 @@ How we decide what can leave our infrastructure: [PRIVACY.md](PRIVACY.md).
 
 ```bibtex
 @misc{rep2026liquid,
-  title  = {Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry},
-  author = {Max Choly and Denis Dubynin and Michal Valko and Carina Sadova and Vasily Sumanov},
-  year   = {2026},
+  title = {Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry},
+  author = {Choly, Max and Dubynin, Denis and Valko, Michal and Sadova, Carina and Sumanov, Vasily},
+  year = {2026},
   eprint = {2612.38047},
   archivePrefix = {arXiv},
   primaryClass = {cs.MA},
-  url    = {https://arxiv.org/abs/2612.38047}
+  doi = {10.48550/arXiv.2612.38047},
+  url = {https://arxiv.org/abs/2612.38047}
 }
 ```
 
